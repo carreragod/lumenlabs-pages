@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 — 家人照护（Kinly Care）</title>
+  <style>
+    :root {
+      --bg: #f1f4ee;
+      --card: #fffefa;
+      --text: #1c2420;
+      --muted: #56635c;
+      --accent: #1f7059;
+      --border: #dce4dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(31, 112, 89, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    p { margin: 0 0 10px; font-size: 15px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
+    li { margin-bottom: 6px; }
+    .notice {
+      background: rgba(31, 112, 89, 0.08);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 24px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="badge">纯本地优先 · 不收集数据（Data Not Collected）</div>
+      <h1>家人照护（Kinly Care）隐私政策</h1>
+      <p class="meta">生效日期：2026 年 12 月 4 日 · 适用平台：iOS</p>
+    </header>
+
+    <section>
+      <h2>1. 核心承诺</h2>
+      <div class="notice">
+        <strong>家人照护（Kinly Care）是一款纯本地单机家庭照护日程工具。</strong>我们不要求注册账号，不建设用户数据云端数据库，不接入任何第三方广告、统计、崩溃上报或行为追踪 SDK，也不向任何第三方出售或共享你的个人与家庭信息。
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 你的数据存储在哪里</h2>
+      <ul>
+        <li>你录入的家人称呼、照护计划、服药时段、日程状态、备注、医院官方入口、就医跟进记录及陪诊工作台记录，均通过苹果系统存储框架（SwiftData）保存在你的设备本地沙箱中。</li>
+        <li><strong>Apple iCloud 私有空间跨设备同步（可选，默认开启）</strong>：当你登录自己的 Apple ID 并在应用「设置 → Apple iCloud 同步」保持开启时，上述业务记录会通过 Apple CloudKit 私有数据库（Private Database）仅在你自己的同一 Apple ID 多台苹果设备间自动同步。你的数据受苹果 iCloud 安全机制保护，不经过开发者自建服务器，开发者也无法访问、读取或导出你的私有 iCloud 数据。你可随时在应用设置中关闭同步，恢复为纯本机存储。</li>
+        <li>设备级隐私设置（如 Face ID 隐私锁开关与本机引导状态）仅保存在对应设备本地，不会跨设备互相覆盖。</li>
+        <li>我们没有自建远程服务器读取、分析或留存你的照护内容。</li>
+        <li>你可以随时在应用内「设置 → 删除所有本地照护数据」一键永久清除保存的全部数据（开启 iCloud 同步时，删除也会同步至你的私有 iCloud 空间）。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. 权限使用说明（全部按需触发）</h2>
+      <ul>
+        <li><strong>本地通知权限（可选）</strong>：仅当你主动开启「本地提醒」并授权后使用。为保护隐私，锁屏与横幅提醒仅显示固定通用文案（如“照护提醒：现在有一项照护事项。”），绝不包含人名、药名、医院或健康细节。</li>
+        <li><strong>日历读取权限（可选）</strong>：仅当你主动点击「日历待整理 → 扫描未来 30 天」时申请。应用只在本机内存中临时筛选疑似照护日程供你确认，不会持续后台读取，也不会修改或回写你的系统日历。</li>
+        <li><strong>Face ID / 设备密码验证（可选）</strong>：仅当你开启「设备所有者验证锁」时调用苹果系统 LocalAuthentication 框架。生物特征与设备密码完全由 iOS 系统管理，本应用绝不获取、读取或存储任何凭据。</li>
+        <li><strong>剪贴板与外部链接（可选）</strong>：仅当你主动点击已保存的医院官方入口并二次确认后，才会复制服务名称或请求打开已核实的网址/电话，不会在后台读取剪贴板，也不会向外传递家人信息或照护备注。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. 本地加密备份与恢复</h2>
+      <p>若你使用「本地加密备份与恢复」功能，应用会在你的设备本地使用你设定的口令（PBKDF2-HMAC-SHA256 + AES-256-GCM）对数据进行端侧加密，再由你主动通过系统「文件」保存到本机或个人 iCloud Drive。我们不会接触你的备份文件，也无法找回遗忘的备份口令。</p>
+    </section>
+
+    <section>
+      <h2>5. 应用内购买（Apple App Store）</h2>
+      <p>若你选择升级至 Pro 方案，全部付款、试用、订阅续费与恢复购买均由 Apple App Store（StoreKit 2）直接处理。我们不会收集你的银行卡号、账单地址或 Apple 账号密码。</p>
+    </section>
+
+    <section>
+      <h2>6. 非医疗服务声明</h2>
+      <p>本应用仅用于家庭日常照护事项的本地记录与时间提醒，<strong>不提供任何医疗诊断、治疗建议、用药剂量指导、临床判断或紧急医疗服务</strong>。应用中的“未确认”仅表示你尚未在本地点击确认，不构成任何医学结论。如有健康或紧急医疗问题，请及时咨询专业医生或联系急救服务。</p>
+    </section>
+
+    <section>
+      <h2>7. 联系我们</h2>
+      <p>如果你对本隐私政策或数据安全有任何疑问、建议或反馈，请通过以下方式联系开发者：</p>
+      <p>支持邮箱：<strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong> · <a href="./support.html">技术支持与常见问题</a></p>
+    </section>
+
+    <footer>
+      <p>English Summary: Kinly Care is a local-first iOS care organizer. We collect no personal or health data, require no account, include zero third-party ad or analytics SDKs, use generic lock-screen reminder text, and handle optional encrypted backups strictly on your device.</p>
+    </footer>
+  </main>
+</body>
+</html>

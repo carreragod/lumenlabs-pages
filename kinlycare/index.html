@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>家人照护（Kinly Care）— 本地优先的家庭照护日程与陪诊记录工具</title>
+  <meta name="description" content="家人照护（Kinly Care）是一款本地优先、零广告追踪的 iOS 家庭照护日程与陪诊过程记录工具，支持 Apple iCloud 私有同步、Face ID 隐私锁与合规交接汇报单导出。" />
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root {
+      --bg: #f1f4ee;
+      --card: #fffefa;
+      --text: #1c2420;
+      --muted: #56635c;
+      --accent: #1f7059;
+      --accent-soft: rgba(31, 112, 89, 0.1);
+      --border: #dce4dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 18px 68px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px;
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      box-shadow: 0 8px 22px rgba(20, 74, 58, 0.16);
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--accent);
+    }
+    p {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+    }
+    p:last-child { margin-bottom: 0; }
+    .links {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .disclaimer {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 22px;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    @media (max-width: 560px) {
+      .hero { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img class="icon" src="./app-icon.png" alt="家人照护 App Icon" />
+      <div>
+        <div class="badge">iOS · 本地优先 · 零广告与追踪 SDK</div>
+        <h1>家人照护（Kinly Care）</h1>
+        <p class="subtitle">帮照护家庭理清每日用药与复诊安排，也为陪诊师提供合规、留痕、隐私可控的轻量工作台。</p>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>家庭照护模式</h2>
+        <p>按父母、子女等成员分组管理日常用药时段、复诊与检查安排；支持本地脱敏锁屏提醒、医院官方入口快捷跳转与日历整理。</p>
+      </div>
+      <div class="card">
+        <h2>陪诊工作台模式</h2>
+        <p>贴合社会化陪诊服务规范：诊前清单核对、诊中一键精确打点、医院放号踩点库复用，一键生成《合规陪诊交接汇报单》发给家属。</p>
+      </div>
+      <div class="card">
+        <h2>隐私与跨设备同步</h2>
+        <p>无需注册账号、无第三方服务器。支持通过你自己的 Apple iCloud 私有空间跨设备自动同步，并提供 Face ID 隐私锁与 AES-256 本地加密备份。</p>
+      </div>
+    </section>
+
+    <section class="links">
+      <div>
+        <strong>官方文档与支持</strong>
+        <p style="color: var(--muted); font-size: 13.5px; margin-top: 2px;">联系邮箱：<a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a class="btn btn-primary" href="./privacy-policy.html">隐私政策</a>
+        <a class="btn btn-secondary" href="./support.html">技术支持与 FAQ</a>
+      </div>
+    </section>
+
+    <footer class="disclaimer">
+      <p>使用边界声明：家人照护（Kinly Care）仅用于本地记录与提醒日常照护及陪诊过程安排，不提供医疗诊断、治疗建议或紧急医疗服务。</p>
+      <p>© 2026 LumenLabs · Kinly Care</p>
+    </footer>
+  </main>
+</body>
+</html>
