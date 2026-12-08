@@ -118,6 +118,43 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
+    .cta-card {
+      background: linear-gradient(135deg, #1f7059 0%, #155342 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cta-card h2 {
+      color: #fff;
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+    .cta-card p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 14px;
+      margin: 0;
+    }
+    .btn-light {
+      background: #fffefa;
+      color: #155342;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+    .btn-light:hover {
+      opacity: 0.94;
+      text-decoration: none;
+    }
     .disclaimer {
       font-size: 13px;
       color: var(--muted);
@@ -142,6 +179,14 @@
         <p class="subtitle">帮照护家庭理清每日用药与复诊安排，也为陪诊师提供合规、留痕、隐私可控的轻量工作台。</p>
       </div>
     </header>
+
+    <section class="cta-card">
+      <div style="flex: 1 1 320px;">
+        <h2>iOS TestFlight 公开体验已开放</h2>
+        <p>免费体验全部功能（iOS 17+，免注册）。先在 App Store 安装苹果官方「TestFlight」，再点击右侧按钮即可装机。</p>
+      </div>
+      <a class="btn-light" href="https://testflight.apple.com/join/SXuPjABG" target="_blank" rel="noopener">加入 TestFlight 体验 →</a>
+    </section>
 
     <section class="grid">
       <div class="card">
