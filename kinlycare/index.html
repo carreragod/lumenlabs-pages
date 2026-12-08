@@ -155,6 +155,27 @@
       opacity: 0.94;
       text-decoration: none;
     }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+      text-decoration: none;
+    }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
     .disclaimer {
       font-size: 13px;
       color: var(--muted);
@@ -181,11 +202,14 @@
     </header>
 
     <section class="cta-card">
-      <div style="flex: 1 1 320px;">
+      <div style="flex: 1 1 300px;">
         <h2>iOS TestFlight 公开体验已开放</h2>
-        <p>免费体验全部功能（iOS 17+，免注册）。先在 App Store 安装苹果官方「TestFlight」，再点击右侧按钮即可装机。</p>
+        <p>免费体验全部功能（iOS 17+，免注册）。先在 App Store 安装苹果官方「TestFlight」，再点击按钮即可装机。</p>
       </div>
-      <a class="btn-light" href="https://testflight.apple.com/join/SXuPjABG" target="_blank" rel="noopener">加入 TestFlight 体验 →</a>
+      <div class="cta-actions">
+        <a class="btn-light" href="https://testflight.apple.com/join/SXuPjABG" target="_blank" rel="noopener">加入 TestFlight 体验 →</a>
+        <a class="btn-ghost" href="./guide.html">查看试用说明书</a>
+      </div>
     </section>
 
     <section class="grid">
@@ -209,7 +233,8 @@
         <p style="color: var(--muted); font-size: 13.5px; margin-top: 2px;">联系邮箱：<a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></p>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a class="btn btn-primary" href="./privacy-policy.html">隐私政策</a>
+        <a class="btn btn-primary" href="./guide.html">试用说明书</a>
+        <a class="btn btn-secondary" href="./privacy-policy.html">隐私政策</a>
         <a class="btn btn-secondary" href="./support.html">技术支持与 FAQ</a>
       </div>
     </section>
