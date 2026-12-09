@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>隐私政策 — 宠托交接（PawHandoff）</title>
+  <title>Privacy Policy — PawHandoff (宠托交接)</title>
   <link rel="icon" type="image/png" href="./app-icon.png" />
   <style>
     :root {
@@ -17,12 +17,18 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.72;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 32px 18px 64px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+    .topbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .lang-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     header, section {
       background: var(--card);
       border: 1px solid var(--border);
@@ -31,14 +37,8 @@
       margin-bottom: 14px;
     }
     .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(200, 100, 50, 0.12);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent);
+      background: rgba(200, 100, 50, 0.12); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
     }
     h1 { margin: 0 0 6px; font-size: 24px; }
     h2 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
@@ -48,43 +48,107 @@
     .meta { margin: 0; color: var(--muted); font-size: 14px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    [data-lang] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-zh [data-lang="zh"] { display: block; }
   </style>
 </head>
-<body>
+<body class="lang-en">
   <main class="wrap">
-    <header>
-      <div class="badge">纯本地优先 · 不收集数据（Data Not Collected）</div>
-      <h1>宠托交接（PawHandoff）隐私政策</h1>
-      <p class="meta">生效日期：2026 年 12 月 9 日 · <a href="./index.html">产品首页</a> · <a href="./support.html">技术支持</a></p>
-    </header>
+    <div class="topbar">
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+    </div>
 
-    <section>
-      <h2>1. 核心隐私承诺</h2>
-      <p><strong>宠托交接（PawHandoff）是一款纯本地优先的宠物上门喂养与寄养交接记录工具。</strong>我们不要求注册账号，不建设用户数据云端服务器，不接入任何第三方广告、统计、崩溃上报或行为追踪 SDK，也不向任何第三方出售或共享你及客户的任何信息。</p>
-    </section>
+    <div data-lang="en">
+      <header>
+        <div class="badge">Local-First · Data Not Collected</div>
+        <h1>PawHandoff Privacy Policy</h1>
+        <p class="meta">Effective Date: December 9, 2026 · <a href="./index.html">Home</a> · <a href="./support.html">Support</a></p>
+      </header>
 
-    <section>
-      <h2>2. 客户门禁与业务数据存储</h2>
-      <ul>
-        <li>你录入的宠物主称呼、毛孩偏好、小区踩点、上门服务单、打点时间线及临时门锁密码，默认保存在你本机的苹果系统沙箱（SwiftData）中。</li>
-        <li><strong>门锁密码一键清除</strong>：服务完成后，你可在服务单或客户页一键清除该客户的门锁密码与详细门牌号，或永久彻底删除该客户全部档案。</li>
-        <li><strong>Apple iCloud 私有同步（可选）</strong>：开启「设置 → Apple iCloud 私有跨设备同步」时，业务数据仅在你自己的同一 Apple ID 设备间通过 Apple CloudKit 私有数据库同步，不经过开发者服务器，开发者无法读取或导出。你可随时关闭回归纯本机存储。</li>
-        <li><strong>端侧 AES-256 加密备份</strong>：你可随时设置口令导出 <code>.pawbackup</code> 加密备份文件（PBKDF2-HMAC-SHA256 + AES-256-GCM），口令仅由你本人保管，开发者无法找回。</li>
-      </ul>
-    </section>
+      <section>
+        <h2>1. Core Commitment</h2>
+        <p><strong>PawHandoff is a local-first iOS pet-sitting logbook.</strong> We require no account registration, operate zero remote user databases, include zero third-party advertising, analytics, or crash-tracking SDKs, and never sell or share your or your clients' information.</p>
+      </section>
 
-    <section>
-      <h2>3. 系统权限说明</h2>
-      <ul>
-        <li><strong>Face ID / 设备密码（可选）</strong>：仅当你开启本机隐私锁时调用 iOS LocalAuthentication 框架，本应用绝不获取或存储生物特征与密码。</li>
-        <li><strong>分享与剪贴板（按需）</strong>：仅当你主动点击复制汇报文字或分享交接长图时触发。</li>
-      </ul>
-    </section>
+      <section>
+        <h2>2. Where Your Data Lives</h2>
+        <ul>
+          <li>Client names, pet care instructions, building access notes, visit logs, selected visit photos, and temporary door codes are stored locally on your device via Apple SwiftData.</li>
+          <li><strong>1-Tap Door Code Wipe</strong>: After finishing a booking, you can erase a client's door code and exact unit number in one tap, or permanently delete the entire client record and all attached photos.</li>
+          <li><strong>Optional Apple iCloud Private Sync</strong>: When enabled in Settings, your records sync privately across your own Apple ID devices via Apple CloudKit Private Database. The developer has zero access to your iCloud data. You can disable sync anytime.</li>
+          <li><strong>On-Device AES-256 Encrypted Backups</strong>: Optional <code>.pawbackup</code> exports are encrypted strictly on your device using PBKDF2-HMAC-SHA256 + AES-256-GCM. Your passphrase is never sent anywhere and cannot be recovered by the developer.</li>
+        </ul>
+      </section>
 
-    <section>
-      <h2>4. 使用边界与联系我们</h2>
-      <p>本应用仅用于客观记录上门喂养与宠物寄养交接过程，不提供兽医诊疗诊断或用药指导。如有任何隐私或使用问题，请联系：<strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>。</p>
-    </section>
+      <section>
+        <h2>3. Permissions &amp; In-App Purchases</h2>
+        <ul>
+          <li><strong>Face ID / Device Passcode (Optional)</strong>: Used only when you enable Privacy Lock via Apple LocalAuthentication. Biometrics and passcodes never leave iOS.</li>
+          <li><strong>Photo Selection (Zero Library Permission)</strong>: Visit photos are selected via Apple's system <code>PhotosPicker</code>; PawHandoff only receives the specific 1–3 photos you choose and compresses them locally.</li>
+          <li><strong>Apple App Store Payments</strong>: Optional PawHandoff Pro purchases and renewals are handled entirely by Apple StoreKit 2.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Non-Veterinary Notice &amp; Contact</h2>
+        <p>PawHandoff is an objective visit record tool and does not provide veterinary medical diagnosis or advice. Questions? Contact <strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>.</p>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <header>
+        <div class="badge">纯本地优先 · 不收集数据（Data Not Collected）</div>
+        <h1>宠托交接（PawHandoff）隐私政策</h1>
+        <p class="meta">生效日期：2026 年 12 月 9 日 · <a href="./index.html">产品首页</a> · <a href="./support.html">技术支持</a></p>
+      </header>
+
+      <section>
+        <h2>1. 核心隐私承诺</h2>
+        <p><strong>宠托交接（PawHandoff）是一款纯本地优先的宠物上门喂养与寄养交接记录工具。</strong>我们不要求注册账号，不建设用户数据云端服务器，不接入任何第三方广告、统计或行为追踪 SDK，也不向任何第三方出售或共享你及客户的任何信息。</p>
+      </section>
+
+      <section>
+        <h2>2. 客户门禁、照片与业务数据存储</h2>
+        <ul>
+          <li>你录入的宠物主称呼、毛孩偏好、小区踩点、上门服务单、打点时间线、选中的现场萌照及临时门锁密码，默认保存在本机苹果沙箱（SwiftData）中。</li>
+          <li><strong>门锁密码一键清除</strong>：结单后你可在服务单或客户页一键清除该客户的门锁密码与详细门牌号，或永久彻底删除该客户全部档案与照片。</li>
+          <li><strong>Apple iCloud 私有同步（可选）</strong>：开启同步后，数据仅在你自己的同一 Apple ID 设备间通过 Apple CloudKit 私有数据库同步，开发者无法读取或导出。</li>
+          <li><strong>端侧 AES-256 加密备份</strong>：导出 <code>.pawbackup</code> 备份文件完全在本机采用 PBKDF2-HMAC-SHA256 + AES-256-GCM 加密，口令仅由你保管，开发者无法找回。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. 权限与应用内购买说明</h2>
+        <ul>
+          <li><strong>Face ID / 设备密码（可选）</strong>：仅在开启本机隐私锁时调用系统 LocalAuthentication，本应用不获取或存储任何凭据。</li>
+          <li><strong>零相册权限选图</strong>：通过系统 <code>PhotosPicker</code> 仅获取你主动挑选的 1～3 张毛孩现场照片并端侧压缩，不读取相册其他照片。</li>
+          <li><strong>应用内购买</strong>：PawHandoff Pro 订阅与买断全部通过 Apple App Store（StoreKit 2）处理。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. 使用边界与联系我们</h2>
+        <p>本应用仅用于客观记录上门喂养与宠物寄养交接过程，不提供兽医诊疗诊断或用药指导。如有疑问请联系：<strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>。</p>
+      </section>
+    </div>
   </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    }
+    (function init() {
+      const hash = (location.hash || '').toLowerCase();
+      if (hash === '#zh') return setLang('zh');
+      if (hash === '#en') return setLang('en');
+      const isZh = (navigator.language || '').toLowerCase().startsWith('zh');
+      setLang(isZh ? 'zh' : 'en');
+    })();
+  </script>
 </body>
 </html>
