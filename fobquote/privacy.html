@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — FOBQuote (外贸秒报)</title>
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root {
+      --bg: #f4f6fa; --card: #ffffff; --text: #161d26; --muted: #5a6778;
+      --accent: #0f2d4a; --border: #dde3ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.72;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+    .topbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .lang-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    header, section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px 22px; margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent);
+      background: rgba(15, 45, 74, 0.09); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    h2 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
+    p, li { font-size: 15px; }
+    ul { margin: 6px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .meta { margin: 0; color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    [data-lang] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-zh [data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body class="lang-en">
+  <main class="wrap">
+    <div class="topbar">
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+    </div>
+
+    <div data-lang="en">
+      <header>
+        <div class="badge">Local-First · Data Not Collected</div>
+        <h1>FOBQuote Privacy Policy</h1>
+        <p class="meta">Effective Date: December 19, 2026 · <a href="./index.html">Home</a> · <a href="./support.html">Support</a></p>
+      </header>
+
+      <section>
+        <h2>1. Zero Data Collection</h2>
+        <p><strong>FOBQuote (外贸秒报) is a 100% local-first offline iOS utility.</strong> We require no user account, operate zero remote servers for your pricing or customer records, embed zero third-party analytics, advertising, or crash-tracking SDKs, and never sell or share your business data.</p>
+      </section>
+
+      <section>
+        <h2>2. Where Your Commercial Data Lives</h2>
+        <ul>
+          <li><strong>On-Device Storage</strong>: Product SKUs, factory RMB costs, tax rebate rates, quotations, exporter profile, and bank details are stored locally inside your iPhone's encrypted app sandbox via Apple SwiftData.</li>
+          <li><strong>Optional Apple iCloud Private Database</strong>: When iCloud is signed in on your device, your product catalog and quotations may sync privately across your own Apple ID devices via Apple CloudKit Private Database. Your exporter profile and bank details stay strictly device-local. The developer has zero access to your iCloud data.</li>
+          <li><strong>Buyer-Safe PDF &amp; Text Exports</strong>: Generated PDFs and copied text quotes are created strictly on-device and never include your factory RMB costs, tax rebates, or profit margins.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Permissions &amp; In-App Purchases</h2>
+        <ul>
+          <li><strong>Face ID / Passcode (Optional)</strong>: Used only if you enable Privacy Lock via Apple LocalAuthentication; biometric data never leaves iOS.</li>
+          <li><strong>Photo Selection (Zero Library Permission)</strong>: Product thumbnails and company logos use Apple's system <code>PhotosPicker</code>; FOBQuote only accesses the exact image you select.</li>
+          <li><strong>Apple StoreKit 2</strong>: Optional FOBQuote Pro subscriptions and lifetime purchases are processed entirely by Apple.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Disclaimer &amp; Contact</h2>
+        <p>FOBQuote is an offline calculation and document-formatting utility only and does not provide tax, customs, financial, or legal advice. Contact: <strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>.</p>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <header>
+        <div class="badge">纯本地优先 · 不收集数据（Data Not Collected）</div>
+        <h1>外贸秒报（FOBQuote）隐私政策</h1>
+        <p class="meta">生效日期：2026 年 12 月 19 日 · <a href="./index.html">产品首页</a> · <a href="./support.html">技术支持</a></p>
+      </header>
+
+      <section>
+        <h2>1. 核心隐私承诺</h2>
+        <p><strong>外贸秒报（FOBQuote）是一款纯本地优先的离线外贸报价与单证生成工具。</strong>我们不要求注册或登录账号，不运营任何用于存放用户商业报价的远程服务器，不接入任何第三方广告、统计或行为追踪 SDK，绝不收集、出售或共享您的工厂底价与客户信息。</p>
+      </section>
+
+      <section>
+        <h2>2. 商业数据存储方式</h2>
+        <ul>
+          <li><strong>本机沙箱存储</strong>：您的产品 SKU、工厂成本、退税率、客户报价单、公司抬头及银行收款资料全部保存在本机苹果 SwiftData 数据库中。</li>
+          <li><strong>Apple iCloud 私有同步（可选）</strong>：如您的设备已开启 iCloud，产品库与报价单可通过您本人的 Apple CloudKit 私有数据库在自己的苹果设备间同步；公司抬头与银行账号仅保留在本机。开发者无权亦无法读取任何 iCloud 数据。</li>
+          <li><strong>客户安全导出</strong>：所有 PI、装箱单 PDF 及复制文本均在端侧本地渲染，绝不泄露人民币成本、退税额与利润率。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. 系统权限与内购说明</h2>
+        <ul>
+          <li><strong>面容 ID / 设备密码（可选）</strong>：仅在您手动开启应用锁时调用系统 LocalAuthentication 接口，生物特征永不离开设备。</li>
+          <li><strong>产品图与公司 Logo（零相册全量权限）</strong>：采用苹果系统 <code>PhotosPicker</code> 选图器，仅访问您主动点选的单张图片并在本地压缩。</li>
+          <li><strong>Apple 内购支付</strong>：FOBQuote Pro 年度订阅与永久买断完全由苹果 StoreKit 2 安全处理。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. 免责声明与联系我们</h2>
+        <p>本应用仅作外贸报价测算与单证排版辅助，不构成税务、报关或法律意见。如有任何隐私疑问，请联系 <strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>。</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    }
+    (function init() {
+      const pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('zh') ? 'zh' : 'en');
+    })();
+  </script>
+</body>
+</html>
