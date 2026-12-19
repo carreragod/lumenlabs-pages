@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — AQLSnap (外贸验货宝)</title>
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root { --bg: #f3f7f5; --card: #ffffff; --text: #15211e; --muted: #586c66; --accent: #0d3831; --border: #d8e4df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+    .topbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .lang-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    header, section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); background: rgba(13, 56, 49, 0.1); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    h2 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
+    p, li { font-size: 15px; }
+    ul { margin: 6px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .meta { margin: 0; color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    [data-lang] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-zh [data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body class="lang-en">
+  <main class="wrap">
+    <div class="topbar">
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+    </div>
+
+    <div data-lang="en">
+      <header>
+        <div class="badge">Local-First · Data Not Collected</div>
+        <h1>AQLSnap Privacy Policy</h1>
+        <p class="meta">Effective Date: December 19, 2026 · <a href="./index.html">Home</a> · <a href="./support.html">Support</a></p>
+      </header>
+      <section>
+        <h2>1. Zero Data Collection</h2>
+        <p><strong>AQLSnap (外贸验货宝) is a 100% local-first offline iOS utility.</strong> We require no user account, operate zero remote servers for your inspection reports or defect photos, embed zero third-party analytics or ad SDKs, and never sell or share your business records.</p>
+      </section>
+      <section>
+        <h2>2. Data Storage &amp; Optional iCloud Sync</h2>
+        <ul>
+          <li>All AQL inspection reports, PO numbers, defect records, and photos are stored locally via Apple SwiftData and processed strictly on-device.</li>
+          <li>When iCloud is enabled, records may sync privately across your own Apple ID devices via Apple CloudKit Private Database. Your company branding profile stays strictly device-local. The developer has zero access to your data.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>3. Permissions &amp; StoreKit 2</h2>
+        <ul>
+          <li><strong>Camera &amp; PhotosPicker</strong>: Used only when you capture or select defect photos on-site; EXIF timestamps are read locally.</li>
+          <li><strong>Face ID / Passcode (Optional)</strong>: Used only if you enable App Lock via Apple LocalAuthentication.</li>
+          <li><strong>In-App Purchases</strong>: Optional AQLSnap Pro purchases are handled entirely by Apple StoreKit 2.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>4. Disclaimer &amp; Contact</h2>
+        <p>AQLSnap is an offline calculation and visual documentation utility only and does not replace accredited third-party inspection certificates. Contact: <strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>.</p>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <header>
+        <div class="badge">纯本地优先 · 不收集数据（Data Not Collected）</div>
+        <h1>外贸验货宝（AQLSnap）隐私政策</h1>
+        <p class="meta">生效日期：2026 年 12 月 19 日 · <a href="./index.html">产品首页</a> · <a href="./support.html">技术支持</a></p>
+      </header>
+      <section>
+        <h2>1. 核心隐私承诺</h2>
+        <p><strong>外贸验货宝（AQLSnap）是一款纯本地优先的离线外贸验货工具。</strong>无需注册账号，不建设远程业务数据库，不接入任何第三方广告、统计或行为追踪 SDK，绝不收集、出售或共享您的客户订单与工厂品控报告。</p>
+      </section>
+      <section>
+        <h2>2. 数据存储与 iCloud 私有同步</h2>
+        <ul>
+          <li>所有验货单、PO 号、缺陷统计与实拍证据照片均保存在本机 SwiftData 沙箱中，水印标注与 PDF 生成 100% 在本机离线完成。</li>
+          <li>开启 iCloud 后仅通过您本人的 Apple CloudKit 私有数据库同步，开发者无法查看或访问。</li>
+        </ul>
+      </section>
+      <section>
+        <h2>3. 系统权限与内购说明</h2>
+        <ul>
+          <li><strong>相机与零权限选图</strong>：仅用于拍摄或点选不良品证据图，本地读取原始 EXIF 拍摄时间。</li>
+          <li><strong>面容 ID / 设备密码（可选）</strong>：仅在开启应用锁时调用系统 LocalAuthentication。</li>
+          <li><strong>Apple StoreKit 2 内购</strong>：AQLSnap Pro 订阅与买断由苹果全权安全处理。</li>
+        </ul>
+      </section>
+      <section>
+        <h2>4. 免责声明与联系我们</h2>
+        <p>本应用仅作离线抽检计算与报告排版辅助，不替代第三方权威检测机构法定证书。联系我们：<strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>。</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    }
+    (function init() {
+      const pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('zh') ? 'zh' : 'en');
+    })();
+  </script>
+</body>
+</html>

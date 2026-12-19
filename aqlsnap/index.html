@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQLSnap (外贸验货宝) — Offline ISO 2859-1 AQL Calculator &amp; PSI QC Report PDF</title>
+  <meta name="description" content="AQLSnap is a 100% offline, zero-ad iOS quality inspection utility: official ISO 2859-1 / ANSI Z1.4 AQL sampling tables, √N carton pull calculator, stamped defect photos, and clean zero-watermark PSI QC Report PDFs." />
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root { --bg: #f3f7f5; --card: #ffffff; --text: #15211e; --muted: #586c66; --accent: #0d3831; --accent-dark: #08231f; --gold: #d4961b; --accent-soft: rgba(13, 56, 49, 0.1); --border: #d8e4df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 24px 18px 68px; }
+    .topbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .lang-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hero { background: linear-gradient(140deg, var(--accent), var(--accent-dark)); color: #fff; border-radius: 24px; padding: 28px 24px; display: flex; gap: 20px; align-items: center; margin-bottom: 18px; box-shadow: 0 12px 30px rgba(13, 56, 49, 0.2); }
+    .icon { width: 86px; height: 86px; border-radius: 20px; box-shadow: 0 8px 22px rgba(0,0,0,0.28); flex-shrink: 0; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; color: #f6ce6e; background: rgba(212, 150, 27, 0.2); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    h1 { margin: 0 0 6px; font-size: 27px; line-height: 1.25; }
+    .subtitle { margin: 0; color: rgba(255,255,255,0.85); font-size: 14.8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; }
+    h2 { margin: 0 0 8px; font-size: 17px; color: var(--accent); }
+    p { margin: 0 0 8px; font-size: 14.5px; }
+    p:last-child { margin-bottom: 0; }
+    .links { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--accent-soft); color: var(--accent); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    [data-lang] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-zh [data-lang="zh"] { display: block; }
+    @media (max-width: 600px) { .hero { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body class="lang-en">
+  <main class="wrap">
+    <div class="topbar">
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+    </div>
+
+    <div data-lang="en">
+      <section class="hero">
+        <img class="icon" src="./app-icon.png" alt="AQLSnap App Icon" />
+        <div>
+          <div class="badge">ISO 2859-1 / ANSI Z1.4 · 100% Offline · Zero Ads</div>
+          <h1>AQLSnap — QC &amp; PSI Report</h1>
+          <p class="subtitle">Built for export QC inspectors, merchandisers, and factory QA managers: instant AQL sampling plans, √N carton pulls, auto-stamped defect photos, and audit-ready Pre-Shipment Inspection (PSI) Report PDFs straight from the factory floor.</p>
+        </div>
+      </section>
+
+      <div class="grid">
+        <article class="card">
+          <h2>Official ISO 2859-1 / ANSI Z1.4</h2>
+          <p>Calculates exact Code Letters, sample sizes, Ac/Re accept/reject thresholds (with full arrow-following rules), Critical/Major/Minor verdicts, and √N random carton pulls completely offline.</p>
+        </article>
+        <article class="card">
+          <h2>Stamped Defect Evidence + PSI PDF</h2>
+          <p>Capture or pick defect photos (keeping original EXIF capture times), auto-burn severity badges and PO#/SKU timestamps, and export clean zero-watermark English or Bilingual PSI Inspection PDFs.</p>
+        </article>
+        <article class="card">
+          <h2>Local-First Factory Privacy</h2>
+          <p>Zero account signup, zero cloud tracking, optional Apple iCloud Private sync, Face ID app lock, and reusable defect libraries.</p>
+        </article>
+      </div>
+
+      <section class="links">
+        <div>
+          <strong>Need support or privacy details?</strong>
+          <p style="color: var(--muted); font-size: 13.5px;">AQLSnap follows Apple's Data Not Collected policy with zero third-party SDKs.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="./support.html">Support &amp; FAQ</a>
+          <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+        </div>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <section class="hero">
+        <img class="icon" src="./app-icon.png" alt="外贸验货宝图标" />
+        <div>
+          <div class="badge">ISO 2859-1 / ANSI Z1.4 · 纯离线 · 零广告</div>
+          <h1>外贸验货宝（AQLSnap）</h1>
+          <p class="subtitle">专为外贸跟单员、工厂品控与独立验货员打造：纯离线秒算 AQL 抽检方案与 √N 抽箱数，现场分级记录缺陷并自动烧录证据水印，2 分钟导出专业无水印英文/双语 PSI 验货报告 PDF。</p>
+        </div>
+      </section>
+
+      <div class="grid">
+        <article class="card">
+          <h2>完整内置 ISO 2859-1 标准表</h2>
+          <p>支持一般 I/II/III 及特殊 S-1~S-4 水平，完整遵循箭头顺延规则，输入订单批量即刻输出抽样代码、抽检数、致命/严重/轻微 Ac/Re 判定线与 √N 抽箱数。</p>
+        </article>
+        <article class="card">
+          <h2>缺陷水印实拍 + 专业 PSI PDF</h2>
+          <p>告别回酒店熬夜拼 Word！现场拍照或选图自动标注缺陷等级、数量、PO# 与拍摄时间戳，自动判定 PASS/FAIL 并一键导出无水印英文/双语验货报告 PDF。</p>
+        </article>
+        <article class="card">
+          <h2>纯本地离线 · 零登录追踪</h2>
+          <p>工厂车间无网畅用，所有验货报告与缺陷照片仅保存于本机及您的 Apple 私有 iCloud，支持面容 ID 应用锁与离线 JSON 台账备份。</p>
+        </article>
+      </div>
+
+      <section class="links">
+        <div>
+          <strong>需要帮助或查看隐私说明？</strong>
+          <p style="color: var(--muted); font-size: 13.5px;">外贸验货宝坚持 Data Not Collected 原则，无第三方统计与广告 SDK。</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="./support.html">使用支持与 FAQ</a>
+          <a class="btn btn-secondary" href="./privacy.html">隐私政策</a>
+        </div>
+      </section>
+    </div>
+
+    <footer>© 2026 Lumen Labs · <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    }
+    (function init() {
+      const pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('zh') ? 'zh' : 'en');
+    })();
+  </script>
+</body>
+</html>

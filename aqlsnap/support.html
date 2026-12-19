@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; FAQ — AQLSnap (外贸验货宝)</title>
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root { --bg: #f3f7f5; --card: #ffffff; --text: #15211e; --muted: #586c66; --accent: #0d3831; --border: #d8e4df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+    .topbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .lang-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    header, section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    h2 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
+    p { margin: 0 0 8px; font-size: 15px; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    [data-lang] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-zh [data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body class="lang-en">
+  <main class="wrap">
+    <div class="topbar">
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+    </div>
+
+    <div data-lang="en">
+      <header>
+        <h1>AQLSnap Support &amp; FAQ</h1>
+        <p class="muted"><a href="./index.html">Home</a> · <a href="./privacy.html">Privacy Policy</a></p>
+      </header>
+      <section>
+        <h2>Which AQL standard does AQLSnap follow?</h2>
+        <p>AQLSnap implements the official ISO 2859-1 / ANSI/ASQ Z1.4 Single Sampling Plan for Normal Inspection across General Levels I–III and Special Levels S-1 through S-4, including all arrow-following sample shifts and the √N random carton pull rule.</p>
+      </section>
+      <section>
+        <h2>How do I restore AQLSnap Pro or redeem an Offer / Promo Code?</h2>
+        <p>Open <strong>Settings → Restore Purchases</strong> to restore any active Pro subscription or Lifetime purchase on your Apple Account. To redeem an Apple Offer Code, tap <strong>Settings → Redeem Offer Code</strong>.</p>
+      </section>
+      <section>
+        <h2>Contact Support</h2>
+        <p>Questions or QA team feedback: <strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>.</p>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <header>
+        <h1>外贸验货宝（AQLSnap）使用支持与 FAQ</h1>
+        <p class="muted"><a href="./index.html">产品首页</a> · <a href="./privacy.html">隐私政策</a></p>
+      </header>
+      <section>
+        <h2>外贸验货宝依据哪套抽检标准计算？</h2>
+        <p>完整内置 ISO 2859-1 / ANSI/ASQ Z1.4 正常单次抽样方案（覆盖 G-I/II/III 与 S-1~S-4），精确执行标准表上下箭头顺延抽样规则及行业通用的 √N 随机抽箱公式。</p>
+      </section>
+      <section>
+        <h2>如何恢复 Pro 购买或兑换优惠码？</h2>
+        <p>进入「设置 → 恢复购买」即可恢复已购 Pro 权益；如需兑换苹果官方优惠码，点击「设置 → 兑换优惠码」即可。</p>
+      </section>
+      <section>
+        <h2>联系开发者</h2>
+        <p>欢迎发邮件提建议或反馈问题：<strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>。</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    }
+    (function init() {
+      const pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('zh') ? 'zh' : 'en');
+    })();
+  </script>
+</body>
+</html>
