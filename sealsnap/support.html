@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; FAQ — SealSnap (监装印记)</title>
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root { --bg: #f3f6f8; --card: #ffffff; --text: #162028; --muted: #586875; --accent: #0e3a47; --border: #dce4ea; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+    .topbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .lang-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    header, section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    h2 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
+    p { margin: 0 0 8px; font-size: 15px; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    [data-lang] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-zh [data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body class="lang-en">
+  <main class="wrap">
+    <div class="topbar">
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+    </div>
+
+    <div data-lang="en">
+      <header>
+        <h1>SealSnap Support &amp; FAQ</h1>
+        <p class="muted"><a href="./index.html">Home</a> · <a href="./privacy.html">Privacy Policy</a></p>
+      </header>
+
+      <section>
+        <h2>What happens if I typed the wrong Seal# or PO# after taking photos?</h2>
+        <p>SealSnap stores your clean original photo and renders the telemetry stamp dynamically. Simply tap "Edit" on the shipment, correct the PO#, Container#, or Seal#, and every single photo and PDF report updates instantly—zero reshoots needed.</p>
+      </section>
+
+      <section>
+        <h2>What does "ISO 6346 Valid" mean on Container Numbers?</h2>
+        <p>Shipping container IDs consist of 4 letters + 6 serial digits + 1 mathematical check digit defined by ISO 6346. SealSnap validates that check digit offline as you type so typos never slip onto shipping documents.</p>
+      </section>
+
+      <section>
+        <h2>How do I restore SealSnap Pro or redeem an Offer / Promo Code?</h2>
+        <p>Open <strong>Settings → Restore Purchases</strong> to restore your active Pro subscription or Lifetime purchase. To redeem an Apple Offer Code, tap <strong>Settings → Redeem Offer Code</strong> (or redeem a Lifetime Promo Code in the App Store app).</p>
+      </section>
+
+      <section>
+        <h2>Contact Support</h2>
+        <p>Questions or factory team requests: <strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>.</p>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <header>
+        <h1>监装印记（SealSnap）使用支持与 FAQ</h1>
+        <p class="muted"><a href="./index.html">产品首页</a> · <a href="./privacy.html">隐私政策</a></p>
+      </header>
+
+      <section>
+        <h2>拍完照才发现封条号或 PO 号输错了怎么办？</h2>
+        <p>监装印记在本地保留原始照片并动态烧录监装水印。只需点击装柜单右上角「编辑」修正 PO#、柜号或封号，全套照片水印和 PDF 报告会立刻自动同步更新，无需重新拍照。</p>
+      </section>
+
+      <section>
+        <h2>柜号旁边的「ISO 6346 校验通过」是什么？</h2>
+        <p>国际标准集装箱号由 4 位字母 + 6 位箱号 + 1 位校验码组成。监装印记会在您录入时离线计算 ISO 6346 校验位，及时发现抄错的柜号，避免报关或提单出错。</p>
+      </section>
+
+      <section>
+        <h2>如何恢复 Pro 购买或兑换优惠码？</h2>
+        <p>进入「设置 → 恢复购买」即可恢复当前 Apple 账号的 Pro 权益；如需使用苹果官方优惠码，可在「设置 → 兑换优惠码」直接兑换（买断版兑换码可在 App Store 应用内兑换）。</p>
+      </section>
+
+      <section>
+        <h2>联系开发者</h2>
+        <p>欢迎发邮件反馈建议或定制需求：<strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong>。</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    }
+    (function init() {
+      const pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('zh') ? 'zh' : 'en');
+    })();
+  </script>
+</body>
+</html>

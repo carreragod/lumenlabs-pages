@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SealSnap (监装印记) — Container Loading Watermark Camera &amp; Inspection Report PDF</title>
+  <meta name="description" content="SealSnap is a 100% offline, zero-ad iOS container loading inspection camera and PDF report builder: auto-burn PO#, ISO 6346 Container#, Seal#, 6-stage loading progress &amp; EXIF timestamps, and export clean zero-watermark Container Loading Reports." />
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root {
+      --bg: #f3f6f8;
+      --card: #ffffff;
+      --text: #162028;
+      --muted: #586875;
+      --accent: #0e3a47;
+      --accent-dark: #092530;
+      --amber: #e67e22;
+      --accent-soft: rgba(14, 58, 71, 0.1);
+      --border: #dce4ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.72;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 24px 18px 68px; }
+    .topbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .lang-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hero {
+      background: linear-gradient(140deg, var(--accent), var(--accent-dark));
+      color: #fff; border-radius: 24px; padding: 28px 24px;
+      display: flex; gap: 20px; align-items: center; margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(14, 58, 71, 0.2);
+    }
+    .icon { width: 86px; height: 86px; border-radius: 20px; box-shadow: 0 8px 22px rgba(0,0,0,0.28); flex-shrink: 0; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      color: #f8b86a; background: rgba(230, 126, 34, 0.2);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 27px; line-height: 1.25; }
+    .subtitle { margin: 0; color: rgba(255,255,255,0.85); font-size: 14.8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; }
+    h2 { margin: 0 0 8px; font-size: 17px; color: var(--accent); }
+    p { margin: 0 0 8px; font-size: 14.5px; }
+    p:last-child { margin-bottom: 0; }
+    .links {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--accent-soft); color: var(--accent); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    [data-lang] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-zh [data-lang="zh"] { display: block; }
+    @media (max-width: 600px) { .hero { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body class="lang-en">
+  <main class="wrap">
+    <div class="topbar">
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+    </div>
+
+    <div data-lang="en">
+      <section class="hero">
+        <img class="icon" src="./app-icon.png" alt="SealSnap App Icon" />
+        <div>
+          <div class="badge">100% Offline · Zero Ads · ISO 6346 Verified</div>
+          <h1>SealSnap — Container Load Log</h1>
+          <p class="subtitle">Built for export merchandisers, factory QC teams, and cargo inspectors: auto-stamp PO#, Container#, Bolt Seal#, 6 loading stages, and EXIF timestamps onto every photo—and ship a clean zero-watermark Container Loading Report PDF in 2 minutes.</p>
+        </div>
+      </section>
+
+      <div class="grid">
+        <article class="card">
+          <h2>Auto-Burn Loading Stamps</h2>
+          <p>Shoot on-site or pick existing dock photos (preserving original EXIF capture times). Burn PO#, ISO 6346 validated Container#, Seal#, stage badge, and timestamp automatically. Fix a seal typo once and every photo re-stamps cleanly.</p>
+        </article>
+        <article class="card">
+          <h2>6-Stage Checklist + Clean PDF</h2>
+          <p>Follow the standard 6-step export sequence (Empty → Half → Full → Half-Door → Closed Doors → Seal Close-Up) plus a 7-point container dry/light-tight checklist, exported as a crisp English or Bilingual A4 PDF.</p>
+        </article>
+        <article class="card">
+          <h2>Built for Zero-Signal Factory Yards</h2>
+          <p>100% local offline operation with optional Apple iCloud Private sync, Face ID lock, and reusable buyer/warehouse presets. Zero account signup, zero cloud tracking, zero watermarks.</p>
+        </article>
+      </div>
+
+      <section class="links">
+        <div>
+          <strong>Need support or privacy details?</strong>
+          <p style="color: var(--muted); font-size: 13.5px;">SealSnap follows Apple's Data Not Collected standard with zero third-party SDKs.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="./support.html">Support &amp; FAQ</a>
+          <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+        </div>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <section class="hero">
+        <img class="icon" src="./app-icon.png" alt="监装印记图标" />
+        <div>
+          <div class="badge">纯本地离线 · 零广告 · ISO 6346 柜号校验</div>
+          <h1>监装印记（SealSnap）</h1>
+          <p class="subtitle">专为外贸跟单员、工厂 QC 与货代监装打造：拍照或选图自动烧录 PO 单号、集装箱号、封条号、6 步装柜进度与精确时间戳，2 分钟导出干净无水印英文 Container Loading Report PDF 发给海外客户留档。</p>
+        </div>
+      </section>
+
+      <div class="grid">
+        <article class="card">
+          <h2>监装水印自动烧录 &amp; 随时纠错</h2>
+          <p>支持现场拍照或从相册选图（自动读取原始 EXIF 拍摄时间），自动校验 ISO 6346 集装箱校验位，烧录高对比度 PO# / 柜号 / 封条号 / 阶段水印。改错封号只需改一次，全套照片水印自动刷新。</p>
+        </article>
+        <article class="card">
+          <h2>6 步装柜留证 + 专业 PDF 报告</h2>
+          <p>覆盖标准 6 步装柜序列（空柜 → 半柜 → 满柜 → 半关门 → 全关门 → 封条特写）与 7 项柜况查验清单，一键生成无水印英文/中英双语 A4 监装报告 PDF 及 WhatsApp / 微信文本摘要。</p>
+        </article>
+        <article class="card">
+          <h2>工厂园区无网畅用 · 纯本地安全</h2>
+          <p>无需注册登录、零广告追踪，所有照片与装柜台账保存在本机及您的 Apple 私有 iCloud，支持面容 ID 应用锁与常用客户/仓库一键模板。</p>
+        </article>
+      </div>
+
+      <section class="links">
+        <div>
+          <strong>需要帮助或查看隐私说明？</strong>
+          <p style="color: var(--muted); font-size: 13.5px;">监装印记严格坚持不收集用户数据（Data Not Collected），零第三方统计 SDK。</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="./support.html">使用支持与 FAQ</a>
+          <a class="btn btn-secondary" href="./privacy.html">隐私政策</a>
+        </div>
+      </section>
+    </div>
+
+    <footer>© 2026 Lumen Labs · <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    }
+    (function init() {
+      const pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('zh') ? 'zh' : 'en');
+    })();
+  </script>
+</body>
+</html>
