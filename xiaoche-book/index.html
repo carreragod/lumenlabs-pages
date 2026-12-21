@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《校车点名小本》详细使用手册</title>
+  <meta name="description" content="《校车点名小本》微信小程序官方详细使用手册：首次激活全校管理员、手动建校车与 Excel 批量导入全校名单、跟车老师分车绑定与权限隔离、每日 30 秒电子点名与通知、逐趟台账与周/月异常汇总。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot">校</span>
+        <span>校车点名小本 · 使用手册</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="#sec-roles">角色分工</a>
+        <a class="nav-pill" href="#sec-setup">建车与导名单</a>
+        <a class="nav-pill" href="#sec-teacher">老师绑定</a>
+        <a class="nav-pill" href="#sec-rollcall">每日点名</a>
+        <a class="nav-pill" href="#sec-history">台账统计</a>
+        <a class="nav-pill" href="#sec-faq">常见问题</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="doc-layout" id="top">
+    <aside class="toc-sidebar">
+      <p class="toc-title">手册目录</p>
+      <ul class="toc-list">
+        <li><a href="#sec-roles">1. 角色分工与体验模式</a></li>
+        <li><a href="#sec-init" class="sub">1.2 首次激活与免登录体验</a></li>
+        <li><a href="#sec-setup">2. 管理员 0→1 建车队与学生名单</a></li>
+        <li><a href="#sec-bus-manual" class="sub">2.1 方式一：手动建校车与趟次</a></li>
+        <li><a href="#sec-bus-excel" class="sub">2.2 方式二：Excel 批量导入全校</a></li>
+        <li><a href="#sec-teacher">3. 录入跟车老师与认领绑定</a></li>
+        <li><a href="#sec-student">4. 日常单个学生快搜与调车</a></li>
+        <li><a href="#sec-rollcall">5. 跟车老师每日 30 秒点名 SOP</a></li>
+        <li><a href="#sec-notify" class="sub">5.2 拆条通知班主任与致电家长</a></li>
+        <li><a href="#sec-history">6. 乘车台账与周/月异常汇总</a></li>
+        <li><a href="#sec-privacy">7. 隐私脱敏与短信说明</a></li>
+        <li><a href="#sec-faq">8. 常见问题 FAQ</a></li>
+      </ul>
+      <div class="toc-actions">
+        <button class="copy-btn" onclick="window.print()">打印 / 存为 PDF</button>
+        <button class="copy-btn" onclick="copyText(window.location.href, '已复制手册网址')">复制本页链接</button>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div class="hero-badge">《校车点名小本》微信小程序 · 官方操作手册（v1.0.2）</div>
+        <h1>《校车点名小本》详细使用手册</h1>
+        <p>面向学校后勤主任、园长及随车跟车老师的校车电子点名工具。彻底告别纸质名单打钩、发错班主任微信和月底手工统计，按照本手册 3 分钟即可完成全校启用。</p>
+        <div class="role-bar">
+          <a class="role-chip" href="#sec-setup">我是管理员：建车队与导名单 →</a>
+          <a class="role-chip" href="#sec-teacher">我是老师：如何认领绑定 →</a>
+          <a class="role-chip" href="#sec-rollcall">每日 30 秒点名与通知 →</a>
+          <a class="role-chip" href="#sec-history">查台账与周/月汇总 →</a>
+        </div>
+      </section>
+
+      <details class="mobile-toc">
+        <summary>展开目录快速跳转 ▾</summary>
+        <ul class="toc-list" style="margin-top:10px;">
+          <li><a href="#sec-roles">1. 角色分工与免登录演示</a></li>
+          <li><a href="#sec-setup">2. 管理员建车队（手动建车 / Excel 批量导入）</a></li>
+          <li><a href="#sec-teacher">3. 录入跟车老师与微信认领绑定</a></li>
+          <li><a href="#sec-student">4. 日常单个学生快搜与调车</a></li>
+          <li><a href="#sec-rollcall">5. 跟车老师每日 30 秒点名与通知</a></li>
+          <li><a href="#sec-history">6. 乘车台账与周/月异常汇总</a></li>
+          <li><a href="#sec-privacy">7. 隐私脱敏与短信模式说明</a></li>
+          <li><a href="#sec-faq">8. 高频常见问题 FAQ</a></li>
+        </ul>
+      </details>
+
+      <!-- Section 1 -->
+      <section class="doc-section" id="sec-roles">
+        <h2><span class="sec-num">1</span>先看懂：3 类使用角色与权限分工</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>角色</th>
+                <th>对应人员</th>
+                <th>可见数据范围</th>
+                <th>核心职责与常用入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>全校管理员</strong></td>
+                <td>园长 / 后勤主任 / 车队负责人</td>
+                <td><strong>全校所有校车</strong>、全部老师、全部学生与完整历史台账</td>
+                <td>底部 <span class="ui-tab">车次管理</span>：新建/编辑校车与趟次、Excel 一键导全校名单、日常微调学生、给跟车老师分车授权、查看全校周/月异常统计。</td>
+              </tr>
+              <tr>
+                <td><strong>跟车老师</strong></td>
+                <td>随车老师 / 照管员</td>
+                <td><strong>仅限管理员勾选负责的校车</strong>（校内按车严格隔离）</td>
+                <td>底部 <span class="ui-tab">校车点名</span> 与 <span class="ui-tab">乘车记录</span>：每日发车点名、按班主任拆条复制出勤通知、一键致电缺席/迟到学生家长、查自己负责校车的历史台账。</td>
+              </tr>
+              <tr>
+                <td><strong>免登录体验者</strong></td>
+                <td>首次试用评估人员</td>
+                <td>本地沙盒模拟数据（9 辆模拟校车，不污染真实数据）</td>
+                <td>未绑定时点首页 <span class="ui-btn">免登录体验演示版（9 辆校车模拟数据）</span> 即可完整试用全流程，支持顶部 <span class="ui-btn">切换身份 ▾</span> 对比管理员与跟车老师视角。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="sec-init">1.2 首次打开：激活本校首位全校管理员</h3>
+        <div class="step-flow">
+          <div class="step-card">
+            <div class="step-idx">1</div>
+            <div class="step-body">
+              <strong class="step-head">首位管理员激活（仅需操作一次）</strong>
+              空白环境首次打开《校车点名小本》时，页面会自动展示「首次使用 · 激活本校管理员」卡片。填入<strong>您的姓名</strong>（如 <code>王主任</code>）与 <strong>11 位手机号</strong>，点击 <span class="ui-btn">激活为全校管理员</span> 即可完成初始化。
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">2</div>
+            <div class="step-body">
+              <strong class="step-head">随时查看内置 3 分钟指南</strong>
+              激活完成后进入底部 <span class="ui-tab">车次管理</span>，空白车队顶部会展示「🚀 新车队快速开局 3 步」引导卡，后续随时点顶部校名右侧的 <span class="ui-btn">使用指南</span> 也可重新查看快捷指引。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="doc-section" id="sec-setup">
+        <h2><span class="sec-num">2</span>管理员建校车、趟次与全校学生名单</h2>
+        <p>系统提供<strong>两种建车队方式</strong>：车辆少（1～3 辆）可直接手机手动新建；全校名单已有表格，直接用一张 Excel / CSV 表一次性把所有校车、趟次和学生全部建齐！</p>
+
+        <h3 id="sec-bus-manual">2.1 方式一：手机手动新建校车与趟次</h3>
+        <ol>
+          <li>进入底部 <span class="ui-tab">车次管理</span>，点击引导卡的 <span class="ui-btn">+ 手动建第 1 辆校车</span>，或点击「校车与趟次管理」右上角 <span class="ui-btn">+ 新增校车</span>。</li>
+          <li>填写<strong>校车名称</strong>（必填，如 <code>1号校车</code>）、<strong>车牌号</strong>（选填，如 <code>粤E·10001校</code>）、<strong>默认跟车老师</strong>（选填，如 <code>陈老师</code>）。</li>
+          <li>配置<strong>发车趟次</strong>（至少 1 趟）：点击 <span class="ui-btn">+ 添加趟次</span> 可配置早第 1 趟、早第 2 趟、晚第 1 趟、晚第 2 趟等；依次填入趟次名称和发车时间（如 <code>07:05</code>、<code>16:40</code>），点右侧标签切换 <span class="tag tag-info">上午</span> / <span class="tag tag-warn">下午</span>，点 <span class="ui-btn">删</span> 移除多余行。</li>
+          <li>点击 <span class="ui-btn">保存校车与趟次</span> 立即生效。后续发车时间微调或换车牌，直接在校车列表点 <span class="ui-btn">编辑车次</span> 修改；若停运可点 <span class="ui-btn">删除车辆</span>（若车上仍有在乘学生会安全拦截防误删）。</li>
+        </ol>
+
+        <h3 id="sec-bus-excel">2.2 方式二：一张 Excel / CSV 表批量导入全校（⭐ 最推荐）</h3>
+        <p><strong>无需先手动建车！</strong>上传标准表格后，系统会自动创建表格中所有不存在的校车和趟次，并一次性批量写入全部学生。</p>
+
+        <h4>1）标准 10 列表头字段规范</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>列号</th>
+                <th>表头名称</th>
+                <th>要求</th>
+                <th>填写说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>校车名称</strong></td><td><span class="tag tag-danger">必填</span></td><td>如 <code>1号校车</code>，同车学生保持名称完全一致。</td></tr>
+              <tr><td>2</td><td>车牌号(选填)</td><td><span class="tag tag-info">选填</span></td><td>如 <code>粤E·10001校</code>，可留空。</td></tr>
+              <tr><td>3</td><td>跟车老师(选填)</td><td><span class="tag tag-info">选填</span></td><td>如 <code>陈老师</code>，仅作车辆备注展示；实际登录账号在下方「老师管理」配置。</td></tr>
+              <tr><td>4</td><td><strong>乘坐趟次</strong></td><td><span class="tag tag-danger">必填</span></td><td>如 <code>早第1趟/晚第1趟</code>。<strong>同一学生坐多趟用 <code>/</code> 分隔</strong>，或拆成两行填写，系统自动合并。</td></tr>
+              <tr><td>5</td><td>发车时间(选填)</td><td><span class="tag tag-info">选填</span></td><td>如 <code>07:05/16:40</code>，与乘坐趟次顺序一一对应。</td></tr>
+              <tr><td>6</td><td><strong>学生姓名</strong></td><td><span class="tag tag-danger">必填</span></td><td>如 <code>周子轩</code>。</td></tr>
+              <tr><td>7</td><td><strong>班级</strong></td><td><span class="tag tag-danger">必填</span></td><td>如 <code>三年级1班</code>、<code>大二班</code>。</td></tr>
+              <tr><td>8</td><td><strong>班主任</strong></td><td><span class="tag tag-danger">必填</span></td><td>如 <code>李梅</code>，用于提交点名后自动「按班主任拆条复制」。</td></tr>
+              <tr><td>9</td><td><strong>家长手机号</strong></td><td><span class="tag tag-danger">必填</span></td><td>标准 11 位手机号，用于点名异常时一键致电确认。</td></tr>
+              <tr><td>10</td><td>上下车站点(选填)</td><td><span class="tag tag-info">选填</span></td><td>如 <code>东门广场站</code>，点名时可按站点快搜。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>标准 10 列表头与示例行（可直接复制进 Excel）：</strong></p>
+        <div class="code-box">
+          <button class="copy-btn dark" onclick="copyById('csv-single', '已复制标准表头与示例')">一键复制</button>
+          <pre id="csv-single">校车名称,车牌号(选填),跟车老师(选填),乘坐趟次,发车时间(选填),学生姓名,班级,班主任,家长手机号,上下车站点(选填)
+1号校车,粤E·10001校,陈老师,早第1趟/晚第1趟,07:05/16:40,周子轩,三年级1班,李梅,13800138001,东门广场站
+1号校车,粤E·10001校,陈老师,早第1趟/晚第1趟,07:05/16:40,林若曦,三年级1班,李梅,13800138002,湖畔小区北门
+2号校车,粤E·10002校,刘老师,早第1趟/晚第2趟,07:10/17:20,黄浩宇,四年级2班,张伟,13800138003,文化公园站</pre>
+        </div>
+
+        <h4>2）小程序内 4 步完成导入</h4>
+        <ol>
+          <li><strong>获取模板</strong>：在「基础数据批量导入（Excel / CSV）」卡片右上角点 <span class="ui-btn">导出模板文件</span> 直接把防乱码模板发到微信/电脑填写，或点 <span class="ui-btn">复制表头</span>；想先体验可点 <span class="ui-btn">填入样例</span>。</li>
+          <li><strong>选择文件或粘贴</strong>：将填好的 <code>.xlsx</code> / <code>.xls</code> / <code>.csv</code> 发到微信「文件传输助手」，在小程序里点 <span class="ui-btn">从微信选 Excel / CSV 文件</span>；也可全选复制粘贴进文本框点 <span class="ui-btn">解析粘贴内容并预览校验</span>。</li>
+          <li><strong>核对校验预览</strong>：系统先试解析，展示涉及校车数、趟次数、可导入学生数及精确到行号的报错行，确认无误再写库。</li>
+          <li><strong>选择模式并写入</strong>：日常加人选 <span class="tag tag-ok">增量合并更新（推荐）</span>（按「姓名+班级+家长手机号」自动去重更新）；新学期全校重排选 <span class="tag tag-danger">覆盖重置旧名单</span>（旧在乘学生自动停乘，历史台账完整保留）。最后点 <span class="ui-btn">确认写入 X 名学生数据</span> 即可。</li>
+        </ol>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="doc-section" id="sec-teacher">
+        <h2><span class="sec-num">3</span>添加跟车老师、分配校车与微信认领绑定</h2>
+        <div class="step-flow">
+          <div class="step-card">
+            <div class="step-idx">1</div>
+            <div class="step-body">
+              <strong class="step-head">管理员提前登记老师并勾选负责校车</strong>
+              进入 <span class="ui-tab">车次管理</span> →「老师与角色权限管理」点 <span class="ui-btn">+ 添加老师</span> → 填姓名、11 位手机号 → 选角色：
+              <ul style="margin:6px 0 0;">
+                <li><strong>跟车老师（指定校车）</strong>：勾选其负责的 1 辆或多辆校车（支持多选），该老师仅可看自己负责车辆；</li>
+                <li><strong>全校管理员（全部权限）</strong>：可协同管理全校车辆、名单与台账。</li>
+              </ul>
+              点击 <span class="ui-btn">保存老师权限</span>，列表状态显示 <span class="tag tag-warn">待认领</span>。
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">2</div>
+            <div class="step-body">
+              <strong class="step-head">跟车老师 10 秒完成认领绑定</strong>
+              老师打开《校车点名小本》会直接看到「老师身份认领」卡片，输入管理员登记的<strong>姓名 + 11 位手机号</strong>，点击 <span class="ui-btn">认领并绑定当前微信</span> 即可完成绑定（状态变为 <span class="tag tag-ok">已绑微信</span>）。绑一次后以后打开直接进点名页，无需重复登录！
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">3</div>
+            <div class="step-body">
+              <strong class="step-head">管理员验收视角 &amp; 人员异动处理</strong>
+              <ul style="margin:6px 0 0;">
+                <li><strong>检查该老师能看到哪些车</strong>：点老师卡片上的 <span class="ui-btn">以TA视角进入</span> 立刻以该老师身份检查界面，确认无误点顶部 <span class="ui-btn">退出模拟</span> 返回；点右上角 <span class="ui-btn">预览认领页</span> 可预览首次绑定页。</li>
+                <li><strong>老师换手机/换微信号</strong>：点 <span class="ui-btn">解绑微信</span>，老师用新微信重新输入姓名手机号认领即可。</li>
+                <li><strong>老师离职</strong>：点 <span class="ui-btn">停用</span> 立刻收回使用权限，历史点名记录不丢失。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="doc-section" id="sec-student">
+        <h2><span class="sec-num">4</span>学期中单个学生快搜与微调（不用重导 Excel）</h2>
+        <p>学期中遇到新生插班、学生换校车、早晚趟次变动、家长换电话或退乘，在 <span class="ui-tab">车次管理</span> →「学生名单快搜与微调」卡片直接处理：</p>
+        <ul>
+          <li><strong>快速查人</strong>：搜索框输姓名、班级或班主任点 <span class="ui-btn">搜索</span>；</li>
+          <li><strong>编辑 / 调车</strong>：点学生卡片下方 <span class="ui-btn">编辑 / 调车</span>，可切换校车、重新勾选乘坐趟次、更新家长手机号（留空则保持原号码）或站点；</li>
+          <li><strong>停乘移除</strong>：点 <span class="ui-btn">停乘移除</span> 将学生移出点名表，不删其历史出勤台账；</li>
+          <li><strong>新增插班生</strong>：点卡片右上角 <span class="ui-btn">+ 新增学生</span> 录入即可立即生效。</li>
+        </ul>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="doc-section" id="sec-rollcall">
+        <h2><span class="sec-num">5</span>跟车老师：每日 30 秒电子点名与通知 SOP</h2>
+
+        <h3>5.1 车上极速点名步骤</h3>
+        <ol>
+          <li><strong>自动定位当天车次</strong>：打开底部 <span class="ui-tab">校车点名</span>，系统自动定位今天日期、你负责的校车，并按上午/下午自动选中对应早晚趟次（可点击校车胶囊或趟次卡手动切换）。</li>
+          <li><strong>最快点法：先点 <span class="ui-btn">一键全员已到</span>，再改 1～3 个例外</strong>：对没到、晚到或请假的个别学生点 <span class="tag tag-warn">迟到</span> / <span class="tag tag-danger">缺席</span> / <span class="tag tag-info">请假</span>，底部自动弹出常用原因快捷抽屉（如「家长自接」「堵车晚点」「病假」「事假」），一点即选无需手打字。</li>
+          <li><strong>6 项统计数字秒筛选</strong>：点击顶部 <span class="ui-tab">全部 / 未点 / 已到 / 迟到 / 缺席 / 请假</span> 任一数字块可瞬间筛出对应名单（发车前点一下「未点」确保 0 漏点）；搜索框支持按姓名/班级/站点秒找人。</li>
+        </ol>
+
+        <div class="callout ok">
+          <span class="callout-title">断网 / 切微信防丢草稿保护</span>
+          每次点击状态都会自动在本地保存草稿。途中进地下车库没信号、接家长电话或切去回微信，回来进度完整保留；最后点击底部 <span class="ui-btn">提交点名并去通知</span> 同步云端。
+        </div>
+
+        <h3 id="sec-notify">5.2 提交后：拆条通知班主任 &amp; 一键致电家长</h3>
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>一、通知班主任（总汇总 + 拆条防串班）</h4>
+            <ul style="margin:8px 0 0;padding-left:18px;font-size:13.8px;">
+              <li>点 <span class="ui-btn">一键复制出勤汇总</span>，直接粘贴发全校校车群；</li>
+              <li>下方「按班主任拆条复制（一对一不串班）」已按班主任姓名自动拆分，点对应老师右侧 <span class="ui-btn">复制给他</span> 一对一私发，绝不发错班！</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>二、联系异常学生家长（脱敏鉴权一键拨号）</h4>
+            <ul style="margin:8px 0 0;padding-left:18px;font-size:13.8px;">
+              <li>系统自动列出本趟缺席与迟到学生（请假不打扰）；</li>
+              <li>页面上手机号默认脱敏（<code>138****1234</code>），点右侧 <span class="ui-btn">致电家长</span> 经云端校验权限后直接拉起手机拨号，1 秒核实学生去向。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="doc-section" id="sec-history">
+        <h2><span class="sec-num">6</span>乘车台账、周/月异常汇总与 CSV 导出</h2>
+        <p>进入底部 <span class="ui-tab">乘车记录</span>，支持顶部切换两大视图：</p>
+        <ul>
+          <li><strong>视图一：逐趟明细台账</strong> — 支持按 <span class="ui-tab">全部 / 今天 / 昨天 / 仅看异常</span>、任意历史日期与指定校车筛选；点任意卡片 <span class="ui-btn">查看/补发通知 ›</span> 可回看汇总或补打家长电话；点 <span class="ui-btn">复制 CSV 台账</span> 可粘贴进 Excel 归档。</li>
+          <li><strong>视图二：周/月异常汇总</strong> — 支持切换 <span class="ui-tab">近 7 天 / 本月 / 上月 / 全部</span>，一眼看清点名趟次、准点到齐率、迟到/缺席/请假人次与<strong>异常学生排行</strong>（按异常总次数排序并附最近记录摘要），点 <span class="ui-btn">复制统计 CSV</span> 一键导出汇报。</li>
+        </ul>
+      </section>
+
+      <!-- Section 7 -->
+      <section class="doc-section" id="sec-privacy">
+        <h2><span class="sec-num">7</span>数据隐私与短信功能说明</h2>
+        <ul>
+          <li><strong>按车权限隔离</strong>：跟车老师只能看到管理员勾选分配的校车，无法查看其他校车学生资料。</li>
+          <li><strong>家长手机号全程脱敏</strong>：前端列表和台账界面仅展示打码号码，只有获得该车授权的老师点击「致电家长」时才由云端安全下发拨号。</li>
+          <li><strong>短信通知说明</strong>：当前未接入校方企业短信资质时，通知页短信发送默认处于安全模拟演示模式（不会真实发送短信、不产生费用）；紧急确认学生去向请直接使用右侧 <span class="ui-btn">致电家长</span> 一键拨号。</li>
+        </ul>
+      </section>
+
+      <!-- Section 8 -->
+      <section class="doc-section" id="sec-faq">
+        <h2><span class="sec-num">8</span>高频常见问题 FAQ</h2>
+
+        <details class="faq-item" open>
+          <summary>Q1：同一个学生早晚坐不同趟次，Excel 怎么填？</summary>
+          <p>写在同一行时「乘坐趟次」填 <code>早第1趟/晚第2趟</code>、「发车时间」填 <code>07:05/17:20</code>；也可以分成两行分别写早趟和晚趟，系统导入时会自动合并为同一名学生。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q2：老师认领时提示「未找到匹配记录」怎么办？</summary>
+          <p>请核对管理员是否已在「车次管理 → 老师与角色权限管理」中提前添加了该老师，并确认老师输入的姓名（不要多敲空格）与 11 位手机号与登记信息完全一致。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q3：提交点名后发现有学生点错了，能修改吗？</summary>
+          <p>可以。回到「校车点名」页选中同一天、同一辆车、同一趟次，改完对应学生状态后重新点 <span class="ui-btn">提交点名并去通知</span> 即可覆盖更新。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q4：老师临时帮同事代班跟另一辆校车怎么处理？</summary>
+          <p>管理员在「老师与角色权限管理」点该老师右侧 <span class="ui-btn">编辑</span>，把代班的校车也勾上并保存，代班结束后取消勾选即可。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q5：导出 CSV 后电脑 Excel 打开中文乱码怎么办？</summary>
+          <p>通过「导出模板文件」生成的 <code>.csv</code> 自带 UTF-8 BOM 头可直接双击打开；若是用「复制 CSV 台账」粘贴的文本，建议在 Excel 点「数据 → 从文本/CSV」选择 UTF-8 编码导入。</p>
+        </details>
+
+        <div class="callout" style="margin-top:18px;">
+          <span class="callout-title">技术支持与使用协助</span>
+          联系微信：<strong>LlitsDnats</strong>
+          <button class="copy-btn" style="margin-left:10px;" onclick="copyText('LlitsDnats', '已复制微信号 LlitsDnats')">复制微信号</button>
+          <span style="margin:0 8px;color:#94a3b8;">|</span>
+          支持邮箱：<a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    © 2026 校车点名小本 · 官方在线使用手册
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    }
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast(msg || '已复制'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg || '已复制');
+      }
+    }
+    function copyById(id, msg) {
+      var el = document.getElementById(id);
+      if (el) copyText(el.textContent, msg);
+    }
+  </script>
+</body>
+</html>

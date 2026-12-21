@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《外贸装柜算价本》详细使用手册 · 多箱混装 / 家具多件套 / EXW-FOB-CIF 退税报价</title>
+  <meta name="description" content="《外贸装柜算价本》微信小程序官方详细使用手册：20GP/40GP/40HQ/45HQ/LCL 多箱混装、家具多件套（1套多箱）、陶瓷建材按㎡防超重、EXW/FOB/CFR/CIF 退税正反算与无水印 UTF-8 CSV 导出。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot">柜</span>
+        <span>外贸装柜算价本 · 官方手册</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="#sec-intro">核心优势</a>
+        <a class="nav-pill" href="#sec-load">装柜计算</a>
+        <a class="nav-pill" href="#sec-quote">报价核算</a>
+        <a class="nav-pill" href="#sec-saved">方案与导出</a>
+        <a class="nav-pill" href="#sec-specs">柜型与公式</a>
+        <a class="nav-pill" href="#sec-privacy">隐私与FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="doc-layout" id="top">
+    <aside class="toc-sidebar">
+      <p class="toc-title">手册目录</p>
+      <ul class="toc-list">
+        <li><a href="#sec-intro">1. 核心优势与适用场景</a></li>
+        <li><a href="#sec-load">2. Tab 1：装柜计算全详解</a></li>
+        <li><a href="#sec-dashboard" class="sub">2.1 双维度装柜仪表盘与预警</a></li>
+        <li><a href="#sec-container" class="sub">2.2 柜型、空间系数与限重</a></li>
+        <li><a href="#sec-modes" class="sub">2.3 三大行业货物模式实操</a></li>
+        <li><a href="#sec-maxload" class="sub">2.4 单品满柜量反推 &amp; LCL</a></li>
+        <li><a href="#sec-quote">3. Tab 2：EXW/FOB/CIF 报价核算</a></li>
+        <li><a href="#sec-forward" class="sub">3.1 正向报价与退税公式</a></li>
+        <li><a href="#sec-margin-trap" class="sub">3.2 毛利率 vs 加成率避坑</a></li>
+        <li><a href="#sec-reverse" class="sub">3.3 反向核利（客户还价）</a></li>
+        <li><a href="#sec-saved">4. Tab 3：方案库与无水印 CSV</a></li>
+        <li><a href="#sec-specs">5. 集装箱参数与核心公式附录</a></li>
+        <li><a href="#sec-privacy">6. 商业底价保密说明与 FAQ</a></li>
+      </ul>
+      <div class="toc-actions">
+        <button class="copy-btn" onclick="window.print()">打印 / 存为 PDF</button>
+        <button class="copy-btn" onclick="copyText(window.location.href, '已复制手册网址')">复制本页链接</button>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div class="hero-badge">《外贸装柜算价本》微信小程序 v1.0.0 · 纯本地离线 · 零广告无水印</div>
+        <h1>《外贸装柜算价本》详细使用手册</h1>
+        <p>专为外贸业务员、工厂跟单、广交会展会现场以及佛山/顺德优势产业带（家电、家具多件套、陶瓷建材）打造。装柜混装、家具 1 套多箱、重货防超重、EXW/FOB/CFR/CIF 退税报价与客户还价利润反推，全流程 10 秒算清、无水印导出。</p>
+        <div class="role-bar">
+          <a class="role-chip" href="#sec-load">装柜混装与家具/瓷砖模式 →</a>
+          <a class="role-chip" href="#sec-quote">EXW/FOB/CIF 退税报价与还价反推 →</a>
+          <a class="role-chip" href="#sec-saved">无水印 CSV 表格导出 →</a>
+          <a class="role-chip" href="#sec-specs">海运柜型与公式速查 →</a>
+        </div>
+      </section>
+
+      <details class="mobile-toc">
+        <summary>展开目录快速跳转 ▾</summary>
+        <ul class="toc-list" style="margin-top:10px;">
+          <li><a href="#sec-intro">1. 核心优势与适用场景</a></li>
+          <li><a href="#sec-load">2. Tab 1：装柜计算（混装/家具套组/瓷砖防超重）</a></li>
+          <li><a href="#sec-quote">3. Tab 2：EXW/FOB/CFR/CIF 正反算与退税</a></li>
+          <li><a href="#sec-saved">4. Tab 3：本地方案库、CSV 导出与速查表</a></li>
+          <li><a href="#sec-specs">5. 集装箱参数与核心外贸公式附录</a></li>
+          <li><a href="#sec-privacy">6. 商业底价保密说明与高频 FAQ</a></li>
+        </ul>
+      </details>
+
+      <!-- Section 1 -->
+      <section class="doc-section" id="sec-intro">
+        <h2><span class="sec-num">1</span>产品定位与 4 大核心优势</h2>
+        <p>市面上的通用外贸计算器往往充斥弹窗广告、导出要看 30 秒激励视频还带水印，且装柜工具只支持单一普通纸箱、不考虑港口限重，遇到家具「1 套分 3 个不同箱子」或瓷砖「体积才占 35% 但已经严重超重」就束手无策。《外贸装柜算价本》专门解决这 4 大痛点：</p>
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>1. 100% 纯本地离线 · 商业底价绝对保密</h4>
+            <p>免注册免登录、零云端上传。工厂含税采购价、利润率、客户报价方案全部只保存在当前手机本地缓存（<code>wx.setStorageSync</code>），广交会展馆无信号也能秒开秒算。</p>
+          </div>
+          <div class="mini-card">
+            <h4>2. 真正懂垂直产业的 3 大装柜模式</h4>
+            <p>原生支持<strong>标准纸箱/家电混装</strong>、<strong>家具多件套（1 套绑定 2~5 个不同尺寸子箱联动乘倍）</strong>、<strong>建材/瓷砖（按 ㎡ 自动向上取整箱数 + 常规/重柜/美线限重预警）</strong>。</p>
+          </div>
+          <div class="mini-card">
+            <h4>3. 装柜 → 报价一键打通 + 正反双算</h4>
+            <p>装柜页算出的总件数与柜型可一键同步到报价页分摊整柜海运费；正向秒出 EXW/FOB/CFR/CIF 四价，反向输入客户还价立刻透视真实净利与亏损红线。</p>
+          </div>
+          <div class="mini-card">
+            <h4>4. 零广告、无水印一键发客户 / 导表格</h4>
+            <p>一键复制干净专业的英文报价单（直发 WhatsApp/Email）或中文内部核价汇总，支持导出 UTF-8 BOM <code>.csv</code> 表格发微信，Excel 打开中文零乱码。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="doc-section" id="sec-load">
+        <h2><span class="sec-num">2</span>Tab 1：《装柜计算》全流程详解</h2>
+
+        <h3 id="sec-dashboard">2.1 顶部深蓝双维度仪表盘怎么看？</h3>
+        <p>打开小程序默认进入底部 <span class="ui-tab">装柜计算</span>，顶部仪表盘会随你调整任意尺寸或数量<strong>实时刷新</strong>：</p>
+        <ul>
+          <li><strong>双进度条（体积占用% &amp; 载重占用%）</strong>：同步监控容积和毛重——绿色（&lt;88%）空间充裕，橙色（88%～100%）临界满载，红色（&gt;100%）立即告警。</li>
+          <li><strong>5 种智能诊断标签</strong>：
+            <span class="tag tag-ok">装柜空间充裕</span>
+            <span class="tag tag-warn">临界满载（高利用率）</span>
+            <span class="tag tag-danger">爆体积（装不下）</span>
+            <span class="tag tag-danger">超重预警！</span>
+            <span class="tag tag-danger">单箱尺寸超柜内径</span>（哪怕总方数不大，只要某个纸箱或家具子箱外形放不进柜内径，系统会直接点名该箱超尺寸！）。
+          </li>
+          <li><strong>4 项核心 KPI</strong>：总箱数（CTNS）、总体积（CBM）、总毛重（吨）、剩余可用方（选 LCL 拼箱时自动变为 <strong>计费 W/M</strong>）。</li>
+          <li><strong>智能配柜推荐栏</strong>：自动推荐最优柜型组合（如「推荐 LCL 拼箱」「推荐 1 × 20GP」「重货推荐 2 × 20GP」「推荐 1 × 40HQ + 1 × 20GP」）；右侧出现白色 <span class="ui-btn">切换</span> 按钮可一键切换。</li>
+        </ul>
+
+        <h3 id="sec-container">2.2 柜型、空间装柜系数与航线限重设置</h3>
+        <p>在「选择柜型」卡片可点选 <strong>20GP / 40GP / 40HQ / 45HQ / LCL 拼箱</strong>；点右上角 <span class="ui-btn">系数与限重 ▼</span> 展开两项专业微调：</p>
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>空间装柜系数（扣除纸箱缝隙与角落损耗）</h4>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;">
+              <li><strong>保守 85%</strong>：适合异形家具、大件不规则箱或手工混装（40HQ 约 64.9 CBM）。</li>
+              <li><strong>标准 88%（推荐）</strong>：常规外贸纸箱经验值（40HQ 约 67.2 CBM）。</li>
+              <li><strong>紧凑 92%</strong>：规则小家电纸箱紧密码放（40HQ 约 70.3 CBM）。</li>
+              <li><strong>理论 100%</strong>：按柜内理论满容积计算（仅作理论上限参考）。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>航线 / 港口限重标准（防过磅拒收罚款）</h4>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;">
+              <li><strong>常规港限重</strong>：20GP 限 <code>25t</code> / 40GP &amp; 40HQ 限 <code>26t</code>（多数港口稳妥标准）。</li>
+              <li><strong>重柜上限</strong>：20GP 限 <code>28t</code> / 40HQ 限 <code>26.5t</code>（需提前跟船司确认重柜不加价）。</li>
+              <li><strong>美线内陆限重</strong>：20GP 限 <code>19.5t</code> / 40HQ 限 <code>20t</code>（发美国公路拖车必选，避免高额超重罚单）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 id="sec-modes">2.3 三大行业货物模式实操（内置 3 套真实产业示例）</h3>
+        <p>初次体验可先点下方行业示例胶囊（<span class="ui-btn">顺德家电混装</span> / <span class="ui-btn">乐从家具多件套</span> / <span class="ui-btn">南庄瓷砖重货</span>）一键载入看效果，再点 <span class="ui-btn">+ 添加货物</span> 录入自己的真实订单：</p>
+
+        <div class="step-flow">
+          <div class="step-card">
+            <div class="step-idx">A</div>
+            <div class="step-body">
+              <strong class="step-head">模式 A：标准纸箱 / 家电混装</strong>
+              填外箱<strong>长 × 宽 × 高（cm）</strong>、<strong>单箱毛重（kg）</strong>、<strong>箱数（CTNS）</strong>、<strong>每箱件数</strong>。卡片自带 <code>-</code> / <code>+</code> 快捷步进器（每次 ±10 箱），谈单时边点边凑满整柜！
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">B</div>
+            <div class="step-body">
+              <strong class="step-head">模式 B：家具多件套（1 套 = 2~5 个不同尺寸子箱）⭐</strong>
+              如 1 套真皮 L 型沙发 = 主三人位箱（215×98×82cm，62kg）+ 贵妃位箱（175×96×82cm，48kg）+ 扶手脚架箱（105×65×45cm，24kg）。切到 <span class="ui-tab">家具多件套</span>，录好单套包含的子箱（可点 <span class="ui-btn">+ 增加一个配套子箱</span> 最多 5 箱）与订购套数，之后用 <code>-</code> / <code>+</code> 调套数，整套全部子箱自动联动乘倍！
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">C</div>
+            <div class="step-body">
+              <strong class="step-head">模式 C：建材 / 瓷砖重货（按 ㎡ 换算箱数 + 防超重）⭐</strong>
+              切到 <span class="ui-tab">建材/瓷砖㎡</span>，填<strong>客户需求面积（㎡）</strong>、<strong>每箱覆盖面积（㎡/箱）</strong>（如 800×800 瓷砖 3 片/箱 = <code>1.92</code> ㎡）、外箱尺寸与单箱毛重（如 <code>47.5 kg</code>）。系统自动<strong>向上取整</strong>计算实发箱数与实发平方数（步进器每次 ±50 ㎡），总重一超港口限重立刻红牌 <span class="tag tag-danger">超重预警！</span>。
+            </div>
+          </div>
+        </div>
+
+        <h3 id="sec-maxload">2.4 单品满柜量反推、LCL 拼箱与一键联动报价</h3>
+        <ul>
+          <li><strong>「算单品满柜量」</strong>：点任意货物卡片左下角 <span class="ui-btn">算单品满柜量</span>，1 秒答复买家“一个 40HQ 最多装多少台 / 多少套 / 多少平方”，并明确标注瓶颈是<strong>受限于容积</strong>还是<strong>受限于载重</strong>。</li>
+          <li><strong>LCL 拼箱计费方 (W/M)</strong>：切换到 <strong>LCL 拼箱</strong>，按国际「1 吨 = 1 CBM 取大」自动算计费量，标明「重货按吨计费 (W)」还是「泡货按方计费 (M)」。</li>
+          <li><strong>底部 3 项一键动作</strong>：点 <span class="ui-btn">带入报价核算</span> 自动把品名、总数量与柜型传去 Tab 2 分摊海运费；点 <span class="ui-btn">复制装箱汇总</span> 可选中文内部汇总或英文 Packing Summary；点 <span class="ui-btn">保存方案</span> 存入本地方案库。</li>
+        </ul>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="doc-section" id="sec-quote">
+        <h2><span class="sec-num">3</span>Tab 2：《报价核算（EXW / FOB / CFR / CIF）》全详解</h2>
+
+        <h3 id="sec-forward">3.1 正向报价（成本 → 售价）：同屏算出四大贸易术语单价</h3>
+        <ol>
+          <li><strong>填采购成本与订单量</strong>：填品名、工厂采购单价（¥ RMB）与本单总数量（从装柜页带入会自动填入）。</li>
+          <li><strong>含税专票与出口退税</strong>：开启含税开关，填增值税率（默认 <code>13%</code>），点下方快捷芯片选退税率（<code>13% / 9% / 6% / 0%</code>），系统自动按标准公式 <code>含税价 ÷ (1 + 增值税率) × 退税率</code> 抵扣退税；不含税出厂价或买单出口关闭开关即可（退税按 0 算）。</li>
+          <li><strong>币种与汇率</strong>：一键切 <strong>USD / EUR / GBP</strong>，支持手工微调结汇汇率。</li>
+          <li><strong>国内杂费、海运费与 CIF 保险</strong>：填国内总杂费（拖车/报关/港杂 ¥，自动均摊到单件）；海运费可切 <span class="ui-tab">整柜总海运</span> 或 <span class="ui-tab">按单件</span>；CIF 保险默认 <code>0.3%</code> 并按国际 <strong>110% 投保</strong>公式计算（<code>CIF = CFR ÷ (1 - 1.1 × 费率)</code>）。</li>
+          <li><strong>查看 4 宫格报价与整单利润</strong>：顶部深蓝卡实时展示 EXW / FOB / CFR / CIF 外币单价与人民币折算、单件净利、单件退税额、整单预估净利及整单总金额。</li>
+        </ol>
+
+        <div class="callout" id="sec-margin-trap">
+          <span class="callout-title">3.2 避坑必读：「售价毛利率」vs「成本加成率」千万别混用</span>
+          <ul style="margin:6px 0 0;">
+            <li><strong>售价毛利率（默认推荐）</strong>：<code>报价 = 净成本 ÷ (1 - 利润率)</code>。净成本 ¥100、目标毛利率 20% → 报价 ¥125，净赚 ¥25，实际毛利率 = 25 ÷ 125 = <strong>20.0%</strong>。</li>
+            <li><strong>成本加成率</strong>：<code>报价 = 净成本 × (1 + 加成率)</code>。净成本 ¥100、加成 20% → 报价 ¥120，净赚 ¥20，实际售价毛利率仅 <strong>16.67%</strong>。</li>
+          </ul>
+        </div>
+
+        <h3 id="sec-reverse">3.3 反向核利：客户还价能不能接？3 秒看透真实利润</h3>
+        <p>切到顶部 <span class="ui-tab">反向核利（客户还价）</span>，选客户还价对应的术语（<code>EXW / FOB / CFR / CIF</code>）并输入客户目标价，立刻算出折合人民币收入、真实单件净利、实际售价毛利率、成本加成率与整单总净利，并给出 4 档颜色预警：</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px;">
+          <span class="tag tag-ok">利润健康（≥ 12%）</span>
+          <span class="tag tag-warn">利润偏薄（5% ～ 12%）</span>
+          <span class="tag tag-danger">极低微利（0% ～ 5%）</span>
+          <span class="tag tag-danger">亏损预警！不可接单（&lt; 0%）</span>
+        </div>
+
+        <h3>3.4 一键复制英文报价单 &amp; 内部核价</h3>
+        <ul>
+          <li><span class="ui-btn">复制干净英文报价单（发客户）</span>：仅含品名、数量、EXW/FOB/CFR/CIF 单价、总价与有效期，<strong>不含任何采购成本与利润底价</strong>，直发老外安全放心。</li>
+          <li><span class="ui-btn">复制内部核价</span>：完整展示采购价、退税、海运杂费分摊与整单利润，发给老板/财务审批一目了然。</li>
+          <li><span class="ui-btn">保存报价方案</span>：存入 Tab 3 本地方案库随时调用。</li>
+        </ul>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="doc-section" id="sec-saved">
+        <h2><span class="sec-num">4</span>Tab 3：《方案与导出》本地方案库与无水印 CSV</h2>
+        <ul>
+          <li><strong>分类管理</strong>：支持按 <span class="ui-tab">全部 / 装柜 / 报价</span> 筛选本地保存的最多 100 条历史方案。</li>
+          <li><strong>一键复算</strong>：点 <span class="ui-btn">载入编辑</span> 把整套方案恢复到装柜页或报价页，改个数量或汇率立刻出新一版报价。</li>
+          <li><strong>无水印导出 CSV 表格</strong>：点 <span class="ui-btn">导出CSV表格</span> 自动生成带 <strong>UTF-8 BOM 头</strong>的标准 <code>.csv</code> 文件（<code>packing_list_YYYYMMDD.csv</code> / <code>quotation_YYYYMMDD.csv</code>），支持微信直接转发同事或打开预览，<strong>零广告、无水印、Excel 打开中文零乱码</strong>。</li>
+          <li><strong>内置速查卡片</strong>：页面下方折叠内置「常用海运集装箱尺寸与限重速查」及「外贸核价与退税公式速查」，随时展开核对。</li>
+        </ul>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="doc-section" id="sec-specs">
+        <h2><span class="sec-num">5</span>附录：集装箱标准参数 &amp; 核心核算公式</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>柜型</th>
+                <th>内径 L×W×H (cm)</th>
+                <th>柜门宽×高 (cm)</th>
+                <th>理论容积</th>
+                <th>实装参考</th>
+                <th>常规港限重</th>
+                <th>重柜上限</th>
+                <th>美线限重</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>20GP</strong></td><td>589 × 235 × 239</td><td>234 × 228</td><td>33.2 CBM</td><td>28.0 CBM</td><td>25.0 吨</td><td>28.0 吨</td><td>19.5 吨</td></tr>
+              <tr><td><strong>40GP</strong></td><td>1203 × 235 × 239</td><td>234 × 228</td><td>67.7 CBM</td><td>58.0 CBM</td><td>26.0 吨</td><td>26.5 吨</td><td>20.0 吨</td></tr>
+              <tr><td><strong>40HQ</strong></td><td>1203 × 235 × 269</td><td>234 × 258</td><td>76.4 CBM</td><td>68.0 CBM</td><td>26.0 吨</td><td>26.5 吨</td><td>20.0 吨</td></tr>
+              <tr><td><strong>45HQ</strong></td><td>1355 × 235 × 269</td><td>234 × 258</td><td>86.0 CBM</td><td>76.0 CBM</td><td>25.5 吨</td><td>26.0 吨</td><td>20.0 吨</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-box">
+          <pre>1. 单箱体积 (CBM)    = 长(cm) × 宽(cm) × 高(cm) ÷ 1,000,000
+2. LCL 拼箱计费量    = max(总体积 CBM, 总毛重 吨)   [单位：W/M]
+3. 出口退税额 (RMB)  = 含税采购单价 ÷ (1 + 增值税率) × 出口退税率
+4. FOB 净成本 (RMB)  = (含税采购单价 - 出口退税额) + (国内总杂费 ÷ 订单总数量)
+5. CIF 报价 (外币)   = (FOB 外币单价 + 单件海运费) ÷ (1 - 1.1 × 保险费率)</pre>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="doc-section" id="sec-privacy">
+        <h2><span class="sec-num">6</span>商业底价保密承诺 &amp; 常见实务 FAQ</h2>
+        <div class="callout ok">
+          <span class="callout-title">纯本地离线 · 商业底价绝不上传</span>
+          本小程序为纯本地前端核算工具，不设账号系统，不收集、不上传任何工厂采购价、利润率、退税数据或客户装箱明细；所有方案均仅存在你本人手机微信本地缓存中。
+        </div>
+
+        <details class="faq-item" open>
+          <summary>Q1：为什么 13% 增值税和 13% 退税，退税额不是含税价 × 13%？</summary>
+          <p>按出口退税规定，退税额 = <strong>不含税采购价 × 退税率</strong> = <code>含税采购价 ÷ (1 + 13%) × 13%</code>。例如含税 ¥113 的货物，不含税价 ¥100，退税额精确为 ¥13.00。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q2：为什么 EXW 报价不扣出口退税？</summary>
+          <p>EXW（工厂交货）通常由买家自行报关出口，卖方无法享受出口退税；为防业务员把退税额让给 EXW 客户导致亏损，工具严谨地按原采购价算 EXW，按退税后净成本算 FOB / CFR / CIF。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q3：装柜算出来占 95%，实际装柜一定放得下吗？</summary>
+          <p>默认 88% 系数已为常规纸箱留出缝隙；如遇软箱易鼓箱、异形木架或需打托盘（Pallet），建议在「系数与限重 ▼」切到 <strong>保守 85%</strong>，并在大货出厂前实测抽检外箱涨箱尺寸。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q4：瓷砖走 20GP 明明还有一半空间为什么报警超重？</summary>
+          <p>瓷砖/石材/五金为典型重货，800×800 瓷砖 1000 ㎡ 仅占约 14.8 CBM，但总毛重已达 24.75 吨，逼近 20GP 常规港 25 吨（美线 19.5 吨）限重红线。提前预警能避免拖车过磅退关或高额超重费。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q5：微信清理缓存或换机后，保存的方案如何备份？</summary>
+          <p>因坚持商业底价不上传云端，重要报价方案建议点 <span class="ui-btn">导出CSV表格</span> 转发给微信「文件传输助手」永久留档，安全保密不怕丢。</p>
+        </details>
+
+        <div class="callout" style="margin-top:18px;">
+          <span class="callout-title">行业定制建议与问题反馈</span>
+          联系微信：<strong>LlitsDnats</strong>
+          <button class="copy-btn" style="margin-left:10px;" onclick="copyText('LlitsDnats', '已复制微信号 LlitsDnats')">复制微信号</button>
+          <span style="margin:0 8px;color:#94a3b8;">|</span>
+          支持邮箱：<a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    © 2026 外贸装柜算价本 · 官方在线使用手册
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    }
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast(msg || '已复制'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg || '已复制');
+      }
+    }
+  </script>
+</body>
+</html>
