@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BayCheck (接车环检单) — Official User Manual | 官方操作手册</title>
+  <meta name="description" content="Official bilingual user manual for BayCheck (接车环检单): 6-zone auto detailing/PPF/tint/repair vehicle walkaround, license plate &amp; mileage photo stamps, customer+advisor dual signatures, and Intake Sheet PDFs." />
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-muted: #eef2f6;
+      --text: #141c24;
+      --text-secondary: #4c5967;
+      --text-tertiary: #738291;
+      --accent: #1E293B;
+      --accent-dark: #0F172A;
+      --accent-light: #60A5FA;
+      --accent-soft: rgba(29, 78, 216, 0.10);
+      --accent-border: rgba(29, 78, 216, 0.24);
+      --border: #dde4ec;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+      --green-bg: #ecfdf5;
+      --green-border: #6ee7b7;
+      --green-text: #065f46;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.10);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1015;
+        --surface: #151c24;
+        --surface-soft: #1b242f;
+        --surface-muted: #222d3a;
+        --text: #eef3f8;
+        --text-secondary: #a5b4c4;
+        --text-tertiary: #7b8c9e;
+        --border: #283544;
+        --amber-bg: rgba(245, 158, 11, 0.12);
+        --amber-border: rgba(245, 158, 11, 0.34);
+        --amber-text: #fcd34d;
+        --green-bg: rgba(16, 185, 129, 0.12);
+        --green-border: rgba(16, 185, 129, 0.34);
+        --green-text: #6ee7b7;
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.42);
+      }
+      .doc-section h2, .doc-section h3, a, .toc-list a.active, .sidebar-btn.outline, .step-num, .pill-tag {
+        color: var(--accent-light);
+      }
+      .toc-list a.active {
+        background: rgba(255, 255, 255, 0.07);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Bilingual Visibility */
+    .i18n-en, .i18n-zh { display: none; }
+    .i18n-block-en, .i18n-block-zh { display: none; }
+    body.lang-en .i18n-en { display: inline; }
+    body.lang-zh .i18n-zh { display: inline; }
+    body.lang-en .i18n-block-en { display: block; }
+    body.lang-zh .i18n-block-zh { display: block; }
+
+    /* Sticky Topbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 30px; height: 30px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      margin-left: 4px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .nav-link:hover { background: var(--surface-muted); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .print-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--surface-muted); }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      padding: 0 10px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .toc-list a:hover { background: var(--surface-muted); text-decoration: none; }
+    .toc-list a.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
+      min-width: 18px;
+    }
+    .sidebar-cta {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-btn {
+      display: block;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .sidebar-btn:hover { text-decoration: none; opacity: 0.92; }
+    .sidebar-btn.primary { background: var(--accent); color: #fff; }
+    .sidebar-btn.outline { background: var(--surface-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+
+    /* Mobile TOC Pills */
+    .mobile-toc {
+      display: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 8px;
+      padding: 2px 0 12px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .mobile-toc::-webkit-scrollbar { display: none; }
+    .mobile-toc a {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Content Column */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -50px; top: -50px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+    .hero-icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .hero-card h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-desc {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.90);
+      max-width: 700px;
+    }
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .jump-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .jump-card:hover {
+      background: rgba(255, 255, 255, 0.20);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .jump-card strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .jump-card span { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); }
+
+    /* Document Sections */
+    .doc-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .doc-section h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--accent-dark);
+    }
+    .sec-lead {
+      margin: 0;
+      font-size: 14.2px;
+      color: var(--text-secondary);
+    }
+    .doc-section h3 {
+      margin: 20px 0 8px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .doc-section p {
+      margin: 0 0 12px;
+      font-size: 14.8px;
+    }
+    .doc-section p:last-child { margin-bottom: 0; }
+    .doc-section ul, .doc-section ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+    .doc-section li {
+      margin-bottom: 6px;
+      font-size: 14.6px;
+    }
+
+    /* Cards & Steps */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .mini-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .mini-card strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-body strong { display: block; font-size: 14.8px; margin-bottom: 3px; }
+    .step-body p { margin: 0; font-size: 13.8px; color: var(--text-secondary); }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .callout.tip {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+    .callout.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+    .callout strong { display: block; margin-bottom: 4px; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-muted);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* FAQ Accordion */
+    details.faq-item {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 10px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 14.8px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 13px;
+      padding: 14px 0 8px;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding-top: 16px; }
+      .sidebar { display: none; }
+      .mobile-toc { display: flex; }
+      .jump-grid { grid-template-columns: 1fr; }
+      .doc-section { padding: 20px 18px; }
+      .hero-card { padding: 22px 20px; }
+      .hero-top { flex-direction: column; align-items: flex-start; }
+      .brand-sub { display: none; }
+      .print-btn { display: none; }
+    }
+
+    @media print {
+      .site-header, .sidebar, .mobile-toc, .jump-grid { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .doc-section { break-inside: avoid; box-shadow: none; border-color: #ccc; }
+      .hero-card { color: #000 !important; background: #fff !important; border: 2px solid #000; box-shadow: none; }
+      .hero-desc, .hero-kicker { color: #333 !important; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./app-icon.png" alt="BayCheck" />
+        <span>
+          <span class="i18n-en">BayCheck</span>
+          <span class="i18n-zh">接车环检单</span>
+        </span>
+        <span class="brand-sub">
+          <span class="i18n-en">User Manual</span>
+          <span class="i18n-zh">官方操作手册</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="nav-link" href="./index.html">
+          <span class="i18n-en">Overview</span><span class="i18n-zh">产品首页</span>
+        </a>
+        <a class="nav-link" href="./support.html">
+          <span class="i18n-en">Support</span><span class="i18n-zh">帮助支持</span>
+        </a>
+        <a class="nav-link" href="./privacy.html">
+          <span class="i18n-en">Privacy</span><span class="i18n-zh">隐私政策</span>
+        </a>
+        <button class="print-btn" onclick="window.print()">
+          <span class="i18n-en">Print / PDF</span><span class="i18n-zh">打印 / 存 PDF</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">
+        <span class="i18n-en">Manual Contents</span>
+        <span class="i18n-zh">手册目录</span>
+      </div>
+      <ul class="toc-list">
+        <li><a href="#intake-flow" data-toc="intake-flow"><span class="toc-num">01</span><span class="i18n-en">Pre-Work Vehicle Check-In &amp; 6-Zone Inspection Matrix</span><span class="i18n-zh">施工前接车建单与 6 方位车况矩阵</span></a></li><li><a href="#plate-stamp" data-toc="plate-stamp"><span class="toc-num">02</span><span class="i18n-en">Auto-Stamped License Plate, Mileage &amp; Damage Photos</span><span class="i18n-zh">自动烧录车牌、里程与时间戳实拍</span></a></li><li><a href="#sign-pdf" data-toc="sign-pdf"><span class="toc-num">03</span><span class="i18n-en">Dual Signatures &amp; Instant Intake Sheet PDF</span><span class="i18n-zh">车主+顾问双签字与接车单 PDF 交付</span></a></li><li><a href="#privacy-icloud" data-toc="privacy-icloud"><span class="toc-num">04</span><span class="i18n-en">iCloud Sync, Privacy Lock &amp; Pro Plans</span><span class="i18n-zh">iCloud 跨设备同步、隐私锁与 Pro 权益</span></a></li><li><a href="#faq" data-toc="faq"><span class="toc-num">05</span><span class="i18n-en">Frequently Asked Questions</span><span class="i18n-zh">常见问题（FAQ）</span></a></li>
+      </ul>
+      <div class="sidebar-cta">
+        <a class="sidebar-btn primary" href="./index.html">
+          <span class="i18n-en">Back to Product Page</span>
+          <span class="i18n-zh">返回产品首页</span>
+        </a>
+        <a class="sidebar-btn outline" href="mailto:support@lumenlabs.top">
+          <span class="i18n-en">Email Support</span>
+          <span class="i18n-zh">邮件联系开发者</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <nav class="mobile-toc" aria-label="Quick Sections">
+        <a href="#intake-flow"><span class="i18n-en">01 6-Zone Check</span><span class="i18n-zh">01 6 方位环检</span></a><a href="#plate-stamp"><span class="i18n-en">02 Photo Stamps</span><span class="i18n-zh">02 水印留证</span></a><a href="#sign-pdf"><span class="i18n-en">03 Intake PDF</span><span class="i18n-zh">03 签字与 PDF</span></a><a href="#privacy-icloud"><span class="i18n-en">04 iCloud &amp; Pro</span><span class="i18n-zh">04 同步与权益</span></a><a href="#faq"><span class="i18n-en">05 FAQ</span><span class="i18n-zh">05 常见问题</span></a>
+      </nav>
+
+      <section class="hero-card">
+        <div class="hero-top">
+          <img class="hero-icon" src="./app-icon.png" alt="BayCheck Icon" />
+          <div>
+            <div class="hero-kicker">
+              <span class="i18n-en">Official User Manual · iOS · 100% Offline &amp; Private iCloud</span>
+              <span class="i18n-zh">官方完整操作手册 · iOS · 纯本地离线 + 私有 iCloud 同步</span>
+            </div>
+            <h1>
+              <span class="i18n-en">BayCheck — Auto Shop Intake Sheet Manual</span>
+              <span class="i18n-zh">接车环检单（BayCheck）操作手册</span>
+            </h1>
+          </div>
+        </div>
+        <p class="hero-desc">
+          <span class="i18n-en">Built for PPF wrap shops, detailing studios, body shops, and car rentals: run a 6-zone pre-work vehicle walkaround, stamp plate &amp; odometer onto damage photos, collect customer sign-off, and export an indisputable Intake PDF.</span>
+          <span class="i18n-zh">贴膜车衣店、精洗汽修与租车门店的防纠纷利器：施工前 6 方位环车检查、照片自动烧录车牌/里程与时间、车主与接车顾问双签字，一键输出接车环检单 PDF。</span>
+        </p>
+        <div class="jump-grid">
+          
+          <a class="jump-card" href="#intake-flow">
+            <strong>
+              <span class="i18n-en">1. 6-Zone Vehicle Matrix</span>
+              <span class="i18n-zh">1. 6 方位车况环检</span>
+            </strong>
+            <span>
+              <span class="i18n-en">Paint, wheels, glass &amp; interior</span>
+              <span class="i18n-zh">前杠、两侧、后杠、轮毂与内饰</span>
+            </span>
+          </a>
+        
+          <a class="jump-card" href="#plate-stamp">
+            <strong>
+              <span class="i18n-en">2. Plate &amp; Mileage Stamps</span>
+              <span class="i18n-zh">2. 车牌里程水印留证</span>
+            </strong>
+            <span>
+              <span class="i18n-en">Burn plate, VIN &amp; odometer</span>
+              <span class="i18n-zh">既有划痕与轮毂刮蹭当场定责</span>
+            </span>
+          </a>
+        
+          <a class="jump-card" href="#sign-pdf">
+            <strong>
+              <span class="i18n-en">3. Customer Sign &amp; PDF</span>
+              <span class="i18n-zh">3. 车主签字与 PDF 交付</span>
+            </strong>
+            <span>
+              <span class="i18n-en">Dual sign-off before bay entry</span>
+              <span class="i18n-zh">进工位前双签字微信发车主</span>
+            </span>
+          </a>
+        
+        </div>
+      </section>
+
+      
+        <section class="doc-section" id="intake-flow">
+          <div class="sec-head">
+            <span class="sec-num">01</span>
+            <div>
+              <h2>
+                <span class="i18n-en">Pre-Work Vehicle Check-In &amp; 6-Zone Inspection Matrix</span>
+                <span class="i18n-zh">施工前接车建单与 6 方位车况矩阵</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Eliminate "that scratch wasn't there before!" disputes by inspecting all 6 vehicle zones before pulling into the bay.</span>
+                <span class="i18n-zh">车辆开进贴膜/施工工位前花 90 秒走完 6 方位检查，彻底告别提车时“这划痕原本没有”的扯皮。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+                  <div class="step-list">
+                    <div class="step-item"><div class="step-num">1</div><div class="step-body"><strong>Create a Vehicle Check-In Ticket</strong><p>On the <strong>Check-Ins</strong> tab, tap <code>+</code> and enter Vehicle Make/Model, License Plate, VIN (optional), Odometer Mileage, Fuel/Battery %, Customer Name &amp; Phone, and Service Type (PPF / Wrap / Detailing / Repair / Rental).</p></div></div>
+                    <div class="step-item"><div class="step-num">2</div><div class="step-body"><strong>Inspect All 6 Vehicle Zones</strong><p>Tap each zone in the matrix—<strong>Front Bumper &amp; Hood</strong>, <strong>Left Side Panels</strong>, <strong>Right Side Panels</strong>, <strong>Rear Bumper &amp; Trunk</strong>, <strong>Wheels &amp; Tires</strong>, and <strong>Glass &amp; Interior</strong>—to mark Clean or Existing Damage with brief notes (e.g., "FL alloy 3cm curb rash").</p></div></div>
+                    <div class="step-item"><div class="step-num">3</div><div class="step-body"><strong>Log Valuables &amp; Dash Warning Lights</strong><p>Note any existing dashboard warning lights or personal items left inside the cabin before handing keys to the technician.</p></div></div>
+                  </div>
+                </div>
+            <div class="i18n-block-zh">
+                  <div class="step-list">
+                    <div class="step-item"><div class="step-num">1</div><div class="step-body"><strong>新建接车工单</strong><p>在 <strong>接车单</strong> 页面点 <code>+</code>，录入车型、车牌号、车架号（可选）、当前表显里程、油量/电量百分比、车主姓名与施工项目（车衣 PPF / 改色膜 / 精洗 / 钣喷维修 / 租车）。</p></div></div>
+                    <div class="step-item"><div class="step-num">2</div><div class="step-body"><strong>完成 6 方位车况核验矩阵</strong><p>逐一核对 <strong>前杠与机盖</strong>、<strong>左侧车身</strong>、<strong>右侧车身</strong>、<strong>后杠与尾门</strong>、<strong>轮毂与轮胎</strong>、<strong>玻璃与内饰</strong>，标注「完好」或「既有损伤」并填写位置描述（如“左前轮毂外缘 3cm 刮蹭”）。</p></div></div>
+                    <div class="step-item"><div class="step-num">3</div><div class="step-body"><strong>备注车内贵重物品与仪表灯</strong><p>记录车内遗留物品及接车时已有故障灯，避免交车误会。</p></div></div>
+                  </div>
+                </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="plate-stamp">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <div>
+              <h2>
+                <span class="i18n-en">Auto-Stamped License Plate, Mileage &amp; Damage Photos</span>
+                <span class="i18n-zh">自动烧录车牌、里程与时间戳实拍</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Every walkaround and close-up flaw photo carries burned-in vehicle proof.</span>
+                <span class="i18n-zh">每张环车全景与漆面/轮毂瑕疵特写都带有不可篡改的车牌、里程与拍摄时间。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+                  <p>Tap <strong>Add Photo</strong> inside the check-in ticket, pick the vehicle zone and mark whether it shows <strong>Pre-Existing Damage</strong>. BayCheck automatically burns the <strong>License Plate</strong>, <strong>Odometer Mileage</strong>, <strong>Zone Tag</strong>, and <strong>Exact Timestamp</strong> onto the image—whether captured live with the camera or imported from your Photo Library.</p>
+                </div>
+            <div class="i18n-block-zh">
+                  <p>在工单内点 <strong>拍环车 / 瑕疵照</strong>，选择对应车身方位并可勾选是否为 <strong>既有瑕疵</strong>。无论现场拍照还是从相册导入，系统都会自动把 <strong>车牌号</strong>、<strong>当前里程</strong>、<strong>部位标签</strong> 与 <strong>精确时间</strong> 烧录进照片底部，一目了然。</p>
+                </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="sign-pdf">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <div>
+              <h2>
+                <span class="i18n-en">Dual Signatures &amp; Instant Intake Sheet PDF</span>
+                <span class="i18n-zh">车主+顾问双签字与接车单 PDF 交付</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Get customer authorization on screen and text them a copy before touching the car.</span>
+                <span class="i18n-zh">开工前让车主在屏幕签字确认，并当场微信/短信发一份 PDF 留底，专业度拉满。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+                  <p>Have the <strong>Vehicle Owner</strong> and <strong>Service Advisor</strong> sign directly on screen in the Signatures section, then tap <strong>Intake PDF</strong>. BayCheck generates a clean, shop-branded <strong>Vehicle Pre-Work Intake Sheet PDF</strong> showing your shop name, vehicle &amp; odometer details, 6-zone condition matrix, stamped damage photos, and dual signatures.</p>
+                </div>
+            <div class="i18n-block-zh">
+                  <p>在工单内请 <strong>车主</strong> 与 <strong>接车顾问</strong> 手写签字后，点击 <strong>导出环检 PDF</strong>，立即生成带有门店名称、车辆与里程信息、6 方位核验矩阵、既有划痕水印特写及双方签字的正式接车单，一键通过微信或短信发给车主保存。</p>
+                </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="privacy-icloud">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <div>
+              <h2>
+                <span class="i18n-en">iCloud Sync, Privacy Lock &amp; Pro Plans</span>
+                <span class="i18n-zh">iCloud 跨设备同步、隐私锁与 Pro 权益</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Zero developer servers, automatic private iCloud sync across your Apple devices, and transparent Free vs Pro limits.</span>
+                <span class="i18n-zh">零第三方服务器，数据通过你的私有 iCloud 加密跨设备同步，免费版与 Pro 权益透明无套路。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+              <div class="card-grid">
+                <div class="mini-card">
+                  <strong>Private iCloud Sync</strong>
+                  <p>All records sync automatically via Apple CloudKit Private Database when you are signed into iCloud on your iPhone or iPad. Check live status anytime in <strong>Settings → Private iCloud Sync</strong>.</p>
+                </div>
+                <div class="mini-card">
+                  <strong>Face ID / Touch ID Lock</strong>
+                  <p>Enable <strong>App Lock</strong> in Settings to protect sensitive client data, pricing, or site photos whenever BayCheck goes into the background.</p>
+                </div>
+                <div class="mini-card">
+                  <strong>Adaptive Dark Mode</strong>
+                  <p>Full iOS Light &amp; Dark appearance support tuned for dim warehouses, outdoor sunlight, and late-night desk reviews.</p>
+                </div>
+              </div>
+              <h3>Free vs Pro Comparison</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Tier</th><th>Included Features &amp; Limits</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Free</strong></td><td>Up to <strong>3 Check-In Tickets</strong>, up to <strong>6 stamped photos per vehicle</strong>, full 6-zone matrix, dual on-screen signatures, and clean Intake Sheet PDF export.</td></tr>
+                    <tr><td><strong>Pro (Annual / Lifetime)</strong></td><td>Unlimited Vehicle Check-In Tickets, unlimited walkaround &amp; damage photos per vehicle, custom Shop Branding, and iCloud Sync across advisor iPhones/iPads.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout tip">
+                <strong>Switching to a New iPhone?</strong>
+                Make sure iCloud Drive / iCloud for BayCheck is turned ON in iOS Settings → [Your Name] → iCloud. Install BayCheck on your new device, wait a few seconds on Wi-Fi, and your data will appear automatically. Tap <strong>Settings → Restore Purchases</strong> to reactivate Pro at zero cost.
+              </div>
+            </div>
+            <div class="i18n-block-zh">
+              <div class="card-grid">
+                <div class="mini-card">
+                  <strong>私有 iCloud 跨设备同步</strong>
+                  <p>登录 Apple 账号并开启 iCloud 后，所有本地记录自动通过 Apple CloudKit 私有库同步到你的新 iPhone / iPad。进入 <strong>设置 → 私有 iCloud 同步</strong> 可实时查看同步状态。</p>
+                </div>
+                <div class="mini-card">
+                  <strong>面容 ID / 触控 ID 应用锁</strong>
+                  <p>在「设置」中开启隐私应用锁后，切回后台即自动锁定，防止手机借给客户或他人时误看底价、客户档案或现场照片。</p>
+                </div>
+                <div class="mini-card">
+                  <strong>深浅色模式自适应</strong>
+                  <p>针对户外强光、昏暗仓库与夜间核对场景专门调校深色模式文字与按钮对比度，长时间使用依然清晰护眼。</p>
+                </div>
+              </div>
+              <h3>免费版与 Pro 权益对比</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>版本</th><th>包含功能与额度</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>免费版（永久可用）</strong></td><td>最多保存 <strong>3 份接车工单</strong>、每车最多 <strong>6 张水印环车/瑕疵照</strong>，完整包含 6 方位矩阵、双方签字与无水印 PDF 导出。</td></tr>
+                    <tr><td><strong>Pro（年订阅 / 一次性买断）</strong></td><td>无限接车工单、每车无限高清留证照片、自定义门店抬头与跨设备私有 iCloud 同步，支持年订阅或一次性买断。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout tip">
+                <strong>换新 iPhone 怎么防止数据丢失？</strong>
+                请确认在系统「设置 → Apple 账号 → iCloud」中已允许 接车环检单 使用 iCloud。在新手机登录同一 Apple 账号安装 App 后，联网等待数秒即可自动拉取历史数据；Pro 权益在「设置 → 恢复购买」一键找回。
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="faq">
+          <div class="sec-head">
+            <span class="sec-num">05</span>
+            <div>
+              <h2>
+                <span class="i18n-en">Frequently Asked Questions</span>
+                <span class="i18n-zh">常见问题（FAQ）</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Quick answers on offline usage, PDF watermarks, restoring purchases, and contacting support.</span>
+                <span class="i18n-zh">关于离线使用、PDF 水印、恢复购买及联系开发者的常见疑问解答。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+              
+              <details class="faq-item">
+                <summary>Does BayCheck require an account or internet connection?</summary>
+                <p>No. BayCheck is 100% offline-first with zero sign-up and zero ads. Every calculation, photo stamp, and PDF export runs locally on your iPhone. Internet is only used when syncing to your private iCloud or sharing an exported PDF.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Do exported PDFs contain third-party watermarks or ads?</summary>
+                <p>Never. All exported PDFs are clean, client-ready vector documents showing only your own company/profile branding and project records.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How do I restore Pro or redeem an Apple Offer Code?</summary>
+                <p>Open <strong>Settings → Restore Purchases</strong> to recover an existing Annual or Lifetime unlock on your Apple Account. For Apple Offer Codes, tap <strong>Settings → Redeem Offer Code</strong>.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How can I request a feature or report an issue?</summary>
+                <p>Email us anytime at <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a> with your app name and iOS version.</p>
+              </details>
+            </div>
+            <div class="i18n-block-zh">
+              
+              <details class="faq-item">
+                <summary>接车环检单 需要注册账号或联网才能用吗？</summary>
+                <p>完全不需要。App 采用纯本地离线架构，零注册、零广告。在无信号的展馆、工厂仓库、地下车库或高空航班上均可正常计算、拍照和生成 PDF；仅在同步个人 iCloud 或转发 PDF 时才需要网络。</p>
+              </details>
+              <details class="faq-item">
+                <summary>导出的 PDF 报告会带软件广告水印吗？</summary>
+                <p>不会。导出的 PDF 均为干净专业的矢量交付文档，仅呈现你自己的公司/个人抬头、Logo 与业务记录，可直接发给客户或留档。</p>
+              </details>
+              <details class="faq-item">
+                <summary>换设备如何恢复 Pro 订阅或买断？如何使用优惠码？</summary>
+                <p>进入 App 内「设置 → 恢复购买」即可恢复同一 Apple 账号下的 Pro 年度订阅或买断权益；如需兑换苹果优惠码，点击「设置 → 兑换优惠码」即可。</p>
+              </details>
+              <details class="faq-item">
+                <summary>有功能建议或遇到问题如何联系开发者？</summary>
+                <p>欢迎发送邮件至 <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>，注明 App 名称与使用场景，我们会尽快回复。</p>
+              </details>
+            </div>
+          </div>
+        </section>
+        
+
+      <footer>
+        <p>
+          © 2026 LumenLabs ·
+          <a href="./index.html"><span class="i18n-en">Home</span><span class="i18n-zh">首页</span></a> ·
+          <a href="./support.html"><span class="i18n-en">Support</span><span class="i18n-zh">支持</span></a> ·
+          <a href="./privacy.html"><span class="i18n-en">Privacy</span><span class="i18n-zh">隐私</span></a> ·
+          <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const safe = (lang === 'zh') ? 'zh' : 'en';
+      document.body.className = 'lang-' + safe;
+      document.documentElement.lang = safe === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', safe === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', safe === 'zh');
+      try { localStorage.setItem('lumenlabs_manual_lang', safe); } catch (e) {}
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      if (q === 'zh' || q === 'en') { setLang(q); return; }
+      let saved = '';
+      try { saved = localStorage.getItem('lumenlabs_manual_lang') || ''; } catch (e) {}
+      if (saved === 'zh' || saved === 'en') { setLang(saved); return; }
+      const pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('zh') ? 'zh' : 'en');
+    })();
+
+    // Sidebar ScrollSpy
+    (function initScrollSpy() {
+      const sections = Array.from(document.querySelectorAll('.doc-section[id]'));
+      const links = Array.from(document.querySelectorAll('.toc-list a[data-toc]'));
+      if (!sections.length || !links.length) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('data-toc') === entry.target.id));
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      sections.forEach(s => obs.observe(s));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawHandoff (宠托交接) — Official User Manual | 官方操作手册</title>
+  <meta name="description" content="Official bilingual user manual for PawHandoff (宠托交接): Professional pet sitter drop-in checklists, door-code one-tap wipe privacy, community access guides, and Pet Care Report Card PDFs." />
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-muted: #eef2f6;
+      --text: #141c24;
+      --text-secondary: #4c5967;
+      --text-tertiary: #738291;
+      --accent: #C86432;
+      --accent-dark: #9E491E;
+      --accent-light: #FB923C;
+      --accent-soft: rgba(200, 100, 50, 0.12);
+      --accent-border: rgba(200, 100, 50, 0.28);
+      --border: #dde4ec;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+      --green-bg: #ecfdf5;
+      --green-border: #6ee7b7;
+      --green-text: #065f46;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.10);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1015;
+        --surface: #151c24;
+        --surface-soft: #1b242f;
+        --surface-muted: #222d3a;
+        --text: #eef3f8;
+        --text-secondary: #a5b4c4;
+        --text-tertiary: #7b8c9e;
+        --border: #283544;
+        --amber-bg: rgba(245, 158, 11, 0.12);
+        --amber-border: rgba(245, 158, 11, 0.34);
+        --amber-text: #fcd34d;
+        --green-bg: rgba(16, 185, 129, 0.12);
+        --green-border: rgba(16, 185, 129, 0.34);
+        --green-text: #6ee7b7;
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.42);
+      }
+      .doc-section h2, .doc-section h3, a, .toc-list a.active, .sidebar-btn.outline, .step-num, .pill-tag {
+        color: var(--accent-light);
+      }
+      .toc-list a.active {
+        background: rgba(255, 255, 255, 0.07);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Bilingual Visibility */
+    .i18n-en, .i18n-zh { display: none; }
+    .i18n-block-en, .i18n-block-zh { display: none; }
+    body.lang-en .i18n-en { display: inline; }
+    body.lang-zh .i18n-zh { display: inline; }
+    body.lang-en .i18n-block-en { display: block; }
+    body.lang-zh .i18n-block-zh { display: block; }
+
+    /* Sticky Topbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 30px; height: 30px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      margin-left: 4px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .nav-link:hover { background: var(--surface-muted); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .print-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--surface-muted); }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      padding: 0 10px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .toc-list a:hover { background: var(--surface-muted); text-decoration: none; }
+    .toc-list a.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
+      min-width: 18px;
+    }
+    .sidebar-cta {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-btn {
+      display: block;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .sidebar-btn:hover { text-decoration: none; opacity: 0.92; }
+    .sidebar-btn.primary { background: var(--accent); color: #fff; }
+    .sidebar-btn.outline { background: var(--surface-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+
+    /* Mobile TOC Pills */
+    .mobile-toc {
+      display: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 8px;
+      padding: 2px 0 12px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .mobile-toc::-webkit-scrollbar { display: none; }
+    .mobile-toc a {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Content Column */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -50px; top: -50px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+    .hero-icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .hero-card h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-desc {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.90);
+      max-width: 700px;
+    }
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .jump-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .jump-card:hover {
+      background: rgba(255, 255, 255, 0.20);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .jump-card strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .jump-card span { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); }
+
+    /* Document Sections */
+    .doc-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .doc-section h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--accent-dark);
+    }
+    .sec-lead {
+      margin: 0;
+      font-size: 14.2px;
+      color: var(--text-secondary);
+    }
+    .doc-section h3 {
+      margin: 20px 0 8px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .doc-section p {
+      margin: 0 0 12px;
+      font-size: 14.8px;
+    }
+    .doc-section p:last-child { margin-bottom: 0; }
+    .doc-section ul, .doc-section ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+    .doc-section li {
+      margin-bottom: 6px;
+      font-size: 14.6px;
+    }
+
+    /* Cards & Steps */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .mini-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .mini-card strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-body strong { display: block; font-size: 14.8px; margin-bottom: 3px; }
+    .step-body p { margin: 0; font-size: 13.8px; color: var(--text-secondary); }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .callout.tip {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+    .callout.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+    .callout strong { display: block; margin-bottom: 4px; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-muted);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* FAQ Accordion */
+    details.faq-item {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 10px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 14.8px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 13px;
+      padding: 14px 0 8px;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding-top: 16px; }
+      .sidebar { display: none; }
+      .mobile-toc { display: flex; }
+      .jump-grid { grid-template-columns: 1fr; }
+      .doc-section { padding: 20px 18px; }
+      .hero-card { padding: 22px 20px; }
+      .hero-top { flex-direction: column; align-items: flex-start; }
+      .brand-sub { display: none; }
+      .print-btn { display: none; }
+    }
+
+    @media print {
+      .site-header, .sidebar, .mobile-toc, .jump-grid { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .doc-section { break-inside: avoid; box-shadow: none; border-color: #ccc; }
+      .hero-card { color: #000 !important; background: #fff !important; border: 2px solid #000; box-shadow: none; }
+      .hero-desc, .hero-kicker { color: #333 !important; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./app-icon.png" alt="PawHandoff" />
+        <span>
+          <span class="i18n-en">PawHandoff</span>
+          <span class="i18n-zh">宠托交接</span>
+        </span>
+        <span class="brand-sub">
+          <span class="i18n-en">User Manual</span>
+          <span class="i18n-zh">官方操作手册</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="nav-link" href="./index.html">
+          <span class="i18n-en">Overview</span><span class="i18n-zh">产品首页</span>
+        </a>
+        <a class="nav-link" href="./support.html">
+          <span class="i18n-en">Support</span><span class="i18n-zh">帮助支持</span>
+        </a>
+        <a class="nav-link" href="./privacy.html">
+          <span class="i18n-en">Privacy</span><span class="i18n-zh">隐私政策</span>
+        </a>
+        <button class="print-btn" onclick="window.print()">
+          <span class="i18n-en">Print / PDF</span><span class="i18n-zh">打印 / 存 PDF</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">
+        <span class="i18n-en">Manual Contents</span>
+        <span class="i18n-zh">手册目录</span>
+      </div>
+      <ul class="toc-list">
+        <li><a href="#visits" data-toc="visits"><span class="toc-num">01</span><span class="i18n-en">The 4 Tabs &amp; Drop-In Pet Visit Workflow</span><span class="i18n-zh">四大标签页与上门喂养标准流程</span></a></li><li><a href="#access-wipe" data-toc="access-wipe"><span class="toc-num">02</span><span class="i18n-en">One-Tap Door Code Wipe &amp; Client Privacy</span><span class="i18n-zh">门锁密码保护与离户一键清空</span></a></li><li><a href="#report-card" data-toc="report-card"><span class="toc-num">03</span><span class="i18n-en">Exporting Daily Pet Care Report Card PDFs</span><span class="i18n-zh">一键导出宠物上门服务汇报单 PDF</span></a></li><li><a href="#privacy-icloud" data-toc="privacy-icloud"><span class="toc-num">04</span><span class="i18n-en">iCloud Sync, Privacy Lock &amp; Pro Plans</span><span class="i18n-zh">iCloud 跨设备同步、隐私锁与 Pro 权益</span></a></li><li><a href="#faq" data-toc="faq"><span class="toc-num">05</span><span class="i18n-en">Frequently Asked Questions</span><span class="i18n-zh">常见问题（FAQ）</span></a></li>
+      </ul>
+      <div class="sidebar-cta">
+        <a class="sidebar-btn primary" href="./index.html">
+          <span class="i18n-en">Back to Product Page</span>
+          <span class="i18n-zh">返回产品首页</span>
+        </a>
+        <a class="sidebar-btn outline" href="mailto:support@lumenlabs.top">
+          <span class="i18n-en">Email Support</span>
+          <span class="i18n-zh">邮件联系开发者</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <nav class="mobile-toc" aria-label="Quick Sections">
+        <a href="#visits"><span class="i18n-en">01 Visits</span><span class="i18n-zh">01 上门服务</span></a><a href="#access-wipe"><span class="i18n-en">02 Privacy Wipe</span><span class="i18n-zh">02 门锁密码安全</span></a><a href="#report-card"><span class="i18n-en">03 Report Card</span><span class="i18n-zh">03 汇报单 PDF</span></a><a href="#privacy-icloud"><span class="i18n-en">04 iCloud &amp; Pro</span><span class="i18n-zh">04 同步与权益</span></a><a href="#faq"><span class="i18n-en">05 FAQ</span><span class="i18n-zh">05 常见问题</span></a>
+      </nav>
+
+      <section class="hero-card">
+        <div class="hero-top">
+          <img class="hero-icon" src="./app-icon.png" alt="PawHandoff Icon" />
+          <div>
+            <div class="hero-kicker">
+              <span class="i18n-en">Official User Manual · iOS · 100% Offline &amp; Private iCloud</span>
+              <span class="i18n-zh">官方完整操作手册 · iOS · 纯本地离线 + 私有 iCloud 同步</span>
+            </div>
+            <h1>
+              <span class="i18n-en">PawHandoff — Pet Sitter Visit &amp; Handoff Manual</span>
+              <span class="i18n-zh">宠托交接（PawHandoff）操作手册</span>
+            </h1>
+          </div>
+        </div>
+        <p class="hero-desc">
+          <span class="i18n-en">The offline-first toolkit for independent pet sitters and cat/dog drop-in caregivers: manage client routines, save building access guides, wipe temporary door codes after visits, and send polished Daily Care Report Card PDFs.</span>
+          <span class="i18n-zh">上门喂猫遛狗宠托师专用效率与安全工具：管理客户宠物档案与喂药流程、沉淀小区门禁指南、离户一键抹除门锁密码，一键导出专业上门服务汇报单 PDF 发给铲屎官。</span>
+        </p>
+        <div class="jump-grid">
+          
+          <a class="jump-card" href="#visits">
+            <strong>
+              <span class="i18n-en">1. Visit Checklist &amp; Log</span>
+              <span class="i18n-zh">1. 上门喂养与核验清单</span>
+            </strong>
+            <span>
+              <span class="i18n-en">Feed, water, litter &amp; meds</span>
+              <span class="i18n-zh">添粮换水、铲屎喂药与关门</span>
+            </span>
+          </a>
+        
+          <a class="jump-card" href="#access-wipe">
+            <strong>
+              <span class="i18n-en">2. Access &amp; Code Wipe</span>
+              <span class="i18n-zh">2. 小区门禁与密码一键清空</span>
+            </strong>
+            <span>
+              <span class="i18n-en">Zero-leak door code privacy</span>
+              <span class="i18n-zh">离户一键抹除临时门锁密码</span>
+            </span>
+          </a>
+        
+          <a class="jump-card" href="#report-card">
+            <strong>
+              <span class="i18n-en">3. Report Card PDF</span>
+              <span class="i18n-zh">3. 服务交接汇报单 PDF</span>
+            </strong>
+            <span>
+              <span class="i18n-en">Send photo proof to pet parents</span>
+              <span class="i18n-zh">带实拍图发给宠主超安心</span>
+            </span>
+          </a>
+        
+        </div>
+      </section>
+
+      
+        <section class="doc-section" id="visits">
+          <div class="sec-head">
+            <span class="sec-num">01</span>
+            <div>
+              <h2>
+                <span class="i18n-en">The 4 Tabs &amp; Drop-In Pet Visit Workflow</span>
+                <span class="i18n-zh">四大标签页与上门喂养标准流程</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Never miss a medication dose, water refill, or double-locked door during busy holiday pet-sitting rushes.</span>
+                <span class="i18n-zh">节假日一天跑十几户上门喂猫遛狗也不慌，每户注意事项、用药剂量与离户检查清清楚楚。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+                  <div class="card-grid">
+                    <div class="mini-card"><strong>1. Visits (服务单)</strong><p>Daily drop-in visits with arrival/departure timestamps, feeding/water/litter/walk/medication checklist, visit photos, and Report Card PDF export.</p></div>
+                    <div class="mini-card"><strong>2. Clients (客户)</strong><p>Pet parent profiles storing pet names, diet/allergy notes, emergency vet contacts, and temporary door codes.</p></div>
+                    <div class="mini-card"><strong>3. Access (小区库)</strong><p>Reusable building &amp; gated-community access guides (gate entry, elevator card notes, parking tips) shared across repeat visits.</p></div>
+                    <div class="mini-card"><strong>4. Settings (设置)</strong><p>Your Pet Sitter business signature, Face ID privacy lock, and Private iCloud Sync status.</p></div>
+                  </div>
+                </div>
+            <div class="i18n-block-zh">
+                  <div class="card-grid">
+                    <div class="mini-card"><strong>1. 服务单（Visits）</strong><p>记录每次上门的进出时间、喂粮/换水/铲屎/遛狗/喂药核验、现场照片与汇报单 PDF 导出。</p></div>
+                    <div class="mini-card"><strong>2. 客户（Clients）</strong><p>保存每户宠主与爱宠档案：饮食习惯、过敏禁忌、应急宠物医院联系方式与临时门锁密码。</p></div>
+                    <div class="mini-card"><strong>3. 小区库（Access）</strong><p>沉淀常跑小区的门禁、访客登记、电梯刷卡与停车攻略，下次接同小区订单直接复用。</p></div>
+                    <div class="mini-card"><strong>4. 设置（Settings）</strong><p>配置宠托师签名抬头、面容 ID 隐私应用锁及私有 iCloud 同步状态。</p></div>
+                  </div>
+                </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="access-wipe">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <div>
+              <h2>
+                <span class="i18n-en">One-Tap Door Code Wipe &amp; Client Privacy</span>
+                <span class="i18n-zh">门锁密码保护与离户一键清空</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Build instant trust with pet owners by keeping temporary door codes locked behind Face ID and wiping them cleanly when the booking ends.</span>
+                <span class="i18n-zh">把客户信任放在第一位：门锁密码默认隐藏并受面容 ID 保护，整单服务结束后可一键彻底清空密码。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+                  <div class="callout tip">
+                    <strong>Always Free Safety Core</strong>
+                    Door-code masking, One-Tap Door Code Wipe after a completed booking, Face ID App Lock, and emergency vet notes are permanently free for all sitters.
+                  </div>
+                  <p>Door codes stay masked on screen until you tap to reveal. Once a holiday booking wraps up, tap <strong>Wipe Door Code</strong> inside the client profile to permanently clear the code while keeping the pet's care routine for next time.</p>
+                </div>
+            <div class="i18n-block-zh">
+                  <div class="callout tip">
+                    <strong>核心安全功能永久免费</strong>
+                    门锁密码默认遮蔽、服务完结一键清空密码、面容 ID 应用锁与应急医院记录对所有宠托师永久免费开放。
+                  </div>
+                  <p>日常查看客户页时门锁密码默认隐藏，进门前点击即可临时显示；整趟订单结束后，在客户页点击 <strong>一键清空门锁密码</strong>，即可彻底删除敏感密码同时保留爱宠饮食习惯方便复购。</p>
+                </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="report-card">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <div>
+              <h2>
+                <span class="i18n-en">Exporting Daily Pet Care Report Card PDFs</span>
+                <span class="i18n-zh">一键导出宠物上门服务汇报单 PDF</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Delight anxious pet parents with a clean, reassuring visit summary before you even reach the elevator.</span>
+                <span class="i18n-zh">刚锁好门走到电梯口就能把带时间、核验勾选项和萌宠实拍的汇报单发给宠主，口碑与复购率大幅提升。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+                  <p>After checking off feeding, fresh water, litter box / walk, medication, and door-locked verification, attach visit photos and tap <strong>Export Report Card PDF</strong>. Share directly via WeChat, WhatsApp, or iMessage.</p>
+                </div>
+            <div class="i18n-block-zh">
+                  <p>勾选完成添粮、换水、铲屎/遛狗、喂药及门窗反锁检查并附上爱宠照片后，点击 <strong>导出服务汇报单 PDF</strong>，即可一键通过微信、短信或 WhatsApp 发给宠主留念与验收。</p>
+                </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="privacy-icloud">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <div>
+              <h2>
+                <span class="i18n-en">iCloud Sync, Privacy Lock &amp; Pro Plans</span>
+                <span class="i18n-zh">iCloud 跨设备同步、隐私锁与 Pro 权益</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Zero developer servers, automatic private iCloud sync across your Apple devices, and transparent Free vs Pro limits.</span>
+                <span class="i18n-zh">零第三方服务器，数据通过你的私有 iCloud 加密跨设备同步，免费版与 Pro 权益透明无套路。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+              <div class="card-grid">
+                <div class="mini-card">
+                  <strong>Private iCloud Sync</strong>
+                  <p>All records sync automatically via Apple CloudKit Private Database when you are signed into iCloud on your iPhone or iPad. Check live status anytime in <strong>Settings → Private iCloud Sync</strong>.</p>
+                </div>
+                <div class="mini-card">
+                  <strong>Face ID / Touch ID Lock</strong>
+                  <p>Enable <strong>App Lock</strong> in Settings to protect sensitive client data, pricing, or site photos whenever PawHandoff goes into the background.</p>
+                </div>
+                <div class="mini-card">
+                  <strong>Adaptive Dark Mode</strong>
+                  <p>Full iOS Light &amp; Dark appearance support tuned for dim warehouses, outdoor sunlight, and late-night desk reviews.</p>
+                </div>
+              </div>
+              <h3>Free vs Pro Comparison</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Tier</th><th>Included Features &amp; Limits</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Free</strong></td><td>Up to <strong>3 Clients</strong>, up to <strong>3 Community Access Guides</strong>, <strong>1 photo per visit</strong>, unlimited visits, door-code wipe, Face ID lock, and clean Report Card PDFs.</td></tr>
+                    <tr><td><strong>Pro (Annual / Lifetime)</strong></td><td>Unlimited Clients, unlimited Community Access Guides, multi-photo visit proof galleries, custom Sitter branding, and Private iCloud Sync.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout tip">
+                <strong>Switching to a New iPhone?</strong>
+                Make sure iCloud Drive / iCloud for PawHandoff is turned ON in iOS Settings → [Your Name] → iCloud. Install PawHandoff on your new device, wait a few seconds on Wi-Fi, and your data will appear automatically. Tap <strong>Settings → Restore Purchases</strong> to reactivate Pro at zero cost.
+              </div>
+            </div>
+            <div class="i18n-block-zh">
+              <div class="card-grid">
+                <div class="mini-card">
+                  <strong>私有 iCloud 跨设备同步</strong>
+                  <p>登录 Apple 账号并开启 iCloud 后，所有本地记录自动通过 Apple CloudKit 私有库同步到你的新 iPhone / iPad。进入 <strong>设置 → 私有 iCloud 同步</strong> 可实时查看同步状态。</p>
+                </div>
+                <div class="mini-card">
+                  <strong>面容 ID / 触控 ID 应用锁</strong>
+                  <p>在「设置」中开启隐私应用锁后，切回后台即自动锁定，防止手机借给客户或他人时误看底价、客户档案或现场照片。</p>
+                </div>
+                <div class="mini-card">
+                  <strong>深浅色模式自适应</strong>
+                  <p>针对户外强光、昏暗仓库与夜间核对场景专门调校深色模式文字与按钮对比度，长时间使用依然清晰护眼。</p>
+                </div>
+              </div>
+              <h3>免费版与 Pro 权益对比</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>版本</th><th>包含功能与额度</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>免费版（永久可用）</strong></td><td>最多管理 <strong>3 组客户档案</strong>、<strong>3 条小区门禁指南</strong>、每次上门 <strong>1 张实拍图</strong>，不限服务单次数，门锁清空、面容 ID 与汇报单 PDF 永久免费。</td></tr>
+                    <tr><td><strong>Pro（年订阅 / 一次性买断）</strong></td><td>无限客户与宠物档案、无限小区门禁攻略、每次上门多图汇报画廊与自定义宠托师签名，支持年订阅或买断。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout tip">
+                <strong>换新 iPhone 怎么防止数据丢失？</strong>
+                请确认在系统「设置 → Apple 账号 → iCloud」中已允许 宠托交接 使用 iCloud。在新手机登录同一 Apple 账号安装 App 后，联网等待数秒即可自动拉取历史数据；Pro 权益在「设置 → 恢复购买」一键找回。
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="faq">
+          <div class="sec-head">
+            <span class="sec-num">05</span>
+            <div>
+              <h2>
+                <span class="i18n-en">Frequently Asked Questions</span>
+                <span class="i18n-zh">常见问题（FAQ）</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Quick answers on offline usage, PDF watermarks, restoring purchases, and contacting support.</span>
+                <span class="i18n-zh">关于离线使用、PDF 水印、恢复购买及联系开发者的常见疑问解答。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+              
+              <details class="faq-item">
+                <summary>Does PawHandoff require an account or internet connection?</summary>
+                <p>No. PawHandoff is 100% offline-first with zero sign-up and zero ads. Every calculation, photo stamp, and PDF export runs locally on your iPhone. Internet is only used when syncing to your private iCloud or sharing an exported PDF.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Do exported PDFs contain third-party watermarks or ads?</summary>
+                <p>Never. All exported PDFs are clean, client-ready vector documents showing only your own company/profile branding and project records.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How do I restore Pro or redeem an Apple Offer Code?</summary>
+                <p>Open <strong>Settings → Restore Purchases</strong> to recover an existing Annual or Lifetime unlock on your Apple Account. For Apple Offer Codes, tap <strong>Settings → Redeem Offer Code</strong>.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How can I request a feature or report an issue?</summary>
+                <p>Email us anytime at <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a> with your app name and iOS version.</p>
+              </details>
+            </div>
+            <div class="i18n-block-zh">
+              
+              <details class="faq-item">
+                <summary>宠托交接 需要注册账号或联网才能用吗？</summary>
+                <p>完全不需要。App 采用纯本地离线架构，零注册、零广告。在无信号的展馆、工厂仓库、地下车库或高空航班上均可正常计算、拍照和生成 PDF；仅在同步个人 iCloud 或转发 PDF 时才需要网络。</p>
+              </details>
+              <details class="faq-item">
+                <summary>导出的 PDF 报告会带软件广告水印吗？</summary>
+                <p>不会。导出的 PDF 均为干净专业的矢量交付文档，仅呈现你自己的公司/个人抬头、Logo 与业务记录，可直接发给客户或留档。</p>
+              </details>
+              <details class="faq-item">
+                <summary>换设备如何恢复 Pro 订阅或买断？如何使用优惠码？</summary>
+                <p>进入 App 内「设置 → 恢复购买」即可恢复同一 Apple 账号下的 Pro 年度订阅或买断权益；如需兑换苹果优惠码，点击「设置 → 兑换优惠码」即可。</p>
+              </details>
+              <details class="faq-item">
+                <summary>有功能建议或遇到问题如何联系开发者？</summary>
+                <p>欢迎发送邮件至 <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>，注明 App 名称与使用场景，我们会尽快回复。</p>
+              </details>
+            </div>
+          </div>
+        </section>
+        
+
+      <footer>
+        <p>
+          © 2026 LumenLabs ·
+          <a href="./index.html"><span class="i18n-en">Home</span><span class="i18n-zh">首页</span></a> ·
+          <a href="./support.html"><span class="i18n-en">Support</span><span class="i18n-zh">支持</span></a> ·
+          <a href="./privacy.html"><span class="i18n-en">Privacy</span><span class="i18n-zh">隐私</span></a> ·
+          <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const safe = (lang === 'zh') ? 'zh' : 'en';
+      document.body.className = 'lang-' + safe;
+      document.documentElement.lang = safe === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', safe === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', safe === 'zh');
+      try { localStorage.setItem('lumenlabs_manual_lang', safe); } catch (e) {}
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      if (q === 'zh' || q === 'en') { setLang(q); return; }
+      let saved = '';
+      try { saved = localStorage.getItem('lumenlabs_manual_lang') || ''; } catch (e) {}
+      if (saved === 'zh' || saved === 'en') { setLang(saved); return; }
+      const pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('zh') ? 'zh' : 'en');
+    })();
+
+    // Sidebar ScrollSpy
+    (function initScrollSpy() {
+      const sections = Array.from(document.querySelectorAll('.doc-section[id]'));
+      const links = Array.from(document.querySelectorAll('.toc-list a[data-toc]'));
+      if (!sections.length || !links.length) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('data-toc') === entry.target.id));
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      sections.forEach(s => obs.observe(s));
+    })();
+  </script>
+</body>
+</html>

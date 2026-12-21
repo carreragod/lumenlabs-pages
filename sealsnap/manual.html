@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SealSnap (监装印记) — Official User Manual | 官方操作手册</title>
+  <meta name="description" content="Official bilingual user manual for SealSnap (监装印记): 6-stage container loading photo stamps (PO#, Container#, Seal#, Timestamp), 7-point inspection checklist, and English/Bilingual Container Loading Report PDFs." />
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-muted: #eef2f6;
+      --text: #141c24;
+      --text-secondary: #4c5967;
+      --text-tertiary: #738291;
+      --accent: #0E3A47;
+      --accent-dark: #08242D;
+      --accent-light: #38BDF8;
+      --accent-soft: rgba(14, 58, 71, 0.10);
+      --accent-border: rgba(14, 58, 71, 0.25);
+      --border: #dde4ec;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+      --green-bg: #ecfdf5;
+      --green-border: #6ee7b7;
+      --green-text: #065f46;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.10);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1015;
+        --surface: #151c24;
+        --surface-soft: #1b242f;
+        --surface-muted: #222d3a;
+        --text: #eef3f8;
+        --text-secondary: #a5b4c4;
+        --text-tertiary: #7b8c9e;
+        --border: #283544;
+        --amber-bg: rgba(245, 158, 11, 0.12);
+        --amber-border: rgba(245, 158, 11, 0.34);
+        --amber-text: #fcd34d;
+        --green-bg: rgba(16, 185, 129, 0.12);
+        --green-border: rgba(16, 185, 129, 0.34);
+        --green-text: #6ee7b7;
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.42);
+      }
+      .doc-section h2, .doc-section h3, a, .toc-list a.active, .sidebar-btn.outline, .step-num, .pill-tag {
+        color: var(--accent-light);
+      }
+      .toc-list a.active {
+        background: rgba(255, 255, 255, 0.07);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Bilingual Visibility */
+    .i18n-en, .i18n-zh { display: none; }
+    .i18n-block-en, .i18n-block-zh { display: none; }
+    body.lang-en .i18n-en { display: inline; }
+    body.lang-zh .i18n-zh { display: inline; }
+    body.lang-en .i18n-block-en { display: block; }
+    body.lang-zh .i18n-block-zh { display: block; }
+
+    /* Sticky Topbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 30px; height: 30px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      margin-left: 4px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .nav-link:hover { background: var(--surface-muted); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .print-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--surface-muted); }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      padding: 0 10px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .toc-list a:hover { background: var(--surface-muted); text-decoration: none; }
+    .toc-list a.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
+      min-width: 18px;
+    }
+    .sidebar-cta {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-btn {
+      display: block;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .sidebar-btn:hover { text-decoration: none; opacity: 0.92; }
+    .sidebar-btn.primary { background: var(--accent); color: #fff; }
+    .sidebar-btn.outline { background: var(--surface-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+
+    /* Mobile TOC Pills */
+    .mobile-toc {
+      display: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 8px;
+      padding: 2px 0 12px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .mobile-toc::-webkit-scrollbar { display: none; }
+    .mobile-toc a {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Content Column */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -50px; top: -50px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+    .hero-icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .hero-card h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-desc {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.90);
+      max-width: 700px;
+    }
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .jump-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .jump-card:hover {
+      background: rgba(255, 255, 255, 0.20);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .jump-card strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .jump-card span { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); }
+
+    /* Document Sections */
+    .doc-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .doc-section h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--accent-dark);
+    }
+    .sec-lead {
+      margin: 0;
+      font-size: 14.2px;
+      color: var(--text-secondary);
+    }
+    .doc-section h3 {
+      margin: 20px 0 8px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .doc-section p {
+      margin: 0 0 12px;
+      font-size: 14.8px;
+    }
+    .doc-section p:last-child { margin-bottom: 0; }
+    .doc-section ul, .doc-section ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+    .doc-section li {
+      margin-bottom: 6px;
+      font-size: 14.6px;
+    }
+
+    /* Cards & Steps */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .mini-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .mini-card strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-body strong { display: block; font-size: 14.8px; margin-bottom: 3px; }
+    .step-body p { margin: 0; font-size: 13.8px; color: var(--text-secondary); }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .callout.tip {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+    .callout.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+    .callout strong { display: block; margin-bottom: 4px; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-muted);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* FAQ Accordion */
+    details.faq-item {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 10px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 14.8px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 13px;
+      padding: 14px 0 8px;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding-top: 16px; }
+      .sidebar { display: none; }
+      .mobile-toc { display: flex; }
+      .jump-grid { grid-template-columns: 1fr; }
+      .doc-section { padding: 20px 18px; }
+      .hero-card { padding: 22px 20px; }
+      .hero-top { flex-direction: column; align-items: flex-start; }
+      .brand-sub { display: none; }
+      .print-btn { display: none; }
+    }
+
+    @media print {
+      .site-header, .sidebar, .mobile-toc, .jump-grid { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .doc-section { break-inside: avoid; box-shadow: none; border-color: #ccc; }
+      .hero-card { color: #000 !important; background: #fff !important; border: 2px solid #000; box-shadow: none; }
+      .hero-desc, .hero-kicker { color: #333 !important; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./app-icon.png" alt="SealSnap" />
+        <span>
+          <span class="i18n-en">SealSnap</span>
+          <span class="i18n-zh">监装印记</span>
+        </span>
+        <span class="brand-sub">
+          <span class="i18n-en">User Manual</span>
+          <span class="i18n-zh">官方操作手册</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="nav-link" href="./index.html">
+          <span class="i18n-en">Overview</span><span class="i18n-zh">产品首页</span>
+        </a>
+        <a class="nav-link" href="./support.html">
+          <span class="i18n-en">Support</span><span class="i18n-zh">帮助支持</span>
+        </a>
+        <a class="nav-link" href="./privacy.html">
+          <span class="i18n-en">Privacy</span><span class="i18n-zh">隐私政策</span>
+        </a>
+        <button class="print-btn" onclick="window.print()">
+          <span class="i18n-en">Print / PDF</span><span class="i18n-zh">打印 / 存 PDF</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">
+        <span class="i18n-en">Manual Contents</span>
+        <span class="i18n-zh">手册目录</span>
+      </div>
+      <ul class="toc-list">
+        <li><a href="#workflow" data-toc="workflow"><span class="toc-num">01</span><span class="i18n-en">The 4 Tabs &amp; 6-Stage Container Loading Workflow</span><span class="i18n-zh">四大标签页与 6 步标准监装流程</span></a></li><li><a href="#watermark" data-toc="watermark"><span class="toc-num">02</span><span class="i18n-en">Automatic Photo Watermarking &amp; Gallery Import</span><span class="i18n-zh">拍照与相册选图自动烧录水印</span></a></li><li><a href="#report-pdf" data-toc="report-pdf"><span class="toc-num">03</span><span class="i18n-en">7-Point Container Inspection &amp; PDF Delivery</span><span class="i18n-zh">7 项柜况检查与监装报告 PDF 交付</span></a></li><li><a href="#privacy-icloud" data-toc="privacy-icloud"><span class="toc-num">04</span><span class="i18n-en">iCloud Sync, Privacy Lock &amp; Pro Plans</span><span class="i18n-zh">iCloud 跨设备同步、隐私锁与 Pro 权益</span></a></li><li><a href="#faq" data-toc="faq"><span class="toc-num">05</span><span class="i18n-en">Frequently Asked Questions</span><span class="i18n-zh">常见问题（FAQ）</span></a></li>
+      </ul>
+      <div class="sidebar-cta">
+        <a class="sidebar-btn primary" href="./index.html">
+          <span class="i18n-en">Back to Product Page</span>
+          <span class="i18n-zh">返回产品首页</span>
+        </a>
+        <a class="sidebar-btn outline" href="mailto:support@lumenlabs.top">
+          <span class="i18n-en">Email Support</span>
+          <span class="i18n-zh">邮件联系开发者</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <nav class="mobile-toc" aria-label="Quick Sections">
+        <a href="#workflow"><span class="i18n-en">01 6-Stage Flow</span><span class="i18n-zh">01 6 步装柜流程</span></a><a href="#watermark"><span class="i18n-en">02 Watermarks</span><span class="i18n-zh">02 烧录水印</span></a><a href="#report-pdf"><span class="i18n-en">03 Report PDF</span><span class="i18n-zh">03 PDF 报告</span></a><a href="#privacy-icloud"><span class="i18n-en">04 iCloud &amp; Pro</span><span class="i18n-zh">04 同步与权益</span></a><a href="#faq"><span class="i18n-en">05 FAQ</span><span class="i18n-zh">05 常见问题</span></a>
+      </nav>
+
+      <section class="hero-card">
+        <div class="hero-top">
+          <img class="hero-icon" src="./app-icon.png" alt="SealSnap Icon" />
+          <div>
+            <div class="hero-kicker">
+              <span class="i18n-en">Official User Manual · iOS · 100% Offline &amp; Private iCloud</span>
+              <span class="i18n-zh">官方完整操作手册 · iOS · 纯本地离线 + 私有 iCloud 同步</span>
+            </div>
+            <h1>
+              <span class="i18n-en">SealSnap — Container Loading Report Manual</span>
+              <span class="i18n-zh">监装印记（SealSnap）操作手册</span>
+            </h1>
+          </div>
+        </div>
+        <p class="hero-desc">
+          <span class="i18n-en">Step-by-step field guide for export warehouses, freight forwarders, and factory merchandisers: burn PO#, Container#, Seal# &amp; stage stamps onto photos and deliver a clean English/Bilingual Container Loading Inspection Report PDF.</span>
+          <span class="i18n-zh">外贸工厂、货代与监装跟单员现场实战手册：拍照/选图自动烧录 PO 号、柜号、封条号、装柜阶段与时间戳，核验 7 项集装箱柜况，一键交付干净英文/中英双语监装报告 PDF。</span>
+        </p>
+        <div class="jump-grid">
+          
+          <a class="jump-card" href="#workflow">
+            <strong>
+              <span class="i18n-en">1. 6-Stage Loading Flow</span>
+              <span class="i18n-zh">1. 6 步标准装柜流程</span>
+            </strong>
+            <span>
+              <span class="i18n-en">Empty to Bolt Seal close-up</span>
+              <span class="i18n-zh">空柜到铅封特写全闭环</span>
+            </span>
+          </a>
+        
+          <a class="jump-card" href="#watermark">
+            <strong>
+              <span class="i18n-en">2. Watermark &amp; Quick Stamp</span>
+              <span class="i18n-zh">2. 烧录水印与快速单拍</span>
+            </strong>
+            <span>
+              <span class="i18n-en">Camera, gallery &amp; GPS toggle</span>
+              <span class="i18n-zh">拍照/选图烧录与选配坐标</span>
+            </span>
+          </a>
+        
+          <a class="jump-card" href="#report-pdf">
+            <strong>
+              <span class="i18n-en">3. Checklist &amp; Report PDF</span>
+              <span class="i18n-zh">3. 柜况核验与 PDF 交付</span>
+            </strong>
+            <span>
+              <span class="i18n-en">7-point check + clean PDF</span>
+              <span class="i18n-zh">7 项检查项与无水印报告</span>
+            </span>
+          </a>
+        
+        </div>
+      </section>
+
+      
+        <section class="doc-section" id="workflow">
+          <div class="sec-head">
+            <span class="sec-num">01</span>
+            <div>
+              <h2>
+                <span class="i18n-en">The 4 Tabs &amp; 6-Stage Container Loading Workflow</span>
+                <span class="i18n-zh">四大标签页与 6 步标准监装流程</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Follow international buyer audit standards from empty container check to final bolt seal close-up.</span>
+                <span class="i18n-zh">严格对标海外买家与第三方验货机构要求，按 6 个标准阶段留证，绝不漏拍关键节点。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+                  <div class="card-grid">
+                    <div class="mini-card"><strong>1. Shipments (装柜单)</strong><p>Manage every loading job with PO#, Container#, Seal#, container size (20GP/40GP/40HQ), progress bar, and PDF export.</p></div>
+                    <div class="mini-card"><strong>2. Stamp (水印快拍)</strong><p>One-off quick watermark tool when you just need a single stamped photo with PO#/Container#/Seal# saved to Photos or shared immediately.</p></div>
+                    <div class="mini-card"><strong>3. Presets (客户模板)</strong><p>Save frequent overseas buyers, destination ports, and default container types to spin up repeat shipments in one tap.</p></div>
+                    <div class="mini-card"><strong>4. Settings (设置)</strong><p>Configure Inspector / Factory company profile, watermark badge style, Face ID lock, and Private iCloud Sync status.</p></div>
+                  </div>
+                  <h3>Standard 6-Stage Photo Sequence</h3>
+                  <div class="table-wrap">
+                    <table>
+                      <thead><tr><th>Stage</th><th>What to Capture</th><th>Why Buyers Require It</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>1. Empty Container</strong></td><td>Inside floor, roof &amp; walls with container # visible</td><td>Proves dry, odor-free, hole-free container before loading</td></tr>
+                        <tr><td><strong>2. Half Loaded</strong></td><td>Carton stacking pattern &amp; shipping marks at ~50%</td><td>Verifies proper palletization and carton orientation</td></tr>
+                        <tr><td><strong>3. Fully Loaded</strong></td><td>Full cargo fill &amp; rear dunnage/strapping</td><td>Confirms final carton quantity and space utilization</td></tr>
+                        <tr><td><strong>4. Half Door Closed</strong></td><td>Right door closed showing printed Container Number</td><td>Links the loaded cargo directly to the official container ID</td></tr>
+                        <tr><td><strong>5. Both Doors Closed</strong></td><td>Both rear doors locked with locking bars engaged</td><td>Confirms container is fully secured before sealing</td></tr>
+                        <tr><td><strong>6. Bolt Seal Close-Up</strong></td><td>Macro shot of high-security bolt seal &amp; serial #</td><td>Tamper-proof proof matching the Bill of Lading seal number</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+            <div class="i18n-block-zh">
+                  <div class="card-grid">
+                    <div class="mini-card"><strong>1. 装柜单（Shipments）</strong><p>按单管理每票货柜：记录 PO 号、柜号、封条号、柜型（20GP/40GP/40HQ）、6 步完成度与报告导出。</p></div>
+                    <div class="mini-card"><strong>2. 水印快拍（Stamp）</strong><p>临时急需单张带柜号/封条号水印照片时使用，无需建装柜单，拍完或选图即刻烧录保存/发送。</p></div>
+                    <div class="mini-card"><strong>3. 客户模板（Presets）</strong><p>沉淀常出货的海外买家名称、目的港与常用柜型，下次出货一键套用新建装柜单。</p></div>
+                    <div class="mini-card"><strong>4. 设置（Settings）</strong><p>设置工厂/监装公司抬头、水印样式、面容 ID 隐私锁与私有 iCloud 同步状态。</p></div>
+                  </div>
+                  <h3>国际外贸标准 6 步监装拍法</h3>
+                  <div class="table-wrap">
+                    <table>
+                      <thead><tr><th>装柜阶段</th><th>建议拍摄内容</th><th>买家留档用途</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>1. 空柜检验（Empty）</strong></td><td>空柜内部地板、顶棚、侧壁及门框柜号</td><td>证明集装箱干燥、无破洞、无异味与虫害</td></tr>
+                        <tr><td><strong>2. 装柜一半（Half Loaded）</strong></td><td>装至约 50% 时的堆码方式与外箱唛头</td><td>核实码放整齐度、防压保护与唛头一致性</td></tr>
+                        <tr><td><strong>3. 装柜完成（Fully Loaded）</strong></td><td>满柜后尾箱加固、充气袋或打包带状态</td><td>确认装柜总箱数与空间利用率</td></tr>
+                        <tr><td><strong>4. 半关门（Half Door）</strong></td><td>关右门露出集装箱官方柜号与内部货物</td><td>将“这柜货”与“这个柜号”绑定留证</td></tr>
+                        <tr><td><strong>5. 全关门（Doors Closed）</strong></td><td>双门紧闭、锁杆扣死后的全貌</td><td>确认封箱前货柜已完全闭合</td></tr>
+                        <tr><td><strong>6. 封条特写（Seal Close-Up）</strong></td><td>高保封条号清晰可读的近景特写</td><td>核对提单（B/L）封条号，防途中掉包</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="watermark">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <div>
+              <h2>
+                <span class="i18n-en">Automatic Photo Watermarking &amp; Gallery Import</span>
+                <span class="i18n-zh">拍照与相册选图自动烧录水印</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Burn tamper-evident shipment metadata directly into the JPEG pixels—works with both live Camera and existing Photos.</span>
+                <span class="i18n-zh">将不可篡改的装柜信息直接烧录进照片像素，既支持现场拍照也支持从相册批量导入仓库发来的原图。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+                  <div class="step-list">
+                    <div class="step-item"><div class="step-num">1</div><div class="step-body"><strong>Fill Shipment Header Once</strong><p>Enter PO Number, Container Number (e.g. <code>MSCU5298410</code>), Seal Number (e.g. <code>SL-884920</code>), Container Size, and Total Cartons.</p></div></div>
+                    <div class="step-item"><div class="step-num">2</div><div class="step-body"><strong>Tap Any Stage Slot to Snap or Pick</strong><p>Choose <em>Take Photo</em> at the loading dock or <em>Choose from Library</em> if warehouse staff sent you raw photos via WeChat. SealSnap automatically burns a crisp high-contrast banner with PO#, Container#, Seal#, Stage tag, and timestamp.</p></div></div>
+                    <div class="step-item"><div class="step-num">3</div><div class="step-body"><strong>Optional GPS Coordinates</strong><p>Location access is strictly optional—you can leave it off and still burn complete timestamps and container IDs with zero interruption.</p></div></div>
+                  </div>
+                </div>
+            <div class="i18n-block-zh">
+                  <div class="step-list">
+                    <div class="step-item"><div class="step-num">1</div><div class="step-body"><strong>一次填写装柜单头信息</strong><p>输入 PO 号、柜号（如 <code>MSCU5298410</code>）、封条号（如 <code>SL-884920</code>）、柜型与总箱数。</p></div></div>
+                    <div class="step-item"><div class="step-num">2</div><div class="step-body"><strong>按阶段拍照或从相册选图</strong><p>在仓库现场可直接点「拍照」，若由仓库同事微信发来原图，也可点「从相册选图」。系统会自动在画面底部烧录高对比度信息条（PO 号、柜号、封条号、装柜阶段与精确时间）。</p></div></div>
+                    <div class="step-item"><div class="step-num">3</div><div class="step-body"><strong>定位权限完全可选</strong><p>GPS 坐标为可选项，不授予定位权限也完全不影响拍照烧录时间戳、柜号与导出报告。</p></div></div>
+                  </div>
+                </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="report-pdf">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <div>
+              <h2>
+                <span class="i18n-en">7-Point Container Inspection &amp; PDF Delivery</span>
+                <span class="i18n-zh">7 项柜况检查与监装报告 PDF 交付</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Verify container integrity and export a clean 2-column photo grid PDF ready to email or WhatsApp your buyer.</span>
+                <span class="i18n-zh">勾选 7 项集装箱安全核验表，一键生成带时间轴与照片网格的专业交付 PDF。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+                  <p>Before exporting, toggle the <strong>7-Point Container Inspection Checklist</strong> inside your shipment (Dry &amp; Weatherproof, Clean Floor &amp; Odor-Free, Pest-Free, Solid Doors &amp; Seals, Correct Shipping Marks, Proper Bracing/Dunnage, Final Seal Verified).</p>
+                  <p>Tap <strong>Export Report PDF</strong> to generate a clean vector <strong>Container Loading Inspection Report</strong> (English or Bilingual EN/ZH) featuring your company header, shipment metadata table, checklist pass/fail summary, and stamped photo proof grid. You can also copy a 1-tap text summary for WhatsApp or Email.</p>
+                </div>
+            <div class="i18n-block-zh">
+                  <p>导出前可在装柜单内快速勾选 <strong>7 项集装箱柜况核验表</strong>（干燥不漏水、地板箱壁清洁无异味、无虫害污染、柜门胶条完好、外箱唛头正确、尾箱加固到位、封条号核对一致）。</p>
+                  <p>点击 <strong>导出监装报告 PDF</strong>，即可选择纯英文或中英双语排版，自动生成包含公司抬头、货柜明细表、7 项核验结论与高清带水印照片网格的矢量 PDF，同时支持一键复制装柜汇报摘要发给客户。</p>
+                </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="privacy-icloud">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <div>
+              <h2>
+                <span class="i18n-en">iCloud Sync, Privacy Lock &amp; Pro Plans</span>
+                <span class="i18n-zh">iCloud 跨设备同步、隐私锁与 Pro 权益</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Zero developer servers, automatic private iCloud sync across your Apple devices, and transparent Free vs Pro limits.</span>
+                <span class="i18n-zh">零第三方服务器，数据通过你的私有 iCloud 加密跨设备同步，免费版与 Pro 权益透明无套路。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+              <div class="card-grid">
+                <div class="mini-card">
+                  <strong>Private iCloud Sync</strong>
+                  <p>All records sync automatically via Apple CloudKit Private Database when you are signed into iCloud on your iPhone or iPad. Check live status anytime in <strong>Settings → Private iCloud Sync</strong>.</p>
+                </div>
+                <div class="mini-card">
+                  <strong>Face ID / Touch ID Lock</strong>
+                  <p>Enable <strong>App Lock</strong> in Settings to protect sensitive client data, pricing, or site photos whenever SealSnap goes into the background.</p>
+                </div>
+                <div class="mini-card">
+                  <strong>Adaptive Dark Mode</strong>
+                  <p>Full iOS Light &amp; Dark appearance support tuned for dim warehouses, outdoor sunlight, and late-night desk reviews.</p>
+                </div>
+              </div>
+              <h3>Free vs Pro Comparison</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Tier</th><th>Included Features &amp; Limits</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Free</strong></td><td>Up to <strong>3 Shipments</strong>, up to <strong>6 stamped photos per shipment</strong>, unlimited Quick Stamp watermark photos, 7-point checklist, and zero-watermark PDF export.</td></tr>
+                    <tr><td><strong>Pro (Annual / Lifetime)</strong></td><td>Unlimited Container Shipments, unlimited stamped photos per shipment, unlimited Buyer Presets, custom Company Inspector branding, and iCloud sync.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout tip">
+                <strong>Switching to a New iPhone?</strong>
+                Make sure iCloud Drive / iCloud for SealSnap is turned ON in iOS Settings → [Your Name] → iCloud. Install SealSnap on your new device, wait a few seconds on Wi-Fi, and your data will appear automatically. Tap <strong>Settings → Restore Purchases</strong> to reactivate Pro at zero cost.
+              </div>
+            </div>
+            <div class="i18n-block-zh">
+              <div class="card-grid">
+                <div class="mini-card">
+                  <strong>私有 iCloud 跨设备同步</strong>
+                  <p>登录 Apple 账号并开启 iCloud 后，所有本地记录自动通过 Apple CloudKit 私有库同步到你的新 iPhone / iPad。进入 <strong>设置 → 私有 iCloud 同步</strong> 可实时查看同步状态。</p>
+                </div>
+                <div class="mini-card">
+                  <strong>面容 ID / 触控 ID 应用锁</strong>
+                  <p>在「设置」中开启隐私应用锁后，切回后台即自动锁定，防止手机借给客户或他人时误看底价、客户档案或现场照片。</p>
+                </div>
+                <div class="mini-card">
+                  <strong>深浅色模式自适应</strong>
+                  <p>针对户外强光、昏暗仓库与夜间核对场景专门调校深色模式文字与按钮对比度，长时间使用依然清晰护眼。</p>
+                </div>
+              </div>
+              <h3>免费版与 Pro 权益对比</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>版本</th><th>包含功能与额度</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>免费版（永久可用）</strong></td><td>最多保存 <strong>3 份装柜单</strong>、每单最多 <strong>6 张水印照</strong>、不限次数「水印快拍」、含 7 项柜况核验表与无水印 PDF 报告导出。</td></tr>
+                    <tr><td><strong>Pro（年订阅 / 一次性买断）</strong></td><td>无限装柜单数量、每单无限监装照片、无限买家预设模板与自定义监装/工厂抬头，支持年订阅或一次性买断。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout tip">
+                <strong>换新 iPhone 怎么防止数据丢失？</strong>
+                请确认在系统「设置 → Apple 账号 → iCloud」中已允许 监装印记 使用 iCloud。在新手机登录同一 Apple 账号安装 App 后，联网等待数秒即可自动拉取历史数据；Pro 权益在「设置 → 恢复购买」一键找回。
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="doc-section" id="faq">
+          <div class="sec-head">
+            <span class="sec-num">05</span>
+            <div>
+              <h2>
+                <span class="i18n-en">Frequently Asked Questions</span>
+                <span class="i18n-zh">常见问题（FAQ）</span>
+              </h2>
+              <p class="sec-lead">
+                <span class="i18n-en">Quick answers on offline usage, PDF watermarks, restoring purchases, and contacting support.</span>
+                <span class="i18n-zh">关于离线使用、PDF 水印、恢复购买及联系开发者的常见疑问解答。</span>
+              </p>
+            </div>
+          </div>
+          <div class="sec-body">
+            <div class="i18n-block-en">
+              
+              <details class="faq-item">
+                <summary>Does SealSnap require an account or internet connection?</summary>
+                <p>No. SealSnap is 100% offline-first with zero sign-up and zero ads. Every calculation, photo stamp, and PDF export runs locally on your iPhone. Internet is only used when syncing to your private iCloud or sharing an exported PDF.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Do exported PDFs contain third-party watermarks or ads?</summary>
+                <p>Never. All exported PDFs are clean, client-ready vector documents showing only your own company/profile branding and project records.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How do I restore Pro or redeem an Apple Offer Code?</summary>
+                <p>Open <strong>Settings → Restore Purchases</strong> to recover an existing Annual or Lifetime unlock on your Apple Account. For Apple Offer Codes, tap <strong>Settings → Redeem Offer Code</strong>.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How can I request a feature or report an issue?</summary>
+                <p>Email us anytime at <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a> with your app name and iOS version.</p>
+              </details>
+            </div>
+            <div class="i18n-block-zh">
+              
+              <details class="faq-item">
+                <summary>监装印记 需要注册账号或联网才能用吗？</summary>
+                <p>完全不需要。App 采用纯本地离线架构，零注册、零广告。在无信号的展馆、工厂仓库、地下车库或高空航班上均可正常计算、拍照和生成 PDF；仅在同步个人 iCloud 或转发 PDF 时才需要网络。</p>
+              </details>
+              <details class="faq-item">
+                <summary>导出的 PDF 报告会带软件广告水印吗？</summary>
+                <p>不会。导出的 PDF 均为干净专业的矢量交付文档，仅呈现你自己的公司/个人抬头、Logo 与业务记录，可直接发给客户或留档。</p>
+              </details>
+              <details class="faq-item">
+                <summary>换设备如何恢复 Pro 订阅或买断？如何使用优惠码？</summary>
+                <p>进入 App 内「设置 → 恢复购买」即可恢复同一 Apple 账号下的 Pro 年度订阅或买断权益；如需兑换苹果优惠码，点击「设置 → 兑换优惠码」即可。</p>
+              </details>
+              <details class="faq-item">
+                <summary>有功能建议或遇到问题如何联系开发者？</summary>
+                <p>欢迎发送邮件至 <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>，注明 App 名称与使用场景，我们会尽快回复。</p>
+              </details>
+            </div>
+          </div>
+        </section>
+        
+
+      <footer>
+        <p>
+          © 2026 LumenLabs ·
+          <a href="./index.html"><span class="i18n-en">Home</span><span class="i18n-zh">首页</span></a> ·
+          <a href="./support.html"><span class="i18n-en">Support</span><span class="i18n-zh">支持</span></a> ·
+          <a href="./privacy.html"><span class="i18n-en">Privacy</span><span class="i18n-zh">隐私</span></a> ·
+          <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const safe = (lang === 'zh') ? 'zh' : 'en';
+      document.body.className = 'lang-' + safe;
+      document.documentElement.lang = safe === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', safe === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', safe === 'zh');
+      try { localStorage.setItem('lumenlabs_manual_lang', safe); } catch (e) {}
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      if (q === 'zh' || q === 'en') { setLang(q); return; }
+      let saved = '';
+      try { saved = localStorage.getItem('lumenlabs_manual_lang') || ''; } catch (e) {}
+      if (saved === 'zh' || saved === 'en') { setLang(saved); return; }
+      const pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('zh') ? 'zh' : 'en');
+    })();
+
+    // Sidebar ScrollSpy
+    (function initScrollSpy() {
+      const sections = Array.from(document.querySelectorAll('.doc-section[id]'));
+      const links = Array.from(document.querySelectorAll('.toc-list a[data-toc]'));
+      if (!sections.length || !links.length) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('data-toc') === entry.target.id));
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      sections.forEach(s => obs.observe(s));
+    })();
+  </script>
+</body>
+</html>
