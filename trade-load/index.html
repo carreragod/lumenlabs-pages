@@ -51,9 +51,9 @@
 
     <main>
       <section class="hero">
-        <div class="hero-badge">《外贸装柜算价本》微信小程序 v1.0.0 · 纯本地离线 · 零广告无水印</div>
+        <div class="hero-badge">《外贸装柜算价本》微信小程序 v1.0.1 · 纯本地离线 · 零广告无水印</div>
         <h1>《外贸装柜算价本》详细使用手册</h1>
-        <p>专为外贸业务员、工厂跟单、广交会展会现场以及佛山/顺德优势产业带（家电、家具多件套、陶瓷建材）打造。装柜混装、家具 1 套多箱、重货防超重、EXW/FOB/CFR/CIF 退税报价与客户还价利润反推，全流程 10 秒算清、无水印导出。</p>
+        <p>专为外贸业务员、工厂跟单、广交会展会现场以及家电、面料/地毯卷装、家具多件套、陶瓷建材等外贸行业打造。支持 4 大货物包装模式、11 种常见外贸计量单位（+自定义）、EXW/FOB/CFR/CIF 退税报价与客户还价利润反推，全流程 10 秒算清、无水印导出。</p>
         <div class="role-bar">
           <a class="role-chip" href="#sec-load">装柜混装与家具/瓷砖模式 →</a>
           <a class="role-chip" href="#sec-quote">EXW/FOB/CIF 退税报价与还价反推 →</a>
@@ -84,8 +84,8 @@
             <p>免注册免登录、零云端上传。工厂含税采购价、利润率、客户报价方案全部只保存在当前手机本地缓存（<code>wx.setStorageSync</code>），广交会展馆无信号也能秒开秒算。</p>
           </div>
           <div class="mini-card">
-            <h4>2. 真正懂垂直产业的 3 大装柜模式</h4>
-            <p>原生支持<strong>标准纸箱/家电混装</strong>、<strong>家具多件套（1 套绑定 2~5 个不同尺寸子箱联动乘倍）</strong>、<strong>建材/瓷砖（按 ㎡ 自动向上取整箱数 + 常规/重柜/美线限重预警）</strong>。</p>
+            <h4>2. 真正懂垂直产业的 4 大装柜模式</h4>
+            <p>原生支持<strong>标准纸箱/家电混装</strong>、<strong>卷装/面料地毯（门幅×直径圆柱交错密排 + 卷/米/码换算）</strong>、<strong>家具多件套（1 套绑定 2~5 个不同尺寸子箱联动乘倍）</strong>、<strong>建材/瓷砖（按 ㎡ 换算 + 限重预警）</strong>。</p>
           </div>
           <div class="mini-card">
             <h4>3. 装柜 → 报价一键打通 + 正反双算</h4>
@@ -139,28 +139,36 @@
           </div>
         </div>
 
-        <h3 id="sec-modes">2.3 三大行业货物模式实操（内置 3 套真实产业示例）</h3>
-        <p>初次体验可先点下方行业示例胶囊（<span class="ui-btn">顺德家电混装</span> / <span class="ui-btn">乐从家具多件套</span> / <span class="ui-btn">南庄瓷砖重货</span>）一键载入看效果，再点 <span class="ui-btn">+ 添加货物</span> 录入自己的真实订单：</p>
+        <h3 id="sec-modes">2.3 四大行业货物模式实操（内置 4 套真实产业示例）</h3>
+        <p>初次体验可先点下方行业示例胶囊（<span class="ui-btn">顺德家电混装</span> / <span class="ui-btn">面料/地毯卷装</span> / <span class="ui-btn">乐从家具多件套</span> / <span class="ui-btn">南庄瓷砖重货</span>）一键载入看效果，再点 <span class="ui-btn">+ 添加货物</span> 录入自己的真实订单：</p>
 
         <div class="step-flow">
           <div class="step-card">
             <div class="step-idx">A</div>
             <div class="step-body">
               <strong class="step-head">模式 A：标准纸箱 / 家电混装</strong>
-              填外箱<strong>长 × 宽 × 高（cm）</strong>、<strong>单箱毛重（kg）</strong>、<strong>箱数（CTNS）</strong>、<strong>每箱件数</strong>。卡片自带 <code>-</code> / <code>+</code> 快捷步进器（每次 ±10 箱），谈单时边点边凑满整柜！
+              填外箱<strong>长 × 宽 × 高（cm）</strong>、<strong>单箱毛重（kg）</strong>、<strong>箱数（CTNS）</strong>、<strong>每箱数量</strong>，支持切换箱内计量单位（<code>件 PCS / 双 PAIR / 打 DOZ / 盒 BOX / 公斤 KG</code>）。卡片自带 <code>-</code> / <code>+</code> 快捷步进器（每次 ±10 箱），谈单时边点边凑满整柜！
             </div>
           </div>
           <div class="step-card">
             <div class="step-idx">B</div>
             <div class="step-body">
-              <strong class="step-head">模式 B：家具多件套（1 套 = 2~5 个不同尺寸子箱）⭐</strong>
-              如 1 套真皮 L 型沙发 = 主三人位箱（215×98×82cm，62kg）+ 贵妃位箱（175×96×82cm，48kg）+ 扶手脚架箱（105×65×45cm，24kg）。切到 <span class="ui-tab">家具多件套</span>，录好单套包含的子箱（可点 <span class="ui-btn">+ 增加一个配套子箱</span> 最多 5 箱）与订购套数，之后用 <code>-</code> / <code>+</code> 调套数，整套全部子箱自动联动乘倍！
+              <strong class="step-head">模式 B：卷装 / 面料 / 地毯 / 皮革（圆柱交错密排）⭐ v1.0.1 新增</strong>
+              专为布料布卷、地毯卷、皮革卷、PVC 膜、墙纸卷设计！无需硬套长宽高，直接填<strong>门幅/卷长（cm）</strong>（如 155cm / 200cm）、<strong>卷直径（cm）</strong>（如 26cm / 32cm）、<strong>单卷毛重（kg）</strong>、<strong>总卷数（ROLLS）</strong>与<strong>每卷米数/码数</strong>（如 50 米/卷），可选报关报价单位（<code>米 M / 码 YD / 卷 ROLL / 公斤 KG</code>）。<br />
+              提供 3 种圆柱码放算法：<strong>交错密排（推荐，按 0.88×D²×L 模拟蜂窝错位叠放）</strong>、<strong>方正包络（保守，按 D²×L）</strong>、<strong>纯圆柱体积（πr²L）</strong>，点「算单品满柜量」1 秒答复买家 1 个 40HQ 最多装多少卷、合多少米/码！
             </div>
           </div>
           <div class="step-card">
             <div class="step-idx">C</div>
             <div class="step-body">
-              <strong class="step-head">模式 C：建材 / 瓷砖重货（按 ㎡ 换算箱数 + 防超重）⭐</strong>
+              <strong class="step-head">模式 C：家具多件套（1 套 = 2~5 个不同尺寸子箱）⭐</strong>
+              如 1 套真皮 L 型沙发 = 主三人位箱（215×98×82cm，62kg）+ 贵妃位箱（175×96×82cm，48kg）+ 扶手脚架箱（105×65×45cm，24kg）。切到 <span class="ui-tab">家具多件套</span>，录好单套包含的子箱（可点 <span class="ui-btn">+ 增加一个配套子箱</span> 最多 5 箱）与订购套数，之后用 <code>-</code> / <code>+</code> 调套数，整套全部子箱自动联动乘倍！
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">D</div>
+            <div class="step-body">
+              <strong class="step-head">模式 D：建材 / 瓷砖重货（按 ㎡ 换算箱数 + 防超重）⭐</strong>
               切到 <span class="ui-tab">建材/瓷砖㎡</span>，填<strong>客户需求面积（㎡）</strong>、<strong>每箱覆盖面积（㎡/箱）</strong>（如 800×800 瓷砖 3 片/箱 = <code>1.92</code> ㎡）、外箱尺寸与单箱毛重（如 <code>47.5 kg</code>）。系统自动<strong>向上取整</strong>计算实发箱数与实发平方数（步进器每次 ±50 ㎡），总重一超港口限重立刻红牌 <span class="tag tag-danger">超重预警！</span>。
             </div>
           </div>
@@ -180,7 +188,7 @@
 
         <h3 id="sec-forward">3.1 正向报价（成本 → 售价）：同屏算出四大贸易术语单价</h3>
         <ol>
-          <li><strong>填采购成本与订单量</strong>：填品名、工厂采购单价（¥ RMB）与本单总数量（从装柜页带入会自动填入）。</li>
+          <li><strong>选计价单位 + 填采购成本与订单量</strong>：顶部一键点选 11 种常见外贸单位（<code>件 PCS / 卷 ROLL / 米 M / 码 YD / 套 SET / ㎡ SQM / 公斤 KG / 吨 TON / 箱 CTN / 双 PAIR / 打 DOZ</code>）或在右侧输入框自定义任意单位（如 <code>匹 / BAG / SHEET</code>），从装柜页带入会自动匹配对应单位与总数量！再填工厂采购单价（¥/单位）。</li>
           <li><strong>含税专票与出口退税</strong>：开启含税开关，填增值税率（默认 <code>13%</code>），点下方快捷芯片选退税率（<code>13% / 9% / 6% / 0%</code>），系统自动按标准公式 <code>含税价 ÷ (1 + 增值税率) × 退税率</code> 抵扣退税；不含税出厂价或买单出口关闭开关即可（退税按 0 算）。</li>
           <li><strong>币种与汇率</strong>：一键切 <strong>USD / EUR / GBP</strong>，支持手工微调结汇汇率。</li>
           <li><strong>国内杂费、海运费与 CIF 保险</strong>：填国内总杂费（拖车/报关/港杂 ¥，自动均摊到单件）；海运费可切 <span class="ui-tab">整柜总海运</span> 或 <span class="ui-tab">按单件</span>；CIF 保险默认 <code>0.3%</code> 并按国际 <strong>110% 投保</strong>公式计算（<code>CIF = CFR ÷ (1 - 1.1 × 费率)</code>）。</li>
