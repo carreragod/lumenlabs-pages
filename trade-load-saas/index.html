@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《外贸装柜算价本》企业团队 SaaS 版（v2.0.0）全角色详细使用手册</title>
+  <meta name="description" content="《外贸装柜算价本》企业团队 SaaS 版 v2.0.0 官方全角色详细使用手册：企业建档与 6 位编号、13 列 Excel 批量导入全厂 SKU 库、业务员隐藏工厂底价与 FOB 红线拦截、同行推荐双方互赠时长、多超管协管员 6 位码认领与 Owner 平台运营代维。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot">贸</span>
+        <span>外贸装柜算价本 · 企业团队 SaaS 手册</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="#sec-roles">角色矩阵</a>
+        <a class="nav-pill" href="#sec-admin">企业管理员</a>
+        <a class="nav-pill" href="#sec-referral">同行推荐</a>
+        <a class="nav-pill" href="#sec-sales">业务员红线报价</a>
+        <a class="nav-pill" href="#sec-owner">Owner超管台</a>
+        <a class="nav-pill" href="#sec-faq">常见问题</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="doc-layout" id="top">
+    <aside class="toc-sidebar">
+      <p class="toc-title">手册目录</p>
+      <ul class="toc-list">
+        <li><a href="#sec-roles">1. 双模式定位与 4 类角色</a></li>
+        <li><a href="#sec-admin">2. 企业管理员 0→1 建企配置</a></li>
+        <li><a href="#sec-create" class="sub">2.1 创建企业空间与 6 位编号</a></li>
+        <li><a href="#sec-letterhead" class="sub">2.2 统一抬头、汇率与隐藏底价</a></li>
+        <li><a href="#sec-sku" class="sub">2.3 公司 SKU 库与 13 列批量导库</a></li>
+        <li><a href="#sec-members" class="sub">2.4 成员管理、绑定与视角验收</a></li>
+        <li><a href="#sec-referral">3. 同行推荐优惠权益说明</a></li>
+        <li><a href="#sec-sales">4. 业务员选品装柜与红线报价</a></li>
+        <li><a href="#sec-hidecost" class="sub">4.2 隐藏底价红线拦截机制</a></li>
+        <li><a href="#sec-owner">5. 平台 Owner 与多超管运营台</a></li>
+        <li><a href="#sec-owner-cfg" class="sub">5.1 全局可配置配额与多客服号</a></li>
+        <li><a href="#sec-coadmin" class="sub">5.2 多超管协管员 6 位码授权</a></li>
+        <li><a href="#sec-owner-ops" class="sub">5.3 代维、扩容、试用与单企覆写</a></li>
+        <li><a href="#sec-formula">6. 红线价与装柜核心公式</a></li>
+        <li><a href="#sec-faq">7. 高频常见问题 FAQ（10 问）</a></li>
+      </ul>
+      <div class="toc-actions">
+        <button class="copy-btn" onclick="window.print()">打印 / 存为 PDF</button>
+        <button class="copy-btn" onclick="copyText(window.location.href, '已复制 SaaS 手册网址')">复制本页链接</button>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div class="hero-badge">《外贸装柜算价本》企业团队 SaaS 版 v2.0.0 · 官方全角色操作手册</div>
+        <h1>《外贸装柜算价本》企业团队 SaaS 版使用手册</h1>
+        <p>面向外贸工厂老板、外贸经理、跟单业务员以及平台 Owner / 协管员的完整实操手册。全面覆盖公司标准 SKU 产品库管理、13 列 Excel 批量导入、业务员「隐藏工厂底价」红线管控、统一公司英文抬头报价、同行推荐互赠时长及多超管协同运营。</p>
+        <div class="role-bar">
+          <a class="role-chip" href="#sec-admin">我是老板/经理：建企与管 SKU →</a>
+          <a class="role-chip" href="#sec-sales">我是业务员：选品与红线报价 →</a>
+          <a class="role-chip" href="#sec-referral">老带新：同行推荐互赠天数 →</a>
+          <a class="role-chip" href="#sec-owner">我是平台 Owner/协管：运营与代维 →</a>
+        </div>
+      </section>
+
+      <details class="mobile-toc">
+        <summary>展开目录快速跳转 ▾</summary>
+        <ul class="toc-list" style="margin-top:10px;">
+          <li><a href="#sec-roles">1. 个人+团队双模式与 4 类角色权限</a></li>
+          <li><a href="#sec-admin">2. 企业管理员：建企、抬头、隐藏底价、SKU 导库与成员管理</a></li>
+          <li><a href="#sec-referral">3. 同行推荐优惠权益规则</a></li>
+          <li><a href="#sec-sales">4. 业务员：选品装柜与底价保密红线报价</a></li>
+          <li><a href="#sec-owner">5. 平台 Owner 与多超管协管员运营后台</a></li>
+          <li><a href="#sec-formula">6. 核心核算与最低红线价公式</a></li>
+          <li><a href="#sec-faq">7. 高频常见问题 FAQ（10 问）</a></li>
+        </ul>
+      </details>
+
+      <!-- Section 1 -->
+      <section class="doc-section" id="sec-roles">
+        <h2><span class="sec-num">1</span>双模式架构与 4 类角色权限矩阵</h2>
+        <p>《外贸装柜算价本》v2.0.0 采用 <strong>「个人免费离线 + 企业团队云端 SaaS」双模式一体架构</strong>：未加入企业时，首页依然免登录秒开本地装柜与报价计算器；进入 <span class="ui-tab">方案与导出</span> → <span class="ui-btn">企业团队空间（SaaS 协同）</span> 即可开启企业级多租户协同（各企业数据按 <code>companyId</code> 严格隔离）。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>角色</th>
+                <th>对应人员</th>
+                <th>数据可见范围</th>
+                <th>核心权限与典型操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>企业管理员</strong></td>
+                <td>工厂老板 / 外贸经理 / 财务</td>
+                <td><strong>本公司全部 SKU 成本底价</strong>、全队成员、全队报价台账</td>
+                <td>维护公司英文抬头与汇率、开启「隐藏工厂底价」（扩展版）、手录或批量导入全厂 SKU 库、添加/解绑/停用业务员、用「业务员视角验收」检查保密效果、查看同行推荐战绩。</td>
+              </tr>
+              <tr>
+                <td><strong>企业业务员</strong></td>
+                <td>外贸业务员 / 跟单员</td>
+                <td>公司 SKU 产品库（受底价隐藏策略管控）+ <strong>仅本人保存的报价台账</strong></td>
+                <td>凭 6 位企业编号加入公司 → 一键从公司 SKU 库带入装柜或报价 → 低于公司最低 FOB 红线价自动红牌拦截 → 一键复制带公司统一英文抬头的报价单。</td>
+              </tr>
+              <tr>
+                <td><strong>平台协管员</strong></td>
+                <td>平台合伙人 / 客服运营</td>
+                <td>全平台入驻企业列表与运营 KPI</td>
+                <td>凭主 Owner 发放的 <strong>6 位认领码 + 姓名 + 手机号</strong> 激活（免查 OpenID），可执行 <span class="ui-btn">进入代维</span>、<span class="ui-btn">+1年扩展</span>、<span class="ui-btn">+30天试用</span>、修改单企配额备注与全局参数，<strong>无权增删其他超管</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>平台主 Owner</strong></td>
+                <td>平台创始人（根超管）</td>
+                <td>全平台最高权限（永不锁死）</td>
+                <td>拥有协管员全部能力，额外拥有 <span class="ui-btn">多超管协管员授权</span> 最高权限：可随时添加协管员生成认领码、解绑换机或移除协管员。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout ok">
+          <span class="callout-title">零成本先试再买：一键沙盒演示模式</span>
+          首次进入 <span class="ui-tab">方案与导出</span> → <span class="ui-btn">企业团队空间</span>，未绑定任何企业时可直接点击 <span class="ui-btn">一键体验团队 SaaS 演示</span>，系统内置「顺德智造家电外贸部（已开隐藏底价的扩展版）」与「西樵织造面料出口部（被推荐的免费版）」两套完整演示企业，可零门槛体验管理员、业务员隐藏底价、同行推荐履约与 Owner 看板全流程！
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="doc-section" id="sec-admin">
+        <h2><span class="sec-num">2</span>企业管理员：0→1 建企、SKU 导库与团队管理</h2>
+
+        <h3 id="sec-create">2.1 第 1 步：自助创建企业空间（获取 6 位企业编号）</h3>
+        <div class="step-flow">
+          <div class="step-card">
+            <div class="step-idx">1</div>
+            <div class="step-body">
+              <strong class="step-head">进入企业团队空间</strong>
+              打开小程序底部 <span class="ui-tab">方案与导出</span>，点击顶部的 <span class="ui-btn">企业团队空间（SaaS 协同）</span> 卡片进入工作台。
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">2</div>
+            <div class="step-body">
+              <strong class="step-head">填写企业信息与可选同行推荐码</strong>
+              保持在 <span class="ui-tab">创建企业空间</span> 页签，依次填写：<strong>企业/外贸团队名称</strong>、<strong>管理员姓名</strong>、<strong>11 位联系手机号</strong>；如果是外贸同行推荐过来的，在<strong>同行推荐码（选填）</strong>填入对方的 6 位企业编号。
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">3</div>
+            <div class="step-body">
+              <strong class="step-head">立即开通，获得免费基础配额与 6 位编号</strong>
+              点击 <span class="ui-btn">免费开通企业空间</span> → 当前微信自动成为本公司<strong>企业管理员</strong>，顶部卡片实时展示专属 <strong>6 位企业编号</strong>（点右侧 <span class="ui-btn">复制编号</span> 发给员工或同行）与当前配额用量（活跃成员数 / 云端 SKU 数 / 到期日）。
+            </div>
+          </div>
+        </div>
+
+        <h3 id="sec-letterhead">2.2 第 2 步：配置统一英文抬头、基准汇率与「隐藏工厂底价」</h3>
+        <p>在企业工作台点击「企业抬头、汇率与底价保密设置」右侧 <span class="ui-btn">展开配置 ▼</span>：</p>
+        <ul>
+          <li><strong>业务员隐藏工厂采购底价（扩展版专属开关）</strong>：
+            <ul>
+              <li>开启后，普通业务员从公司 SKU 库选品时，<strong>服务端直接剥离工厂采购单价、增值税率、退税率与毛利率设定</strong>，前端绝不传输和展示真实进货底价，业务员仅看到系统按老板设定的最低毛利红线反算出的 <strong>公司最低 FOB 红线价（Floor Price）</strong>！</li>
+              <li>若当前仍处于免费基础配额，打开该开关保存时会提示升级扩展配额；联系客服微信升级后即刻生效。</li>
+            </ul>
+          </li>
+          <li><strong>公司英文抬头 / 联系信息 / 默认付款条款</strong>：填写如 <code>SHUNDE SMART APPLIANCE EXPORT CO., LTD.</code>、联系人电话邮箱及 <code>30% T/T deposit, 70% balance before shipment</code>，全公司所有成员点复制英文报价单时自动统一携带！</li>
+          <li><strong>公司基准汇率（USD / EUR / GBP）</strong>：汇率波动时，老板在此改一次汇率点 <span class="ui-btn">保存企业配置</span>，全队选品报价自动同步最新基准汇率。</li>
+        </ul>
+
+        <h3 id="sec-sku">2.3 第 3 步：建立公司标准 SKU 产品库（手动录入 / 13 列批量导入）</h3>
+        <p>公司 SKU 库原生支持 <strong>标准纸箱 / 卷装面料地毯（门幅×直径+米/码） / 建材瓷砖（按 ㎡ 换算）</strong> 三大包装形态，既可点右上角 <span class="ui-btn">+ 新增 SKU</span> 逐条录入，也可点 <span class="ui-btn">批量导入</span> 用一张 13 列模板把全厂几百个产品一次性导进云端！</p>
+
+        <h4>标准 13 列 SKU 批量导入表头规范</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>列</th>
+                <th>表头名称</th>
+                <th>说明与示例</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>货号SKU(选填)</td><td>如 <code>AF-550</code>、<code>FB-155</code>，同货号再次导入自动增量覆盖更新。</td></tr>
+              <tr><td>2</td><td><strong>产品名称(必填)</strong></td><td>建议中英文并列，如 <code>5.5L Air Fryer 空气炸锅</code>，直接用于对外英文报价。</td></tr>
+              <tr><td>3</td><td>包装类型</td><td>填 <code>纸箱</code> / <code>卷装</code> / <code>瓷砖</code>（也兼容 <code>carton</code> / <code>roll</code> / <code>tile</code>）。</td></tr>
+              <tr><td>4~6</td><td>尺寸参数 (cm)</td><td>纸箱/瓷砖填「长、宽、高」；<strong>卷装</strong>填「门幅(cm)、卷直径(cm)」，高度列留空。</td></tr>
+              <tr><td>7</td><td>单箱/单卷毛重(kg)</td><td>如 <code>11.2</code>、<code>21.5</code>、<code>47.5</code>。</td></tr>
+              <tr><td>8</td><td>每箱件数/每卷米数/每箱㎡</td><td>纸箱填每箱件数(如<code>2</code>)；卷装填每卷米/码数(如<code>50</code>)；瓷砖填每箱面积(如<code>1.92</code>)。</td></tr>
+              <tr><td>9</td><td>计价单位</td><td>支持 <code>PCS / ROLL / M / YD / SET / SQM / KG / TON / CTN / PAIR / DOZ</code>。</td></tr>
+              <tr><td>10</td><td>采购单价RMB</td><td>工厂人民币采购价（每计价单位），开启隐藏底价后对业务员完全保密。</td></tr>
+              <tr><td>11~12</td><td>是否含税 &amp; 退税率%</td><td>填 <code>是</code> / <code>否</code>，以及退税率如 <code>13</code> / <code>9</code> / <code>0</code>。</td></tr>
+              <tr><td>13</td><td><strong>最低毛利率红线%</strong></td><td>老板设定的保底利润率（如 <code>15</code>），系统据此算出业务员不可跌破的 FOB 红线价！</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>可直接复制的标准 13 列 SKU 导入样例：</strong></p>
+        <div class="code-box">
+          <button class="copy-btn dark" onclick="copyById('sku-csv-sample', '已复制 13 列 SKU 标准模板')">一键复制</button>
+          <pre id="sku-csv-sample">货号SKU(选填),产品名称(必填),包装类型(纸箱/卷装/瓷砖),长或门幅cm,宽或卷径cm,高cm(卷装留空),单箱或单卷毛重kg,每箱件数或每卷米数,计价单位(PCS/ROLL/M/YD/SQM/KG),采购单价RMB,是否含税(是/否),退税率%,最低毛利率红线%
+AF-550,5.5L Air Fryer 空气炸锅,纸箱,64,34,37,11.2,2,PCS,165,是,13,15
+FB-155,155cm Cotton Twill 全棉斜纹布,卷装,155,26,,21.5,50,M,18.5,是,13,12
+CP-200,200cm Jacquard Carpet 提花地毯卷,卷装,200,32,,34,25,M,46,是,13,18
+TL-800,800x800 Marble Tile 通体大理石砖,瓷砖,82,82,4.2,47.5,1.92,SQM,42,是,9,15</pre>
+        </div>
+        <p>在小程序里点 <span class="ui-btn">批量导入</span> → <span class="ui-btn">导出模板</span> 可把防乱码 <code>.csv</code> 模板发到电脑用 Excel 填写；点 <span class="ui-btn">填入样例</span> 可 1 秒试跑导入流程。</p>
+
+        <h3 id="sec-members">2.4 第 4 步：添加业务员、发 6 位编号绑定与「业务员视角验收」</h3>
+        <ol>
+          <li><strong>添加成员</strong>：在「团队成员与权限」卡片点 <span class="ui-btn">+ 添加成员</span>，填姓名、11 位手机号，选角色（<strong>普通业务员（受底价保密管控）</strong> 或 <strong>企业管理员</strong>），点 <span class="ui-btn">保存成员</span>。</li>
+          <li><strong>业务员 10 秒加入</strong>：把顶部 <strong>6 位企业编号</strong> 发给业务员 → 业务员进「方案与导出 → 企业团队空间」→ 切到 <span class="ui-tab">6位企业编号加入</span> → 填 6 位编号 + 姓名 + 手机号点 <span class="ui-btn">验证并加入企业空间</span> 即可完成绑定。</li>
+          <li><strong>老板亲自验收保密效果</strong>：点企业顶部卡片的 <span class="ui-btn">业务员视角验收</span>（顶部出现蓝色横幅），此时看下方 SKU 列表和点「带入报价」，就能亲眼验证真实进货价确实已被隐藏！验收完点顶部 <span class="ui-btn">退回管理员</span> 秒切回。</li>
+          <li><strong>换机与离职风控</strong>：员工换手机点 <span class="ui-btn">解绑微信</span> 重绑；员工离职点 <span class="ui-btn">停用</span>，立刻收回其访问公司 SKU 库和报价的权限。</li>
+        </ol>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="doc-section" id="sec-referral">
+        <h2><span class="sec-num">3</span>同行推荐优惠权益（老带新双方各赠扩展天数）</h2>
+        <p>外贸老板把工具推荐给同行朋友，双方都能直接延长扩展版使用期限，无复杂套路：</p>
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>怎么推荐给同行？</h4>
+            <p>企业管理员在工作台「同行推荐权益」卡片点 <span class="ui-btn">复制推荐码</span>，系统自动生成带本公司 6 位编号的推荐话术，直接发微信给同行老板；对方新建企业空间时把该 6 位编号填入「同行推荐码」即可自动建立推荐关联。</p>
+          </div>
+          <div class="mini-card">
+            <h4>什么时候发放奖励？</h4>
+            <p>为防止刷小号，仅注册免费账号不触发奖励；<strong>当被推荐企业正式升级付费扩展配额时</strong>，平台 Owner 点击履约确认后，<strong>推荐方与被推荐方双方企业自动各获赠延长天数</strong>（默认各赠 30 天，按平台最新配置执行），战绩卡实时更新已推荐数、已成交数与累计获赠天数。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="doc-section" id="sec-sales">
+        <h2><span class="sec-num">4</span>业务员日常 SOP：公司库选品装柜 &amp; 红线安全报价</h2>
+
+        <h3>4.1 一键从公司 SKU 库带入装柜 / 报价</h3>
+        <ul>
+          <li>业务员进入 <span class="ui-tab">方案与导出</span> → <span class="ui-btn">企业团队空间</span>，在「公司标准 SKU 产品库」找到客户询盘的货号/品名：</li>
+          <li>点 <span class="ui-btn">带入装柜</span>：自动跳转 Tab 1 装柜页并填好该产品标准外箱尺寸/卷装门幅卷径/毛重，直接调箱数/卷数算 20GP/40HQ 利用率与单品满柜量；</li>
+          <li>点 <span class="ui-btn">带入报价</span>：自动跳转 Tab 2 报价页并带入品名、计量单位、公司基准汇率与英文抬头。</li>
+        </ul>
+
+        <h3 id="sec-hidecost">4.2 隐藏底价模式下的「红线安全报价」流程</h3>
+        <p>当企业管理员开启「业务员隐藏工厂采购底价」后，普通业务员点击公司 SKU「带入报价」会进入专属<strong>企业底价保密模式</strong>：</p>
+        <ol>
+          <li>页面<strong>完全隐藏</strong>工厂采购单价、增值税与退税率、公司真实净利；</li>
+          <li>顶部深蓝卡片仅展示黄色醒目的 <strong>公司最低 FOB 红线价 (Floor Price)</strong>（如 <code>$25.92 / PCS</code>）；</li>
+          <li>业务员在输入框填写自己打算报给客户的 FOB 单价（或客户还价），系统自动实时算出对应的 <strong>CFR / CIF 单价</strong>：
+            <ul>
+              <li><span class="tag tag-ok">高于或等于红线</span>：绿灯放行，点 <span class="ui-btn">复制带公司抬头的英文报价单</span> 一键发给海外客户，并点 <span class="ui-btn">保存至本地方案与团队台账</span> 同步留痕给老板查阅；</li>
+              <li><span class="tag tag-danger">低于公司红线</span>：亮起红牌警示 <strong>「⚠️ 低于公司底价红线，禁止直接接单，请找企业管理员特批！」</strong>，并自动禁用对外英文报价单复制按钮，严防新人误接亏本单！</li>
+            </ul>
+          </li>
+          <li>如需临时做个人离线测算，点右上角 <span class="ui-btn">切回个人</span> 即可随时回到个人自由算价模式。</li>
+        </ol>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="doc-section" id="sec-owner">
+        <h2><span class="sec-num">5</span>平台 Owner 与多超管协管员运营台（超管专属）</h2>
+        <p>平台主 Owner（云函数环境变量 <code>SUPER_ADMIN_OPENIDS</code> 配置的根超管）与已授权认领的<strong>协管员</strong>进入「企业团队空间」拉到下方，即可看到蓝色边框专属卡片 <strong>「平台 Owner 运营看板（超管专属）」</strong>（普通散客与企业客户完全不可见）。</p>
+
+        <h3 id="sec-owner-cfg">5.1 实时运营 KPI + 全局可配置参数（免发版生效）</h3>
+        <ul>
+          <li><strong>5 项核心 KPI 看板</strong>：入驻企业总数、付费扩展企业数、<strong>30 天内即将到期企业数</strong>（主动跟进续费神器）、全平台总活跃成员数、<strong>待奖励同行推荐数</strong>。</li>
+          <li><strong>全局运营参数在线配置</strong>：展开「全局免费配额与推荐天数配置」，可随时调整 4 项核心运营策略，保存后全平台立即生效，无需发版：
+            <ul>
+              <li><strong>免费人数上限</strong>（默认 2 人）与 <strong>免费 SKU 上限</strong>（默认 20 个）；</li>
+              <li><strong>同行推荐互赠天数</strong>（默认 30 天，大促拉新可随时调成 60 天）；</li>
+              <li><strong>客服对接微信号（支持多个，用逗号分隔）</strong>：如填 <code>LlitsDnats, helper_wx2</code>，客户点「扩容说明」时会清晰列出全部对接客服微信号并支持选择复制，彻底解决单人对接忙不过来的问题！</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3 id="sec-coadmin">5.2 多超管协管员授权（零 OpenID，姓名+手机号+6 位认领码）</h3>
+        <p><strong>仅主 Owner（根超管）可见</strong>「多超管协管员授权」管理面板，拉合伙人或运营同事共同处理客户开通与代维全程 10 秒搞定：</p>
+        <div class="step-flow">
+          <div class="step-card">
+            <div class="step-idx">1</div>
+            <div class="step-body">
+              <strong class="step-head">主 Owner 添加协管员并生成 6 位认领码</strong>
+              填<strong>协管员姓名</strong>、<strong>11 位手机号</strong>和<strong>对方微信号（选填，填后自动同步加入客服列表）</strong>，点 <span class="ui-btn">+ 添加协管员并生成认领码</span> → 弹窗给出 <strong>6 位数字认领码</strong>，点 <span class="ui-btn">复制发给对方</span> 发微信即可。
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">2</div>
+            <div class="step-body">
+              <strong class="step-head">协管员 5 秒激活超管权限</strong>
+              合伙人打开小程序「方案与导出 → 企业团队空间」→ 拉到最底部点 <span class="ui-btn">协管员认领</span> → 输入 <strong>6 位认领码 + 姓名 + 手机号</strong> → 点 <span class="ui-btn">验证并认领协管权限</span>，云端自动绑定对方微信并立即解锁 Owner 运营看板！
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">3</div>
+            <div class="step-body">
+              <strong class="step-head">权限分级与换机/收回</strong>
+              协管员可处理日常所有企业扩容、试用与代维，但<strong>不能增删其他超管或移除主 Owner</strong>；协管员换手机时，主 Owner 点 <span class="ui-btn">解绑换机</span> 自动重置新 6 位认领码；结束合作点 <span class="ui-btn">移除</span> 立即收回全部超管权限。
+            </div>
+          </div>
+        </div>
+
+        <h3 id="sec-owner-ops">5.3 企业列表筛选与 6 大日常运营操作</h3>
+        <p>支持按 <span class="ui-tab">全部 / 付费扩展 / 免费试用 / 即将到期</span> 筛选所有入驻企业，每张企业卡片提供 6 个高频运营动作：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>按钮</th>
+                <th>适用场景</th>
+                <th>实际效果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ui-btn">进入代维</span></td>
+                <td>传统工厂老板不想自己折腾表格，把产品 Excel 微信发你代建</td>
+                <td>以该企业<strong>管理员视角</strong>无缝切入（顶部出现红条「Owner 代维中」），直接帮客户填好英文抬头、批量导入全厂 SKU、加好业务员名单，点顶部 <span class="ui-btn">退出代维</span> 瞬间返回。</td>
+              </tr>
+              <tr>
+                <td><span class="ui-btn">+1年扩展</span></td>
+                <td>客户微信转账付款升级年费版或续费</td>
+                <td>有效期立即顺延 <strong>+365 天</strong> 并解锁无限成员/无限 SKU/隐藏工厂底价；<strong>若检测到该企业有未结算的同行推荐人，会弹窗自动询问，确认后同时为推荐双方各额外多送 +N 天！</strong></td>
+              </tr>
+              <tr>
+                <td><span class="ui-btn">+30天试用</span></td>
+                <td>大工厂意向强但还在犹豫，送体验期促成交</td>
+                <td>立刻赠送 30 天全功能扩展试用，到期自动平滑回退为基础配额（不删已导数据）。</td>
+              </tr>
+              <tr>
+                <td><span class="ui-btn">单企配额/备注</span></td>
+                <td>给特定大客户定制免费上限，或记录微信收款对账信息</td>
+                <td>可单独覆写该企业的免费人数/SKU上限（填 <code>0</code> 表示跟随全局配置），并填写仅超管可见的私有收款备注（如 <code>2026-12 微信收¥499 顺德李总</code>）。</td>
+              </tr>
+              <tr>
+                <td><span class="ui-btn">停用该企</span> / <span class="ui-btn">恢复启用</span></td>
+                <td>到期未续费或异常账号冻结</td>
+                <td>暂停该企业全员访问（数据完整保留），续费后一键恢复。</td>
+              </tr>
+              <tr>
+                <td><span class="ui-btn">删测试企</span></td>
+                <td>清理前期演示、压测生成的测试企业</td>
+                <td>二次确认后彻底级联清空该企业及名下所有 SKU、成员、台账与推荐记录。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="doc-section" id="sec-formula">
+        <h2><span class="sec-num">6</span>核心公式：最低红线价 &amp; 装柜核算逻辑</h2>
+        <div class="code-box">
+          <pre>1. 出口退税额 (RMB)    = 含税采购底价 ÷ (1 + 增值税率) × 出口退税率
+2. 净采购成本 (RMB)    = 含税采购底价 - 出口退税额   （不含税则退税为 0）
+3. 公司最低红线价(RMB) = 净采购成本 ÷ (1 - 老板设定的最低毛利率红线%)
+4. 公司最低FOB红线(外币)= 公司最低红线价(RMB) ÷ 公司基准汇率
+5. 卷装交错密排体积    = 门幅(cm) × 卷径(cm) × 卷径(cm) ÷ 1,000,000 × 0.88</pre>
+        </div>
+      </section>
+
+      <!-- Section 7 -->
+      <section class="doc-section" id="sec-faq">
+        <h2><span class="sec-num">7</span>高频常见问题 FAQ（10 问）</h2>
+
+        <details class="faq-item" open>
+          <summary>Q1：不建企业、只想个人自己算装柜和报价，还能免费离线用吗？</summary>
+          <p>完全可以！打开小程序默认就是个人离线免费模式，零登录墙、数据纯存本地手机；只有需要公司团队协同、统一 SKU 库、隐藏底价给业务员用时才需要进入「企业团队空间」。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q2：开启「业务员隐藏工厂底价」后，懂技术的业务员抓包能看到进货价吗？</summary>
+          <p>看不到。我们的云函数在服务端查询完公司 SKU 后，会先校验调用者身份与企业开关，对普通业务员直接把 <code>unitCostRmb</code>、<code>vatRatePct</code>、<code>rebateRatePct</code> 置为 <code>null</code> 剥离后再下发，前端网络包里根本不包含进货成本！</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q3：免费企业超出成员数或 SKU 上限，以前录入的数据会丢吗？</summary>
+          <p>不会丢失。到达上限只是暂停继续新增，原有 SKU 和成员照常使用；联系客服升级扩展版后，3 秒立刻解除上限继续批量导入。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q4：扩展版到期没及时续费怎么办？</summary>
+          <p>到期后系统自动平滑回退为基础免费配额（隐藏底价与新增超额部分暂停），所有历史 SKU、抬头和团队台账均完整保留，续费后立即恢复全部高级能力。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q5：业务员离职了，怎么防止他继续看公司产品库和报价？</summary>
+          <p>管理员进入「企业团队空间 → 团队成员与权限」，对该员工点 <span class="ui-btn">停用</span>，立刻吊销其访问权限，且他保存过的历史报价记录依然完整留在公司台账里。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q6：同行推荐的 30 天奖励可以叠加吗？</summary>
+          <p>可以叠加！每成功推荐 1 家同行升级付费扩展版，推荐人的到期日就会在现有到期日基础上自动顺延叠加（如推荐 3 家且默认每次送 30 天，累计直接多送 90 天）。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q7：为什么我填了同行推荐码刚注册完，双方天数还没增加？</summary>
+          <p>为防止小号刷时长，免费注册只记录推荐关系（状态显示「待升级触发」），待新企业正式升级付费扩展版、Owner 点「+1年扩展」确认后，双方同时到账。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q8：合伙人/协管员认领时，需要查 OpenID 吗？</summary>
+          <p>完全不需要！主 Owner 只需填合伙人姓名 + 11 位手机号生成 6 位认领码，对方在团队页最底部点「协管员认领」输认领码+姓名+手机号即可 5 秒激活。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q9：多个客服微信号怎么配？客户看到是什么效果？</summary>
+          <p>在 Owner 看板「全局免费配额与推荐天数配置」的客服微信号输入框里用英文或中文逗号隔开多个微信号（如 <code>LlitsDnats, ops_wx2</code>）；添加协管员时填了对方微信号也会自动加进去。客户点「扩容说明」时会看到所有对接客服并可一键选择复制。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q10：我们工厂有几百个家具/面料/瓷砖 SKU，懒得自己整理导入怎么办？</summary>
+          <p>直接加官方客服微信 <strong>LlitsDnats</strong> 把现有 Excel 报价表发给我们，开通扩展版后我们可以直接通过 Owner「进入代维」帮贵司一次导入并配置好英文抬头，交给你开箱即用！</p>
+        </details>
+
+        <div class="callout" style="margin-top:18px;">
+          <span class="callout-title">企业版开通、同行推荐与代导表支持</span>
+          官方微信：<strong>LlitsDnats</strong>
+          <button class="copy-btn" style="margin-left:10px;" onclick="copyText('LlitsDnats', '已复制微信号 LlitsDnats')">复制微信号</button>
+          <span style="margin:0 8px;color:#94a3b8;">|</span>
+          邮箱：<a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    © 2026 外贸装柜算价本（企业团队 SaaS 版）· 官方在线使用手册
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    }
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast(msg || '已复制'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg || '已复制');
+      }
+    }
+    function copyById(id, msg) {
+      var el = document.getElementById(id);
+      if (el) copyText(el.textContent, msg);
+    }
+  </script>
+</body>
+</html>
