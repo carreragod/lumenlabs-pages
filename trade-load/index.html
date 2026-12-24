@@ -105,28 +105,27 @@
         <h3 id="sec-dashboard">2.1 顶部深蓝双维度仪表盘怎么看？</h3>
         <p>打开小程序默认进入底部 <span class="ui-tab">装柜计算</span>，顶部仪表盘会随你调整任意尺寸或数量<strong>实时刷新</strong>：</p>
         <ul>
-          <li><strong>双进度条（体积占用% &amp; 载重占用%）</strong>：同步监控容积和毛重——绿色（&lt;88%）空间充裕，橙色（88%～100%）临界满载，红色（&gt;100%）立即告警。</li>
-          <li><strong>5 种智能诊断标签</strong>：
-            <span class="tag tag-ok">装柜空间充裕</span>
-            <span class="tag tag-warn">临界满载（高利用率）</span>
-            <span class="tag tag-danger">爆体积（装不下）</span>
+          <li><strong>三档真实装柜区间（消除误判“装不下”）</strong>：以 40HQ（净容积 <code>76.4 CBM</code>）为例，常规稳妥上限 <strong>90%（68.8 CBM）</strong>，老师傅紧码/软包插空极限 <strong>95.5%（73.0 CBM）</strong>：
+            <span class="tag tag-ok">轻松装完</span>
+            <span class="tag tag-warn">紧凑可装（需插空）</span>
+            <span class="tag tag-danger">确实装不下（爆柜）</span>
             <span class="tag tag-danger">超重预警！</span>
-            <span class="tag tag-danger">单箱尺寸超柜内径</span>（哪怕总方数不大，只要某个纸箱或家具子箱外形放不进柜内径，系统会直接点名该箱超尺寸！）。
+            <span class="tag tag-danger">单件尺寸超柜内径</span>。
           </li>
-          <li><strong>4 项核心 KPI</strong>：总箱数（CTNS）、总体积（CBM）、总毛重（吨）、剩余可用方（选 LCL 拼箱时自动变为 <strong>计费 W/M</strong>）。</li>
-          <li><strong>智能配柜推荐栏</strong>：自动推荐最优柜型组合（如「推荐 LCL 拼箱」「推荐 1 × 20GP」「重货推荐 2 × 20GP」「推荐 1 × 40HQ + 1 × 20GP」）；右侧出现白色 <span class="ui-btn">切换</span> 按钮可一键切换。</li>
+          <li><strong>4 项核心 KPI</strong>：总箱/卷数、总体积（CBM）、总毛重（吨）、剩余可用方（选 LCL 拼箱时自动变为 <strong>计费 W/M</strong>）。</li>
+          <li><strong>智能配柜推荐栏</strong>：自动推荐最优柜型组合（含「1 × 40HQ 紧凑可装」等贴合实装的建议）；右侧出现白色 <span class="ui-btn">切换</span> 按钮可一键切换。</li>
         </ul>
 
-        <h3 id="sec-container">2.2 柜型、空间装柜系数与航线限重设置</h3>
-        <p>在「选择柜型」卡片可点选 <strong>20GP / 40GP / 40HQ / 45HQ / LCL 拼箱</strong>；点右上角 <span class="ui-btn">系数与限重 ▼</span> 展开两项专业微调：</p>
+        <h3 id="sec-container">2.2 极简 3 步录入与折叠高级设置</h3>
+        <p>首页默认只保留 <strong>选柜型（20GP/40GP/40HQ/45HQ/LCL）</strong> 和 <strong>+ 添加货物</strong>，添加弹窗默认精简为 <strong>标准纸箱 / 卷装（面料地毯）</strong> 两大高频模式，填完长宽高（或门幅/直径）与数量即可秒算；需要调整系数、航线限重或载入行业示例时，再点右上角 <span class="ui-btn">高级设置/示例 ▼</span> 展开：</p>
         <div class="two-col">
           <div class="mini-card">
-            <h4>空间装柜系数（扣除纸箱缝隙与角落损耗）</h4>
+            <h4>空间装柜系数（按货型实装经验校准）</h4>
             <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;">
-              <li><strong>保守 85%</strong>：适合异形家具、大件不规则箱或手工混装（40HQ 约 64.9 CBM）。</li>
-              <li><strong>标准 88%（推荐）</strong>：常规外贸纸箱经验值（40HQ 约 67.2 CBM）。</li>
-              <li><strong>紧凑 92%</strong>：规则小家电纸箱紧密码放（40HQ 约 70.3 CBM）。</li>
-              <li><strong>理论 100%</strong>：按柜内理论满容积计算（仅作理论上限参考）。</li>
+              <li><strong>宽松 85%</strong>：适合异形家具、大件不规则箱（40HQ 约 64.9 CBM）。</li>
+              <li><strong>标准 90%（默认推荐）</strong>：常规纸箱/布卷稳妥经验值（40HQ 约 68.8 CBM；68.8～73.0 CBM 自动标为「紧凑可装」不误报爆柜）。</li>
+              <li><strong>紧码 94%</strong>：老师傅插空/软包压实（40HQ 约 71.8 CBM）。</li>
+              <li><strong>理论 100%</strong>：按柜内满容积 <code>76.4 CBM</code> 计算。</li>
             </ul>
           </div>
           <div class="mini-card">
@@ -155,7 +154,7 @@
             <div class="step-body">
               <strong class="step-head">模式 B：卷装 / 面料 / 地毯 / 皮革（圆柱交错密排）⭐ v1.0.1 新增</strong>
               专为布料布卷、地毯卷、皮革卷、PVC 膜、墙纸卷设计！无需硬套长宽高，直接填<strong>门幅/卷长（cm）</strong>（如 155cm / 200cm）、<strong>卷直径（cm）</strong>（如 26cm / 32cm）、<strong>单卷毛重（kg）</strong>、<strong>总卷数（ROLLS）</strong>与<strong>每卷米数/码数</strong>（如 50 米/卷），可选报关报价单位（<code>米 M / 码 YD / 卷 ROLL / 公斤 KG</code>）。<br />
-              提供 3 种圆柱码放算法：<strong>交错密排（推荐，按 0.88×D²×L 模拟蜂窝错位叠放）</strong>、<strong>方正包络（保守，按 D²×L）</strong>、<strong>纯圆柱体积（πr²L）</strong>，点「算单品满柜量」1 秒答复买家 1 个 40HQ 最多装多少卷、合多少米/码！
+              提供 3 种圆柱码放紧度（已消除双重打折）：<strong>交错密排（默认推荐，按 0.80×D²×L 模拟蜂窝错位+软包微压）</strong>、<strong>软包紧塞（0.76×D²×L，适合面料/地毯/海绵）</strong>、<strong>硬芯方正（0.92×D²×L，不可压缩硬卷）</strong>，点「算单品满柜量」同时给出「常规稳妥装」与「紧码插空极限」两档参考！
             </div>
           </div>
           <div class="step-card">
@@ -284,7 +283,7 @@
         </details>
         <details class="faq-item">
           <summary>Q3：装柜算出来占 95%，实际装柜一定放得下吗？</summary>
-          <p>默认 88% 系数已为常规纸箱留出缝隙；如遇软箱易鼓箱、异形木架或需打托盘（Pallet），建议在「系数与限重 ▼」切到 <strong>保守 85%</strong>，并在大货出厂前实测抽检外箱涨箱尺寸。</p>
+          <p>v2.1.0 已按一线实装经验取消双重打折：默认 90% 为常规稳妥线（40HQ 68.8 CBM），90%～95.5%（40HQ 68.8～73.0 CBM）标记为「紧凑可装（需插空）」不再误报装不下；如遇异形木架或托盘货，可在「高级设置/示例 ▼」切到 <strong>宽松 85%</strong>。</p>
         </details>
         <details class="faq-item">
           <summary>Q4：瓷砖走 20GP 明明还有一半空间为什么报警超重？</summary>

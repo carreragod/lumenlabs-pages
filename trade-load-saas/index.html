@@ -29,10 +29,10 @@
     <aside class="toc-sidebar">
       <p class="toc-title">手册目录</p>
       <ul class="toc-list">
-        <li><a href="#sec-roles">1. 双模式定位与 4 类角色</a></li>
+        <li><a href="#sec-roles">1. B端/C端边界与 4 类角色</a></li>
         <li><a href="#sec-admin">2. 企业管理员 0→1 建企配置</a></li>
         <li><a href="#sec-create" class="sub">2.1 创建企业空间与 6 位编号</a></li>
-        <li><a href="#sec-letterhead" class="sub">2.2 统一抬头、汇率与隐藏底价</a></li>
+        <li><a href="#sec-letterhead" class="sub">2.2 基准汇率与隐藏底价</a></li>
         <li><a href="#sec-sku" class="sub">2.3 公司 SKU 库与 13 列批量导库</a></li>
         <li><a href="#sec-members" class="sub">2.4 成员管理、绑定与视角验收</a></li>
         <li><a href="#sec-referral">3. 同行推荐优惠权益说明</a></li>
@@ -53,9 +53,9 @@
 
     <main>
       <section class="hero">
-        <div class="hero-badge">《外贸装柜算价本》企业团队 SaaS 版 v2.0.0 · 官方全角色操作手册</div>
-        <h1>《外贸装柜算价本》企业团队 SaaS 版使用手册</h1>
-        <p>面向外贸工厂老板、外贸经理、跟单业务员以及平台 Owner / 协管员的完整实操手册。全面覆盖公司标准 SKU 产品库管理、13 列 Excel 批量导入、业务员「隐藏工厂底价」红线管控、统一公司英文抬头报价、同行推荐互赠时长及多超管协同运营。</p>
+        <div class="hero-badge">《外贸装柜算价本》B 端企业团队版 v2.1.0 · 官方实操手册</div>
+        <h1>《外贸装柜算价本》B 端企业团队版使用手册</h1>
+        <p>专为 <strong>B 端外贸工厂老板、外贸经理、跟单业务团队</strong> 及平台运营人员编写。明确区分「个人离线快算」与「企业云端协同」，聚焦真实刚需：公司标准 SKU 产品库共享、13 列 Excel 批量导入、业务员「隐藏工厂底价」红线管控、报价留痕与同行推荐互赠时长。</p>
         <div class="role-bar">
           <a class="role-chip" href="#sec-admin">我是老板/经理：建企与管 SKU →</a>
           <a class="role-chip" href="#sec-sales">我是业务员：选品与红线报价 →</a>
@@ -67,20 +67,43 @@
       <details class="mobile-toc">
         <summary>展开目录快速跳转 ▾</summary>
         <ul class="toc-list" style="margin-top:10px;">
-          <li><a href="#sec-roles">1. 个人+团队双模式与 4 类角色权限</a></li>
-          <li><a href="#sec-admin">2. 企业管理员：建企、抬头、隐藏底价、SKU 导库与成员管理</a></li>
+          <li><a href="#sec-roles">1. B端/C端适用边界与 4 类角色权限</a></li>
+          <li><a href="#sec-admin">2. 企业管理员：建企、汇率、隐藏底价、SKU 导库与成员管理</a></li>
           <li><a href="#sec-referral">3. 同行推荐优惠权益规则</a></li>
           <li><a href="#sec-sales">4. 业务员：选品装柜与底价保密红线报价</a></li>
           <li><a href="#sec-owner">5. 平台 Owner 与多超管协管员运营后台</a></li>
-          <li><a href="#sec-formula">6. 核心核算与最低红线价公式</a></li>
+          <li><a href="#sec-formula">6. 核心核算与装柜三档校准公式</a></li>
           <li><a href="#sec-faq">7. 高频常见问题 FAQ（10 问）</a></li>
         </ul>
       </details>
 
       <!-- Section 1 -->
       <section class="doc-section" id="sec-roles">
-        <h2><span class="sec-num">1</span>双模式架构与 4 类角色权限矩阵</h2>
-        <p>《外贸装柜算价本》v2.0.0 采用 <strong>「个人免费离线 + 企业团队云端 SaaS」双模式一体架构</strong>：未加入企业时，首页依然免登录秒开本地装柜与报价计算器；进入 <span class="ui-tab">方案与导出</span> → <span class="ui-btn">企业团队空间（SaaS 协同）</span> 即可开启企业级多租户协同（各企业数据按 <code>companyId</code> 严格隔离）。</p>
+        <h2><span class="sec-num">1</span>B 端企业协同 vs 个人快算定位与 4 类角色</h2>
+        <p>为避免「个人工具与企业系统混为一谈」，《外贸装柜算价本》v2.1.0 清晰划分两类使用人群与数据边界：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>模式与适用人群</th>
+                <th>数据存储位置</th>
+                <th>核心解决什么问题</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>个人离线模式（C 端 / 跟单个人 / SOHO）</strong></td>
+                <td>100% 存在本机，0 云端调用</td>
+                <td>3 步极简装柜（选柜型 → 填长宽高/卷径与数量 → 三档松紧区间判定）、快速算 EXW/FOB/CIF 与小单不含税利润。</td>
+              </tr>
+              <tr>
+                <td><strong>B 端企业团队空间（工厂 / 外贸公司团队）</strong></td>
+                <td>云端按 <code>companyId</code> 强隔离</td>
+                <td>老板统一维护标准 SKU 库、统一基准汇率、开启「业务员隐藏工厂底价」防接亏本单、汇总团队报价留痕（<strong>不强行锁死公司抬头或固定付款条款</strong>，保留各业务员按客户灵活谈判的自由度）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div class="table-wrap">
           <table>
@@ -97,13 +120,13 @@
                 <td><strong>企业管理员</strong></td>
                 <td>工厂老板 / 外贸经理 / 财务</td>
                 <td><strong>本公司全部 SKU 成本底价</strong>、全队成员、全队报价台账</td>
-                <td>维护公司英文抬头与汇率、开启「隐藏工厂底价」（扩展版）、手录或批量导入全厂 SKU 库、添加/解绑/停用业务员、用「业务员视角验收」检查保密效果、查看同行推荐战绩。</td>
+                <td>维护公司基准汇率、开启「隐藏工厂底价」（扩展版）、手录或批量导入全厂 SKU 库、添加/解绑/停用业务员、用「业务员视角验收」检查保密效果、查看同行推荐战绩。</td>
               </tr>
               <tr>
                 <td><strong>企业业务员</strong></td>
                 <td>外贸业务员 / 跟单员</td>
                 <td>公司 SKU 产品库（受底价隐藏策略管控）+ <strong>仅本人保存的报价台账</strong></td>
-                <td>凭 6 位企业编号加入公司 → 一键从公司 SKU 库带入装柜或报价 → 低于公司最低 FOB 红线价自动红牌拦截 → 一键复制带公司统一英文抬头的报价单。</td>
+                <td>凭 6 位企业编号加入公司 → 一键从公司 SKU 库带入装柜或报价 → 低于公司最低 FOB 红线价自动红牌拦截 → 一键复制干净英文报价参数贴入自己的邮件/WhatsApp/PI 模板。</td>
               </tr>
               <tr>
                 <td><strong>平台协管员</strong></td>
@@ -156,8 +179,8 @@
           </div>
         </div>
 
-        <h3 id="sec-letterhead">2.2 第 2 步：配置统一英文抬头、基准汇率与「隐藏工厂底价」</h3>
-        <p>在企业工作台点击「企业抬头、汇率与底价保密设置」右侧 <span class="ui-btn">展开配置 ▼</span>：</p>
+        <h3 id="sec-letterhead">2.2 第 2 步：配置基准汇率与「隐藏工厂底价」</h3>
+        <p>在企业工作台点击「企业默认汇率与底价保密设置」右侧 <span class="ui-btn">展开配置 ▼</span>：</p>
         <ul>
           <li><strong>业务员隐藏工厂采购底价（扩展版专属开关）</strong>：
             <ul>
@@ -165,7 +188,6 @@
               <li>若当前仍处于免费基础配额，打开该开关保存时会提示升级扩展配额；联系客服微信升级后即刻生效。</li>
             </ul>
           </li>
-          <li><strong>公司英文抬头 / 联系信息 / 默认付款条款</strong>：填写如 <code>SHUNDE SMART APPLIANCE EXPORT CO., LTD.</code>、联系人电话邮箱及 <code>30% T/T deposit, 70% balance before shipment</code>，全公司所有成员点复制英文报价单时自动统一携带！</li>
           <li><strong>公司基准汇率（USD / EUR / GBP）</strong>：汇率波动时，老板在此改一次汇率点 <span class="ui-btn">保存企业配置</span>，全队选品报价自动同步最新基准汇率。</li>
         </ul>
 
@@ -241,7 +263,7 @@ TL-800,800x800 Marble Tile 通体大理石砖,瓷砖,82,82,4.2,47.5,1.92,SQM,42,
         <ul>
           <li>业务员进入 <span class="ui-tab">方案与导出</span> → <span class="ui-btn">企业团队空间</span>，在「公司标准 SKU 产品库」找到客户询盘的货号/品名：</li>
           <li>点 <span class="ui-btn">带入装柜</span>：自动跳转 Tab 1 装柜页并填好该产品标准外箱尺寸/卷装门幅卷径/毛重，直接调箱数/卷数算 20GP/40HQ 利用率与单品满柜量；</li>
-          <li>点 <span class="ui-btn">带入报价</span>：自动跳转 Tab 2 报价页并带入品名、计量单位、公司基准汇率与英文抬头。</li>
+          <li>点 <span class="ui-btn">带入报价</span>：自动跳转 Tab 2 报价页并带入品名、计量单位与公司基准汇率。</li>
         </ul>
 
         <h3 id="sec-hidecost">4.2 隐藏底价模式下的「红线安全报价」流程</h3>
@@ -251,7 +273,7 @@ TL-800,800x800 Marble Tile 通体大理石砖,瓷砖,82,82,4.2,47.5,1.92,SQM,42,
           <li>顶部深蓝卡片仅展示黄色醒目的 <strong>公司最低 FOB 红线价 (Floor Price)</strong>（如 <code>$25.92 / PCS</code>）；</li>
           <li>业务员在输入框填写自己打算报给客户的 FOB 单价（或客户还价），系统自动实时算出对应的 <strong>CFR / CIF 单价</strong>：
             <ul>
-              <li><span class="tag tag-ok">高于或等于红线</span>：绿灯放行，点 <span class="ui-btn">复制带公司抬头的英文报价单</span> 一键发给海外客户，并点 <span class="ui-btn">保存至本地方案与团队台账</span> 同步留痕给老板查阅；</li>
+              <li><span class="tag tag-ok">高于或等于红线</span>：绿灯放行，点 <span class="ui-btn">复制英文报价单（纯数字参数）</span> 直接粘贴到自己常用的邮件/WhatsApp/PI 模板发给客户，并点 <span class="ui-btn">保存至本地方案与团队台账</span> 同步留痕给老板查阅；</li>
               <li><span class="tag tag-danger">低于公司红线</span>：亮起红牌警示 <strong>「⚠️ 低于公司底价红线，禁止直接接单，请找企业管理员特批！」</strong>，并自动禁用对外英文报价单复制按钮，严防新人误接亏本单！</li>
             </ul>
           </li>
@@ -317,7 +339,7 @@ TL-800,800x800 Marble Tile 通体大理石砖,瓷砖,82,82,4.2,47.5,1.92,SQM,42,
               <tr>
                 <td><span class="ui-btn">进入代维</span></td>
                 <td>传统工厂老板不想自己折腾表格，把产品 Excel 微信发你代建</td>
-                <td>以该企业<strong>管理员视角</strong>无缝切入（顶部出现红条「Owner 代维中」），直接帮客户填好英文抬头、批量导入全厂 SKU、加好业务员名单，点顶部 <span class="ui-btn">退出代维</span> 瞬间返回。</td>
+                <td>以该企业<strong>管理员视角</strong>无缝切入（顶部出现红条「Owner 代维中」），直接帮客户批量导入全厂 SKU、配好基准汇率与业务员名单，点顶部 <span class="ui-btn">退出代维</span> 瞬间返回。</td>
               </tr>
               <tr>
                 <td><span class="ui-btn">+1年扩展</span></td>
@@ -357,7 +379,8 @@ TL-800,800x800 Marble Tile 通体大理石砖,瓷砖,82,82,4.2,47.5,1.92,SQM,42,
 2. 净采购成本 (RMB)    = 含税采购底价 - 出口退税额   （不含税则退税为 0）
 3. 公司最低红线价(RMB) = 净采购成本 ÷ (1 - 老板设定的最低毛利率红线%)
 4. 公司最低FOB红线(外币)= 公司最低红线价(RMB) ÷ 公司基准汇率
-5. 卷装交错密排体积    = 门幅(cm) × 卷径(cm) × 卷径(cm) ÷ 1,000,000 × 0.88</pre>
+5. 卷装交错密排体积    = 门幅(cm) × 卷径(cm) × 卷径(cm) ÷ 1,000,000 × 0.80（含软包微压）
+6. 整柜三档实装判定    = ≤90% 轻松装完 ｜ 90%~95.5% 紧凑可装（需插空/紧码） ｜ &gt;95.5% 确实装不下</pre>
         </div>
       </section>
 
@@ -367,7 +390,7 @@ TL-800,800x800 Marble Tile 通体大理石砖,瓷砖,82,82,4.2,47.5,1.92,SQM,42,
 
         <details class="faq-item" open>
           <summary>Q1：不建企业、只想个人自己算装柜和报价，还能免费离线用吗？</summary>
-          <p>完全可以！打开小程序默认就是个人离线免费模式，零登录墙、数据纯存本地手机；只有需要公司团队协同、统一 SKU 库、隐藏底价给业务员用时才需要进入「企业团队空间」。</p>
+          <p>完全可以！打开小程序默认就是个人离线免费模式，零登录墙、零云端调用、数据纯存本地手机；只有需要公司团队协同、统一 SKU 库、隐藏底价给业务员用时才需要进入「B 端企业团队空间」。</p>
         </details>
         <details class="faq-item">
           <summary>Q2：开启「业务员隐藏工厂底价」后，懂技术的业务员抓包能看到进货价吗？</summary>
@@ -379,7 +402,7 @@ TL-800,800x800 Marble Tile 通体大理石砖,瓷砖,82,82,4.2,47.5,1.92,SQM,42,
         </details>
         <details class="faq-item">
           <summary>Q4：扩展版到期没及时续费怎么办？</summary>
-          <p>到期后系统自动平滑回退为基础免费配额（隐藏底价与新增超额部分暂停），所有历史 SKU、抬头和团队台账均完整保留，续费后立即恢复全部高级能力。</p>
+          <p>到期后系统自动平滑回退为基础免费配额（隐藏底价与新增超额部分暂停），所有历史 SKU 和团队台账均完整保留，续费后立即恢复全部高级能力。</p>
         </details>
         <details class="faq-item">
           <summary>Q5：业务员离职了，怎么防止他继续看公司产品库和报价？</summary>
@@ -402,8 +425,8 @@ TL-800,800x800 Marble Tile 通体大理石砖,瓷砖,82,82,4.2,47.5,1.92,SQM,42,
           <p>在 Owner 看板「全局免费配额与推荐天数配置」的客服微信号输入框里用英文或中文逗号隔开多个微信号（如 <code>LlitsDnats, ops_wx2</code>）；添加协管员时填了对方微信号也会自动加进去。客户点「扩容说明」时会看到所有对接客服并可一键选择复制。</p>
         </details>
         <details class="faq-item">
-          <summary>Q10：我们工厂有几百个家具/面料/瓷砖 SKU，懒得自己整理导入怎么办？</summary>
-          <p>直接加官方客服微信 <strong>LlitsDnats</strong> 把现有 Excel 报价表发给我们，开通扩展版后我们可以直接通过 Owner「进入代维」帮贵司一次导入并配置好英文抬头，交给你开箱即用！</p>
+          <summary>Q10：我们工厂有几百个产品 SKU，懒得自己整理导入怎么办？</summary>
+          <p>直接加官方客服微信 <strong>LlitsDnats</strong> 把现有 Excel 产品表发给我们，开通扩展版后我们可以直接通过 Owner「进入代维」帮贵司一次导入全厂 SKU 并配好基础汇率，交给你开箱即用！</p>
         </details>
 
         <div class="callout" style="margin-top:18px;">
