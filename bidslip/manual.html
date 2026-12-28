@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BidSlip User Manual · 工单报价单使用手册</title>
+  <style>
+    :root { --navy: #144070; --bg: #F6F8FB; --card: #FFFFFF; --ink: #111827; --muted: #4B5563; --border: #E5E7EB; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+    .top { background: #144070; color: #fff; padding: 28px 20px; }
+    .top-inner { max-width: 820px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .lang-btn { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; }
+    main { max-width: 820px; margin: 24px auto 56px; padding: 0 18px; }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    h2 { margin: 0 0 10px; color: var(--navy); font-size: 1.15rem; }
+    ol, ul { margin: 8px 0 0 20px; padding: 0; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    .hidden { display: none; }
+    a { color: var(--navy); }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="top-inner">
+      <h1>BidSlip User Manual · 使用手册</h1>
+      <div>
+        <button class="lang-btn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" onclick="setLang('zh')">中文</button>
+      </div>
+    </div>
+  </div>
+  <main>
+    <div id="lang-en">
+      <div class="section">
+        <h2>1. Quick Start (Zero Login, 100% Offline)</h2>
+        <ol>
+          <li>On first launch, tap <strong>Load Sample Estimates &amp; Invoices</strong> to explore realistic sample documents, clients, and pricebook items—or tap <strong>Start Fresh</strong>.</li>
+          <li>Open <strong>Settings</strong> to enter your Business Name, Contractor License #, Phone, Email, Currency Symbol, Default Sales Tax %, and Default Deposit %.</li>
+        </ol>
+      </div>
+      <div class="section">
+        <h2>2. Creating Estimates &amp; Auto-Saving Line Items</h2>
+        <ol>
+          <li>On the <strong>Quotes</strong> tab, tap <strong>+</strong> in the top-right corner and select <strong>New Estimate</strong> or <strong>New Invoice</strong>.</li>
+          <li>Every keystroke saves automatically on-device—even with zero signal or if you switch apps.</li>
+          <li>Add items manually via <strong>Add Line Item</strong> or insert saved rates in one tap via <strong>Pricebook</strong>. Toggle <strong>Taxable</strong> per line (e.g., labor non-taxable, materials taxable).</li>
+        </ol>
+      </div>
+      <div class="section">
+        <h2>3. On-Screen Signature, Job Photos &amp; 1-Tap Estimate → Invoice</h2>
+        <ol>
+          <li>Tap <strong>Capture Customer Approval Signature</strong> to let the homeowner sign directly on screen; the estimate automatically marks as <strong>Approved</strong>.</li>
+          <li>Attach job-site photos and tap any thumbnail for full-screen pinch-to-zoom inspection.</li>
+          <li>When the job finishes, tap <strong>To Invoice</strong> to generate a numbered invoice carrying over all line items, deposit, photos, and signature.</li>
+        </ol>
+      </div>
+      <div class="section">
+        <h2>4. Exporting Clean PDFs, AirPrint &amp; Private iCloud Sync</h2>
+        <ul>
+          <li>Tap <strong>Preview &amp; Print PDF</strong> to inspect the crisp, watermark-free PDF, print via native iOS AirPrint, or share via Mail, Messages, or WhatsApp.</li>
+          <li>Your records live locally on your iPhone and automatically sync via your personal private iCloud account—zero third-party servers ever access your data.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="lang-zh" class="hidden">
+      <div class="section">
+        <h2>1. 快速上手（免登录、纯离线）</h2>
+        <ol>
+          <li>首次打开可点击<strong>「加载示例工单体验」</strong>查看完整的示例报价单、账单、客户与价目表，也可选择从空白账本开始。</li>
+          <li>前往<strong>「设置」</strong>填写公司/工作室名称、执照号、联系电话、货币符号、默认税率与默认定金比例（将自动打印在 PDF 顶部）。</li>
+        </ol>
+      </div>
+      <div class="section">
+        <h2>2. 创建报价单与逐字自动保存</h2>
+        <ol>
+          <li>在<strong>「工单」</strong>页点击右上角 <strong>+</strong>，选择新建「报价单 (Estimate)」或「完工账单 (Invoice)」。</li>
+          <li>每输入一个字符都会即时本地落盘，地下室或偏远工地无信号也能流畅操作，永不丢草稿。</li>
+          <li>支持手动<strong>「新增明细项」</strong>，或点<strong>「价目表快选」</strong>一键插入常用人工/材料单价，且可按行单独设置是否计税。</li>
+        </ol>
+      </div>
+      <div class="section">
+        <h2>3. 客户现场手写签字、现场照片与 1 秒转账单</h2>
+        <ol>
+          <li>点击<strong>「请客户在屏幕上签字确认」</strong>，由业主手指签字保存，系统自动将报价单状态更新为「客户已签批」并嵌入 PDF。</li>
+          <li>支持添加多张现场施工/勘测照片，点击缩略图可全屏双指缩放查看，并自动排版到 PDF 底部。</li>
+          <li>完工后点击顶部<strong>「转为账单」</strong>，1 秒生成带编号的 Invoice，完整继承所有明细、定金、照片与签名。</li>
+        </ol>
+      </div>
+      <div class="section">
+        <h2>4. 无水印 PDF 导出、AirPrint 打印与私有 iCloud 同步</h2>
+        <ul>
+          <li>点击<strong>「预览 &amp; 打印 PDF」</strong>即可查看高清无水印 PDF，支持 iOS 原生 AirPrint 直接打印或分享发给客户，并可一键复制纯文本摘要发短信/微信。</li>
+          <li>所有数据保存在本机并通过您个人的私有 iCloud 自动跨设备同步，绝不上传至任何第三方服务器。</li>
+        </ul>
+      </div>
+    </div>
+    <p style="text-align:center;"><a href="index.html">← Back to BidSlip Home · 返回首页</a></p>
+  </main>
+  <script>
+    function setLang(l) {
+      document.getElementById('lang-en').classList.toggle('hidden', l !== 'en');
+      document.getElementById('lang-zh').classList.toggle('hidden', l !== 'zh');
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('zh')) setLang('zh');
+  </script>
+</body>
+</html>
