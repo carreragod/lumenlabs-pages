@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearRoll User Manual · 轻清相册使用手册</title>
+  <style>
+    :root { --teal: #0F7D8F; --bg: #F5F9FA; --card: #FFFFFF; --ink: #111827; --muted: #4B5563; --border: #E2ECEE; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+    .top { background: #08384D; color: #fff; padding: 28px 20px; }
+    .top-inner { max-width: 820px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .lang-btn { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; }
+    main { max-width: 820px; margin: 24px auto 56px; padding: 0 18px; }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    h2 { margin: 0 0 10px; color: var(--teal); font-size: 1.15rem; }
+    ol, ul { margin: 8px 0 0 20px; padding: 0; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    .hidden { display: none; }
+    a { color: var(--teal); }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="top-inner">
+      <h1>ClearRoll User Manual · 使用手册</h1>
+      <div>
+        <button class="lang-btn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" onclick="setLang('zh')">中文</button>
+      </div>
+    </div>
+  </div>
+  <main>
+    <div id="lang-en">
+      <div class="section">
+        <h2>1. Getting Started (On-Device Scan or Demo Mode)</h2>
+        <ol>
+          <li>Tap <strong>Connect Photo Library</strong> to scan your iPhone photos 100% locally—or tap <strong>Try Interactive Demo Roll First</strong> to test every gesture without granting permission.</li>
+          <li>ClearRoll never requests Contacts or Calendar permissions and never uploads any media.</li>
+        </ol>
+      </div>
+      <div class="section">
+        <h2>2. Month-by-Month Swipe Review</h2>
+        <ol>
+          <li>On the <strong>Swipe</strong> tab, pick any month from the top-left menu or browse All Months.</li>
+          <li>Swipe <strong>Left</strong> (or tap Trash) to stage an item for deletion, swipe <strong>Right</strong> (or tap Keep) to keep it, or tap <strong>Undo</strong> to reverse your last decision.</li>
+          <li>Tap any photo card to open full-screen <strong>1×–5× pinch-to-zoom</strong> inspection.</li>
+        </ol>
+      </div>
+      <div class="section">
+        <h2>3. Smart Space Savers</h2>
+        <ul>
+          <li>Open the <strong>Smart</strong> tab to jump straight to <strong>Large Videos</strong>, <strong>Similar &amp; Bursts</strong>, <strong>Screenshots</strong>, and <strong>Screen Recordings</strong>.</li>
+          <li>Tap <strong>Stage</strong> on clutter items to queue them safely into Review Trash.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h2>4. Safe Trash Queue &amp; 30-Day iOS Safety Net</h2>
+        <ul>
+          <li>Open the <strong>Trash</strong> tab to review exact MB/GB to be freed and restore any item in 1 tap.</li>
+          <li>Tap <strong>Confirm Safe Delete</strong> to trigger Apple's native confirmation sheet. Deleted photos remain recoverable inside iOS Photos → <em>Recently Deleted</em> for 30 days.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="lang-zh" class="hidden">
+      <div class="section">
+        <h2>1. 快速上手（纯本机扫描或示例体验）</h2>
+        <ol>
+          <li>首次打开可点击<strong>「授权并扫描我的相册」</strong>，或点击<strong>「先用示例相册体验」</strong>零授权体验全部滑卡与清理流程。</li>
+          <li>轻清相册绝不申请通讯录或日历权限，且照片 100% 保留在您的 iPhone 本地。</li>
+        </ol>
+      </div>
+      <div class="section">
+        <h2>2. 按月份滑卡整理</h2>
+        <ol>
+          <li>在<strong>「滑卡」</strong>页左上角可按月份筛选，也可浏览全部月份。</li>
+          <li><strong>左滑</strong>（或点红色删除按钮）暂存进回收箱，<strong>右滑</strong>（或点绿色保留按钮）保留，随时可点中间<strong>「撤销」</strong>反悔。</li>
+          <li>点击照片卡片支持全屏 <strong>1×–5× 双指缩放</strong>查看细节清晰度。</li>
+        </ol>
+      </div>
+      <div class="section">
+        <h2>3. 智能空间大户扫描</h2>
+        <ul>
+          <li>切换至<strong>「扫描」</strong>页，一键直达<strong>超大视频</strong>、<strong>连拍与相似图</strong>、<strong>屏幕截图</strong>及<strong>录屏文件</strong>。</li>
+          <li>点击「加入待删」即可将冗余文件放入安全暂存队列。</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h2>4. 回收暂存与 30 天系统安全保护</h2>
+        <ul>
+          <li>在<strong>「暂存」</strong>页可逐条核对即将释放的 MB/GB 空间并支持一键还原。</li>
+          <li>点击<strong>「确认安全清理」</strong>后会弹出 iOS 系统原生删除确认框；确认后文件仍会在系统相册「最近删除」中保留 30 天，安全无忧。</li>
+        </ul>
+      </div>
+    </div>
+    <p style="text-align:center;"><a href="index.html">← Back to ClearRoll Home · 返回首页</a></p>
+  </main>
+  <script>
+    function setLang(l) {
+      document.getElementById('lang-en').classList.toggle('hidden', l !== 'en');
+      document.getElementById('lang-zh').classList.toggle('hidden', l !== 'zh');
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('zh')) setLang('zh');
+  </script>
+</body>
+</html>
