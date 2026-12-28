@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; FAQ — MileLedger (里程账本)</title>
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root { --bg:#f3f7f5; --card:#fff; --text:#14201c; --muted:#52645d; --accent:#0e4d3c; --border:#d8e5df; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+    .wrap { max-width:760px; margin:0 auto; padding:24px 18px 64px; }
+    .topbar { display:flex; justify-content:flex-end; gap:8px; margin-bottom:14px; }
+    .lang-btn { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:6px 12px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; }
+    .lang-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    header, section { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; margin-bottom:14px; }
+    h1 { margin:0 0 6px; font-size:24px; } h2 { margin:0 0 10px; font-size:17px; color:var(--accent); }
+    p { margin:0 0 8px; font-size:15px; } p:last-child { margin-bottom:0; }
+    a { color:var(--accent); text-decoration:none; }
+    [data-lang] { display:none; } body.lang-en [data-lang="en"] { display:block; } body.lang-zh [data-lang="zh"] { display:block; }
+  </style>
+</head>
+<body class="lang-en">
+  <main class="wrap">
+    <div class="topbar">
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+    </div>
+    <div data-lang="en">
+      <header>
+        <h1>MileLedger Support &amp; FAQ</h1>
+        <p style="color:var(--muted);font-size:14px;"><a href="./index.html">Home</a> · <a href="./manual.html">User Manual</a> · <a href="./privacy.html">Privacy Policy</a></p>
+      </header>
+      <section><h2>How do I update the IRS mileage rate for a new tax year?</h2><p>Open <strong>Settings → Tax Region &amp; Deduction Rates</strong>. Choose a preset (US IRS, UK HMRC, Canada CRA, Australia ATO) or type any custom rate per mile/km—all summaries, PDFs, and CSV exports recalculate immediately.</p></section>
+      <section><h2>Does MileLedger drain my battery in the background?</h2><p>No. GPS tracking runs strictly on-demand when you tap <strong>Start Live GPS Trip</strong> and stops the second you tap Finish. You can also log trips with zero GPS via Odometer readings or 1-Tap Saved Routes.</p></section>
+      <section><h2>How do I restore Pro or redeem an Apple Offer Code?</h2><p>Go to <strong>Settings → Restore Purchases</strong> (or <strong>Redeem Apple Offer Code</strong>). All purchases are tied to your Apple Account via StoreKit 2.</p></section>
+      <section><h2>Contact Support</h2><p>Email: <strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong></p></section>
+    </div>
+    <div data-lang="zh">
+      <header>
+        <h1>里程账本（MileLedger）帮助与支持</h1>
+        <p style="color:var(--muted);font-size:14px;"><a href="./index.html">产品首页</a> · <a href="./manual.html">操作手册</a> · <a href="./privacy.html">隐私政策</a></p>
+      </header>
+      <section><h2>如何修改新一年的 IRS / 自定义报税里程费率？</h2><p>进入 <strong>设置 → 税率预设与自定义标准</strong>，可直接切换美/英/加/澳预设或手动输入任意单价（如 $0.70/mi），所有年度统计、PDF 报告与 CSV 会即时重算。</p></section>
+      <section><h2>会像其他里程 App 一样 24 小时后台偷电吗？</h2><p>不会。GPS 仅在您主动点击「开始 GPS 实时计程」时工作，结束即刻停止；您也可以零耗电使用「里程表读数」或「常用路线一键记一笔」。</p></section>
+      <section><h2>如何恢复 Pro 购买或兑换优惠码？</h2><p>进入 <strong>设置 → 恢复购买</strong> 或 <strong>兑换 Apple 优惠码</strong>，全部权益绑定在您的 Apple 账号下。</p></section>
+      <section><h2>联系开发者</h2><p>邮箱：<strong><a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a></strong></p></section>
+    </div>
+  </main>
+  <script>
+    function setLang(l){ document.body.className='lang-'+l; document.documentElement.lang=l==='zh'?'zh-CN':'en'; document.getElementById('btn-en').classList.toggle('active',l==='en'); document.getElementById('btn-zh').classList.toggle('active',l==='zh'); }
+    setLang((navigator.language||'en').toLowerCase().startsWith('zh')?'zh':'en');
+  </script>
+</body>
+</html>

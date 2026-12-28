@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MileLedger (里程账本)</title>
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root { --bg:#f3f7f5; --card:#fff; --text:#14201c; --muted:#52645d; --accent:#0e4d3c; --border:#d8e5df; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+    .wrap { max-width:760px; margin:0 auto; padding:24px 18px 64px; }
+    .topbar { display:flex; justify-content:flex-end; gap:8px; margin-bottom:14px; }
+    .lang-btn { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:6px 12px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; }
+    .lang-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    header, section { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; margin-bottom:14px; }
+    h1 { margin:0 0 6px; font-size:24px; } h2 { margin:0 0 10px; font-size:17px; color:var(--accent); }
+    p { margin:0 0 8px; font-size:15px; } p:last-child { margin-bottom:0; }
+    a { color:var(--accent); text-decoration:none; }
+    [data-lang] { display:none; } body.lang-en [data-lang="en"] { display:block; } body.lang-zh [data-lang="zh"] { display:block; }
+  </style>
+</head>
+<body class="lang-en">
+  <main class="wrap">
+    <div class="topbar">
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+    </div>
+    <div data-lang="en">
+      <header>
+        <h1>Privacy Policy — MileLedger</h1>
+        <p style="color:var(--muted);font-size:14px;">Effective Date: December 28, 2026 · <a href="./index.html">Home</a> · <a href="./manual.html">User Manual</a> · <a href="./support.html">Support</a></p>
+      </header>
+      <section><h2>1. Zero Data Collection</h2><p>MileLedger is a 100% local-first iOS utility. We operate zero user accounts, zero analytics, zero advertising SDKs, and zero developer servers. We never collect, store, transmit, or sell your GPS locations, trips, odometer photos, or tax reports.</p></section>
+      <section><h2>2. On-Device Location &amp; Private iCloud</h2><p>Location access is strictly When-In-Use and runs only while you actively start a GPS trip to measure distance. All trip records and proof photos remain stored locally on your device and optionally sync exclusively via your personal Apple iCloud Private Database (CloudKit), which we cannot access.</p></section>
+      <section><h2>3. In-App Purchases</h2><p>Optional MileLedger Pro upgrades are processed exclusively by Apple via StoreKit 2. We never see your payment card or billing details.</p></section>
+      <section><h2>4. Contact</h2><p>Questions? Email <a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>.</p></section>
+    </div>
+    <div data-lang="zh">
+      <header>
+        <h1>隐私政策 — 里程账本（MileLedger）</h1>
+        <p style="color:var(--muted);font-size:14px;">生效日期：2026 年 12 月 28 日 · <a href="./index.html">产品首页</a> · <a href="./manual.html">操作手册</a> · <a href="./support.html">帮助支持</a></p>
+      </header>
+      <section><h2>1. 零数据收集承诺</h2><p>里程账本采用 100% 纯本地离线架构：无账号体系、无统计追踪、无广告 SDK、无开发者服务器。我们绝不收集、上传或出售您的位置轨迹、行程明细、仪表盘照片或报税报告。</p></section>
+      <section><h2>2. 定位权限与私有 iCloud</h2><p>位置权限仅在您主动点击「开始 GPS 计程」期间用于测算里程距离；所有行程数据与凭证照片仅保存在您的 iPhone 本地及您的个人 Apple 私有 iCloud 数据库中，开发者无法读取。</p></section>
+      <section><h2>3. 应用内购买</h2><p>Pro 升级由苹果 StoreKit 2 安全处理，开发者不会获取您的任何支付信息。</p></section>
+      <section><h2>4. 联系方式</h2><p>如有隐私相关疑问，请联系：<a href="mailto:support@lumenlabs.top">support@lumenlabs.top</a>。</p></section>
+    </div>
+  </main>
+  <script>
+    function setLang(l){ document.body.className='lang-'+l; document.documentElement.lang=l==='zh'?'zh-CN':'en'; document.getElementById('btn-en').classList.toggle('active',l==='en'); document.getElementById('btn-zh').classList.toggle('active',l==='zh'); }
+    setLang((navigator.language||'en').toLowerCase().startsWith('zh')?'zh':'en');
+  </script>
+</body>
+</html>
