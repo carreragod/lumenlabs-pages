@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnoreQuiet — 100% Offline Snore Recorder & Remedy Tracker</title>
+<style>
+:root{--bg:#f5f5fb;--card:#fff;--ink:#0f172a;--muted:#475569;--brand:#5850c8;--border:#e0e0f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0c1c;--card:#14162e;--ink:#f1f5f9;--muted:#94a3b8;--brand:#9a92ff;--border:#262952}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}
+.logo img{width:44px;height:44px;border-radius:11px}
+.navlinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.navlinks a,.langbtn{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;background:none;border:none;cursor:pointer}
+.langbtn{border:1px solid var(--border);padding:5px 11px;border-radius:999px;color:var(--ink)}
+.hero{background:linear-gradient(135deg,#241e5c,#0d0f2b);color:#fff;padding:42px 32px;border-radius:24px;margin-bottom:28px}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,40px);line-height:1.18}
+.hero p{margin:0 0 22px;opacity:.9;font-size:17px;max-width:660px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}.pill{background:rgba(154,146,255,.22);color:#e4e1ff;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.card h3{margin:0 0 8px;color:var(--brand);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14.5px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+.btn-primary{background:#fde073;color:#1b1544}.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--brand);text-decoration:none}
+[data-zh]{display:none}body.zh [data-en]{display:none}body.zh [data-zh]{display:block}
+body.zh span[data-zh],body.zh a[data-zh]{display:inline}body:not(.zh) span[data-en],body:not(.zh) a[data-en]{display:inline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./index.html"><img src="./app-icon.png" alt="SnoreQuiet"><span>SnoreQuiet · 鼾声夜录</span></a>
+    <div class="navlinks">
+      <a href="./manual.html" data-en>User Manual</a><a href="./manual.html" data-zh>使用手册</a>
+      <a href="./support.html" data-en>Support</a><a href="./support.html" data-zh>技术支持</a>
+      <a href="./privacy.html" data-en>Privacy</a><a href="./privacy.html" data-zh>隐私政策</a>
+      <button class="langbtn" onclick="toggleLang()" id="lbtn">中文</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <h1 data-en>Private Overnight Snore Log. Zero Cloud Audio Uploads.</h1>
+    <h1 data-zh>100% 本地离线鼾声监测，量化对比真正有效的止鼾习惯</h1>
+    <p data-en>Measure your overnight dB curve, play back peak highlights locally, compare how Side Sleep, Nasal Strips, or CPAP lower your Snore Score, and export clean PDF summaries—saves ANY duration, zero ads forever.</p>
+    <p data-zh>整夜低功耗分贝波形记录、关键高分贝片段一键回放、自动对比侧睡/鼻贴/加湿器/呼吸机降鼾效果。任意时长皆可保存，音频绝不上传，买断即终身有效。</p>
+    <div class="pills">
+      <span class="pill" data-en>Saves Any Duration</span><span class="pill" data-zh>任意时长完整保存</span>
+      <span class="pill" data-en>Audio Stays On-Device</span><span class="pill" data-zh>录音 100% 留在本机</span>
+      <span class="pill" data-en>Remedy Impact Diff</span><span class="pill" data-zh>助眠干预前后对比</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="./manual.html" data-en>Read Bilingual User Manual</a>
+      <a class="btn btn-primary" href="./manual.html" data-zh>阅读双语使用手册</a>
+      <a class="btn btn-ghost" href="./support.html" data-en>Support & FAQ</a>
+      <a class="btn btn-ghost" href="./support.html" data-zh>常见问题与支持</a>
+    </div>
+  </section>
+  <div class="grid">
+    <div class="card"><h3 data-en>Never Discards Short Sessions</h3><h3 data-zh>绝不丢弃短时录音</h3><p data-en>Whether a 15-minute nap or an 8-hour night, SnoreQuiet scores and saves every recording cleanly.</p><p data-zh>无论 15 分钟午休还是 8 小时整夜，统统完整保存波形、评分与高分贝片段。</p></div>
+    <div class="card"><h3 data-en>4-Band Waveform & Peak Clips</h3><h3 data-zh>四档分贝曲线与峰值试听</h3><p data-en>Inspect Quiet, Light, Loud, and Epic percentages and tap any peak clip to hear it locally.</p><p data-zh>清晰呈现安静/轻鼾/明显/剧烈比例，点击高分贝时间点即可本机回放。</p></div>
+    <div class="card"><h3 data-en>Remedy Impact & Clean PDF</h3><h3 data-zh>助眠干预对比与 PDF 报告</h3><p data-en>Track Side Sleep, Nasal Strips, Humidifier, CPAP, or Alcohol to see exact score deltas and share PDFs.</p><p data-zh>量化对比不同睡姿与助眠方式对鼾声评分的影响，一键导出无水印趋势 PDF。</p></div>
+  </div>
+  <footer>
+    <span>© 2026 LumenLabs · SnoreQuiet (Informational acoustic log — not a medical device)</span>
+    <span><a href="./manual.html">Manual</a> · <a href="./privacy.html">Privacy</a> · <a href="./support.html">Support</a></span>
+  </footer>
+</div>
+<script>
+function setLang(zh){document.body.classList.toggle('zh',zh);document.getElementById('lbtn').textContent=zh?'EN':'中文';}
+function toggleLang(){setLang(!document.body.classList.contains('zh'));}
+const q=new URLSearchParams(location.search).get('lang');
+setLang(q?q.startsWith('zh'):(navigator.language||'').toLowerCase().startsWith('zh'));
+</script>
+</body>
+</html>

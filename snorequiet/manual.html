@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnoreQuiet User Manual / 鼾声夜录使用手册</title>
+<style>
+:root{--bg:#f5f5fb;--card:#fff;--ink:#0f172a;--muted:#475569;--brand:#5850c8;--border:#e0e0f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0c1c;--card:#14162e;--ink:#f1f5f9;--muted:#94a3b8;--brand:#9a92ff;--border:#262952}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.68}
+.layout{max-width:1040px;margin:0 auto;padding:24px 20px 64px;display:grid;grid-template-columns:220px 1fr;gap:28px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static!important}}
+.sidebar{position:sticky;top:24px;align-self:start;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.sidebar h4{margin:0 0 10px;font-size:13px;color:var(--brand)}.sidebar a{display:block;padding:6px 0;color:var(--muted);text-decoration:none;font-size:14px}
+main section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:18px}
+h1{margin:0 0 8px;font-size:28px}h2{margin:0 0 12px;color:var(--brand);font-size:20px}p{color:var(--muted);font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid var(--border);padding:10px;text-align:left;font-size:14px}
+.btn{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:600;text-decoration:none;font-size:13px}
+[data-zh]{display:none}body.zh [data-en]{display:none}body.zh [data-zh]{display:block}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h4>SnoreQuiet Manual</h4>
+    <a href="#record">1. Record / 监测录制</a>
+    <a href="#results">2. Waveform & Clips / 波形回放</a>
+    <a href="#remedies">3. Remedies & PDF / 干预对比</a>
+    <a href="#plans">4. Free vs Pro / 版本对比</a>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" onclick="toggleLang()" id="lbtn">中文</button>
+      <button class="btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </aside>
+  <main>
+    <p><a class="btn" href="./index.html">← SnoreQuiet Home</a></p>
+    <section id="record">
+      <h1 data-en>SnoreQuiet Complete User Manual</h1><h1 data-zh>鼾声夜录（SnoreQuiet）使用手册</h1>
+      <p data-en>Select tonight's Remedy or Factor tags (e.g., Side Sleep, Nasal Strip, Humidifier, CPAP, Late Meal, Alcohol), place your iPhone on the nightstand plugged into power, and tap <strong>Start Recording</strong>. Tap <strong>Stop &amp; Save Session</strong> in the morning—sessions of any duration are saved cleanly.</p>
+      <p data-zh>睡前勾选今晚的助眠干预或影响因素，将 iPhone 接通电源放在床头并点击<strong>「开始今夜监测」</strong>；次日点停止保存即可，无论时长多短均完整保存。</p>
+    </section>
+    <section id="results">
+      <h2 data-en>2. Morning Waveform & Peak Highlight Playback</h2><h2 data-zh>2. 晨间波形与高分贝片段回放</h2>
+      <p data-en>Open any session in <strong>Results</strong> to inspect your 0–100 Snore Score, peak dB SPL, Quiet/Light/Loud/Epic percentages, and tap Play on any highlighted peak timestamp to listen locally. Raw .m4a recordings never leave your iPhone and can be purged anytime in Settings while keeping your scores.</p>
+      <p data-zh>在「报告」中点开任意一晚即可查看 0–100 鼾声评分、四档强弱占比并一键试听高分贝峰值片段。可在「设置」中随时只删除本地音频释放空间而保留历史评分。</p>
+    </section>
+    <section id="remedies">
+      <h2 data-en>3. Remedy Impact & PDF Summary</h2><h2 data-zh>3. 助眠干预量化对比与 PDF 报告</h2>
+      <p data-en>The <strong>Remedies</strong> tab automatically calculates the average Snore Score for each tag and compares it against your overall baseline. Pro unlocks 1-tap watermark-free Sleep Trend Summary PDF export.</p>
+      <p data-zh>「对比」页会自动计算每个干预标签对应夜晚的平均分与整体均值的差值，Pro 支持一键导出无水印多夜趋势 PDF。</p>
+    </section>
+    <section id="plans">
+      <h2 data-en>4. Free vs SnoreQuiet Pro</h2><h2 data-zh>4. 免费版与 Pro 对比</h2>
+      <table>
+        <tr><th>Feature / 功能</th><th>Free / 免费版</th><th>SnoreQuiet Pro</th></tr>
+        <tr><td>Overnight Recording &amp; Any Duration / 任意时长监测</td><td>Free Forever / 永久免费</td><td>Included / 全含</td></tr>
+        <tr><td>Night History / 历史夜数保留</td><td>Latest 3 Nights / 最近 3 晚</td><td>Unlimited / 无限夜数</td></tr>
+        <tr><td>Remedy Impact &amp; PDF Report / 干预对比与 PDF</td><td>—</td><td>Included / 全解锁</td></tr>
+        <tr><td>Ads &amp; Cloud Audio Uploads / 广告与音频上传</td><td>Zero Forever / 永久零上传</td><td>Zero Forever / 永久零上传</td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+<script>
+function setLang(zh){document.body.classList.toggle('zh',zh);document.getElementById('lbtn').textContent=zh?'EN':'中文';}
+function toggleLang(){setLang(!document.body.classList.contains('zh'));}
+const q=new URLSearchParams(location.search).get('lang');
+setLang(q?q.startsWith('zh'):(navigator.language||'').toLowerCase().startsWith('zh'));
+</script>
+</body>
+</html>
