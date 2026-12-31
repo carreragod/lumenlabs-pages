@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoseBell — Safe Pill & Every-X-Hours Medication Reminder</title>
+<style>
+:root{--bg:#f5f9f8;--card:#ffffff;--ink:#0f172a;--muted:#475569;--brand:#0f766e;--brand2:#064e3b;--border:#dbe7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1414;--card:#122020;--ink:#f1f5f9;--muted:#94a3b8;--brand:#2dd4bf;--brand2:#0f766e;--border:#1e3534}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}
+.logo img{width:44px;height:44px;border-radius:11px}
+.navlinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.navlinks a,.langbtn{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;background:none;border:none;cursor:pointer}
+.langbtn{border:1px solid var(--border);padding:5px 11px;border-radius:999px;color:var(--ink)}
+.hero{background:linear-gradient(135deg,#0f766e,#064e3b);color:#fff;padding:42px 32px;border-radius:24px;margin-bottom:28px}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,40px);line-height:1.18}
+.hero p{margin:0 0 22px;opacity:.92;font-size:17px;max-width:660px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}.pill{background:rgba(255,255,255,.16);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.card h3{margin:0 0 8px;color:var(--brand);font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+.btn-primary{background:#fff;color:#064e3b}.btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--brand);text-decoration:none}
+[data-zh]{display:none}body.zh [data-en]{display:none}body.zh [data-zh]{display:block}
+body.zh span[data-zh],body.zh a[data-zh]{display:inline}body:not(.zh) span[data-en],body:not(.zh) a[data-en]{display:inline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./index.html"><img src="./app-icon.png" alt="DoseBell"><span>DoseBell · 吃药准时记</span></a>
+    <div class="navlinks">
+      <a href="./manual.html" data-en>User Manual</a><a href="./manual.html" data-zh>使用手册</a>
+      <a href="./support.html" data-en>Support</a><a href="./support.html" data-zh>技术支持</a>
+      <a href="./privacy.html" data-en>Privacy</a><a href="./privacy.html" data-zh>隐私政策</a>
+      <button class="langbtn" onclick="toggleLang()" id="lbtn">中文</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <h1 data-en>Never Locks Your Medication History. Zero Ads Forever.</h1>
+    <h1 data-zh>绝不锁死服药记录，永久零广告的安心吃药提醒</h1>
+    <p data-en>Track Daily Fixed Times, true Every-X-Hours intervals (antibiotics & post-op), and As-Needed (PRN) doses offline on iPhone—with auto refill alerts, pill-bottle photo zoom, and Doctor Visit PDF reports.</p>
+    <p data-zh>100% 本地离线运行，免登录不绑架历史数据。支持每日定时、每 X 小时动态推算、按需 PRN、药箱余量补药提醒、大字高对比模式与无水印医生复诊 PDF 报告。</p>
+    <div class="pills">
+      <span class="pill" data-en>Every-X-Hours Shift</span><span class="pill" data-zh>真·每 X 小时动态推算</span>
+      <span class="pill" data-en>Free CSV Export Forever</span><span class="pill" data-zh>CSV 导出永久免费</span>
+      <span class="pill" data-en>Private iCloud · No Login</span><span class="pill" data-zh>免注册 · 私有 iCloud</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="./manual.html" data-en>Read Bilingual User Manual</a>
+      <a class="btn btn-primary" href="./manual.html" data-zh>阅读双语使用手册</a>
+      <a class="btn btn-ghost" href="./support.html" data-en>Support & FAQ</a>
+      <a class="btn btn-ghost" href="./support.html" data-zh>常见问题与支持</a>
+    </div>
+  </section>
+  <div class="grid">
+    <div class="card"><h3 data-en>True Every-X-Hours Mode</h3><h3 data-zh>每 X 小时动态推算</h3><p data-en>Log when you actually took your antibiotic or post-op pill—DoseBell automatically shifts the next reminder forward by X hours.</p><p data-zh>点击「已服用」后按真实服药时间自动向后推算下一次提醒，告别固定闹钟错位。</p></div>
+    <div class="card"><h3 data-en>Refill & Bottle Photo Zoom</h3><h3 data-zh>余量预警与药瓶 5× 放大</h3><p data-en>Every Taken dose decrements remaining stock automatically. Attach a pill-bottle photo and pinch-zoom up to 5× anytime.</p><p data-zh>服药自动扣减库存、低库存提前标红；药瓶标签实拍支持双指 1×–5× 缩放核对。</p></div>
+    <div class="card"><h3 data-en>Doctor Visit PDF & Free CSV</h3><h3 data-zh>复诊 PDF 与免费 CSV</h3><p data-en>Export your full CSV history free forever—never held hostage. Pro unlocks 1-tap watermark-free 30-day Doctor Visit PDFs.</p><p data-zh>完整历史记录 CSV 导出永久免费开放，Pro 一键导出无水印 30 天复诊依从率 PDF。</p></div>
+    <div class="card"><h3 data-en>Built for Seniors & Families</h3><h3 data-zh>长辈友好与家庭多档案</h3><p data-en>Optional Extra-Large Text mode, clean Take / Snooze / Skip buttons with instant Undo, Face ID lock, and multiple Family Profiles.</p><p data-zh>支持大字高对比模式、一键推迟与撤销、面容 ID 隐私锁及父母/家人独立档案管理。</p></div>
+  </div>
+  <footer>
+    <span>© 2026 LumenLabs · DoseBell (Personal schedule logbook — not medical advice)</span>
+    <span><a href="./manual.html">Manual</a> · <a href="./privacy.html">Privacy</a> · <a href="./support.html">Support</a></span>
+  </footer>
+</div>
+<script>
+function setLang(zh){document.body.classList.toggle('zh',zh);document.getElementById('lbtn').textContent=zh?'EN':'中文';}
+function toggleLang(){setLang(!document.body.classList.contains('zh'));}
+const q=new URLSearchParams(location.search).get('lang');
+setLang(q?q.startsWith('zh'):(navigator.language||'').toLowerCase().startsWith('zh'));
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoseBell User Manual / 吃药准时记使用手册</title>
+<style>
+:root{--bg:#f5f9f8;--card:#fff;--ink:#0f172a;--muted:#475569;--brand:#0f766e;--border:#dbe7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1414;--card:#122020;--ink:#f1f5f9;--muted:#94a3b8;--brand:#2dd4bf;--border:#1e3534}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;background:var(--bg);color:var(--ink);line-height:1.68}
+.layout{max-width:1060px;margin:0 auto;padding:24px 20px 64px;display:grid;grid-template-columns:230px 1fr;gap:28px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static!important}}
+.sidebar{position:sticky;top:24px;align-self:start;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.sidebar h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--brand)}
+.sidebar a{display:block;padding:6px 0;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+.sidebar a:hover{color:var(--brand)}
+main section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:18px}
+h1{margin:0 0 8px;font-size:28px}h2{margin:0 0 12px;color:var(--brand);font-size:20px}
+p,li{color:var(--muted);font-size:15px}table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid var(--border);padding:10px;text-align:left;font-size:14px}th{background:rgba(15,118,110,.08)}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:600;text-decoration:none;font-size:13px}
+[data-zh]{display:none}body.zh [data-en]{display:none}body.zh [data-zh]{display:block}
+body.zh span[data-zh],body.zh a[data-zh]{display:inline}body:not(.zh) span[data-en],body:not(.zh) a[data-en]{display:inline}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h4>DoseBell Manual</h4>
+    <a href="#start" data-en>1. Quick Start & Demo</a><a href="#start" data-zh>1. 快速上手与示例</a>
+    <a href="#schedules" data-en>2. Three Schedule Modes</a><a href="#schedules" data-zh>2. 三种服药排期</a>
+    <a href="#cabinet" data-en>3. Cabinet, Refills & Zoom</a><a href="#cabinet" data-zh>3. 药箱余量与拍照核对</a>
+    <a href="#reports" data-en>4. History, CSV & Doctor PDF</a><a href="#reports" data-zh>4. 历史记录与复诊 PDF</a>
+    <a href="#privacy" data-en>5. Privacy, iCloud & Face ID</a><a href="#privacy" data-zh>5. 隐私锁与 iCloud</a>
+    <a href="#plans" data-en>6. Free vs Pro</a><a href="#plans" data-zh>6. 免费版与 Pro 对比</a>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" onclick="toggleLang()" id="lbtn">中文</button>
+      <button class="btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <a class="btn" href="./index.html">← DoseBell Home</a>
+      <a class="btn" href="./support.html">Support</a>
+    </div>
+    <section id="start">
+      <h1 data-en>DoseBell Complete User Manual</h1>
+      <h1 data-zh>吃药准时记（DoseBell）完整使用手册</h1>
+      <p data-en>DoseBell is a 100% local-first medication reminder and adherence logbook. On first launch, 4 sample medications and 5 days of sample history load automatically so you can test every feature right away. Clear sample data anytime in Settings.</p>
+      <p data-zh>吃药准时记是一款 100% 本地优先的个人服药提醒与记录工具。首次打开已预置 4 种典型示例药物与 5 天示例记录方便体验，随时可在「设置」中一键清空示例数据。</p>
+    </section>
+    <section id="schedules">
+      <h2 data-en>2. Three Flexible Schedule Modes</h2>
+      <h2 data-zh>2. 三种服药排期模式</h2>
+      <ul data-en>
+        <li><strong>Daily Fixed Times:</strong> Add 1 to 6 daily alarm times (e.g., 8:00 AM and 8:00 PM) with repeating local notifications.</li>
+        <li><strong>Every X Hours (Dynamic Interval):</strong> Ideal for antibiotics or post-op schedules. Every time you tap <em>Take</em>, the next reminder shifts forward by X hours from the exact time you took the dose.</li>
+        <li><strong>As Needed (PRN):</strong> Quick-log pain or fever relief with an informational minimum-gap timer.</li>
+      </ul>
+      <ul data-zh>
+        <li><strong>每日定时：</strong>每种药最多可设 6 个每日固定时间点（如 08:00 与 20:00），循环本地提醒。</li>
+        <li><strong>每 X 小时动态循环：</strong>适合抗生素、术后等间隔用药；每次点击「已服用」后按真实服药时刻自动向后推算 X 小时。</li>
+        <li><strong>按需服用 (PRN)：</strong>快速记录退烧、止痛等按需用药，并显示参考最小间隔倒计时。</li>
+      </ul>
+    </section>
+    <section id="cabinet">
+      <h2 data-en>3. Cabinet, Auto Refills & Bottle Photo Zoom</h2>
+      <h2 data-zh>3. 药箱余量与药瓶 5× 放大核对</h2>
+      <p data-en>Enable Stock Tracking on any medication to auto-decrement remaining count on every Taken dose and display an orange Refill alert before you run out. Tap <strong>+30</strong> for instant refill logging. Attach an optional pill-bottle photo and tap its thumbnail anytime for 1×–5× pinch-to-zoom verification.</p>
+      <p data-zh>开启「自动扣减余量」后，每次点击已服用都会自动减少库存并在低于警戒线时亮起橙色补药提示，点右侧 <strong>+30</strong> 可一键补录。支持为药品添加药瓶标签实拍，点击缩略图即可 1×–5× 双指缩放核对。</p>
+    </section>
+    <section id="reports">
+      <h2 data-en>4. Never-Locked History, Free CSV & Doctor PDF</h2>
+      <h2 data-zh>4. 永不锁死的历史记录、免费 CSV 与复诊 PDF</h2>
+      <p data-en>View 7-day and 30-day adherence rates, filter by medication, swipe left to remove mistaken entries, and export your entire log as CSV for free forever. Pro unlocks watermark-free 30-day Doctor Visit Adherence PDF reports ready for printing or sharing.</p>
+      <p data-zh>自动汇总近 7 天与 30 天按时率，支持按药品筛选、左滑删除误录项。完整服药明细 CSV 导出永久免费开放；Pro 支持一键生成无水印 30 天医生复诊依从率 PDF 报告。</p>
+    </section>
+    <section id="privacy">
+      <h2 data-en>5. Privacy, Face ID Lock & Private iCloud</h2>
+      <h2 data-zh>5. 隐私保护、面容 ID 锁与私有 iCloud</h2>
+      <p data-en>DoseBell requires zero accounts and collects zero telemetry. All schedules and logs remain on-device and sync exclusively via your personal Apple iCloud container. Enable Face ID / Passcode Lock or Extra-Large Text Friendly Mode anytime in Settings.</p>
+      <p data-zh>无需注册账号、零广告零埋点，所有数据仅保存于本机并同步至您个人的苹果私有 iCloud 容器。可在「设置」中开启面容 ID 应用锁或长辈大字模式。</p>
+    </section>
+    <section id="plans">
+      <h2 data-en>6. Free vs DoseBell Pro</h2>
+      <h2 data-zh>6. 免费版与 DoseBell Pro 对比</h2>
+      <table>
+        <tr><th>Feature / 功能</th><th>Free / 免费版</th><th>DoseBell Pro</th></tr>
+        <tr><td>Active Medications / 在服药物数量</td><td>Up to 5 / 最多 5 种</td><td>Unlimited / 无限制</td></tr>
+        <tr><td>Daily, Every-X-Hours & PRN / 三种排期</td><td>Included / 全含</td><td>Included / 全含</td></tr>
+        <tr><td>Full History & CSV Export / 历史与 CSV 导出</td><td>Free Forever / 永久免费</td><td>Included / 全含</td></tr>
+        <tr><td>Family & Caregiver Profiles / 家庭多档案</td><td>1 Profile / 1 个档案</td><td>Unlimited / 无限档案</td></tr>
+        <tr><td>Doctor Visit PDF Report / 复诊 PDF 报告</td><td>—</td><td>Unlimited / 无水印导出</td></tr>
+        <tr><td>Ads & Tracking / 广告与追踪</td><td>Zero Forever / 永久零广告</td><td>Zero Forever / 永久零广告</td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+<script>
+function setLang(zh){document.body.classList.toggle('zh',zh);document.getElementById('lbtn').textContent=zh?'EN':'中文';}
+function toggleLang(){setLang(!document.body.classList.contains('zh'));}
+const q=new URLSearchParams(location.search).get('lang');
+setLang(q?q.startsWith('zh'):(navigator.language||'').toLowerCase().startsWith('zh'));
+</script>
+</body>
+</html>
