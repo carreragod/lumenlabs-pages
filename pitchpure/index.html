@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PitchPure — Zero-Ad Guitar Tuner & Precision Metronome</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#0f172a;--muted:#475569;--brand:#0f9d7a;--border:#dce4ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141b30;--ink:#f1f5f9;--muted:#94a3b8;--brand:#2ee5b0;--border:#232e4d}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}
+.logo img{width:44px;height:44px;border-radius:11px}
+.navlinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.navlinks a,.langbtn{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;background:none;border:none;cursor:pointer}
+.langbtn{border:1px solid var(--border);padding:5px 11px;border-radius:999px;color:var(--ink)}
+.hero{background:linear-gradient(135deg,#1d2654,#0d132b);color:#fff;padding:42px 32px;border-radius:24px;margin-bottom:28px}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,40px);line-height:1.18}
+.hero p{margin:0 0 22px;opacity:.9;font-size:17px;max-width:660px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}.pill{background:rgba(46,229,176,.18);color:#9ff8dc;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.card h3{margin:0 0 8px;color:var(--brand);font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+.btn-primary{background:#20d6a0;color:#08261e}.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--brand);text-decoration:none}
+[data-zh]{display:none}body.zh [data-en]{display:none}body.zh [data-zh]{display:block}
+body.zh span[data-zh],body.zh a[data-zh]{display:inline}body:not(.zh) span[data-en],body:not(.zh) a[data-en]{display:inline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./index.html"><img src="./app-icon.png" alt="PitchPure"><span>PitchPure · 零广告调音器</span></a>
+    <div class="navlinks">
+      <a href="./manual.html" data-en>User Manual</a><a href="./manual.html" data-zh>使用手册</a>
+      <a href="./support.html" data-en>Support</a><a href="./support.html" data-zh>技术支持</a>
+      <a href="./privacy.html" data-en>Privacy</a><a href="./privacy.html" data-zh>隐私政策</a>
+      <button class="langbtn" onclick="toggleLang()" id="lbtn">中文</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <h1 data-en>Never Put Your Guitar Down to Close an Ad Again.</h1>
+    <h1 data-zh>永久零广告弹窗，高精度乐器调音与节拍练习</h1>
+    <p data-en>Studio-grade on-device YIN pitch tuner for Guitar, Ukulele, Bass & Violin plus a crisp Metronome with Tap Tempo—100% offline, zero ads forever, fair Annual or Lifetime unlock.</p>
+    <p data-zh>基于纯本机 YIN 实时测频算法，支持吉他、尤克里里、贝斯、小提琴、半音阶与精准节拍器。免登录、绝不录音上传、永久零广告。</p>
+    <div class="pills">
+      <span class="pill" data-en>±0.5¢ YIN DSP Engine</span><span class="pill" data-zh>±0.5¢ 本机高精度测频</span>
+      <span class="pill" data-en>Zero Video Ads Forever</span><span class="pill" data-zh>永久零弹窗广告</span>
+      <span class="pill" data-en>Metronome + Tap Tempo</span><span class="pill" data-zh>精准节拍器 + 点击测速</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="./manual.html" data-en>Read Bilingual User Manual</a>
+      <a class="btn btn-primary" href="./manual.html" data-zh>阅读双语使用手册</a>
+      <a class="btn btn-ghost" href="./support.html" data-en>Support & FAQ</a>
+      <a class="btn btn-ghost" href="./support.html" data-zh>常见问题与支持</a>
+    </div>
+  </section>
+  <div class="grid">
+    <div class="card"><h3 data-en>Sub-Cent Needle & Reference Tones</h3><h3 data-zh>顺滑指针与琴弦实声参考</h3><p data-en>Instant green ±4¢ in-tune lock with live Hz display. Tap any string to hear a warm plucked reference tone.</p><p data-zh>进入 ±4¢ 绿色区间精准锁定，点按任意琴弦即可锁定目标并试听拨弦标准音。</p></div>
+    <div class="card"><h3 data-en>Precision Metronome & Tap BPM</h3><h3 data-zh>木鱼节拍器与点击测速</h3><p data-en>30–260 BPM across 2/4, 3/4, 4/4 & 6/8 with haptic pulse and iCloud-synced song presets.</p><p data-zh>支持 30–260 BPM、多种拍号、强拍触感振动，并支持私有 iCloud 同步常用歌单速度预设。</p></div>
+    <div class="card"><h3 data-en>Alternate Tunings & A4 Calibration</h3><h3 data-zh>特殊定弦与 432/442 Hz 校准</h3><p data-en>Unlock Chromatic mode, Drop D, Eb, DADGAD, Open G, Ukulele, Bass, Violin & 415–465 Hz pitch fork.</p><p data-zh>Pro 解锁全音域半音阶、Drop D、降半音、DADGAD、尤克里里、贝斯、小提琴与 A4 自由校准。</p></div>
+  </div>
+  <footer>
+    <span>© 2026 LumenLabs · PitchPure</span>
+    <span><a href="./manual.html">Manual</a> · <a href="./privacy.html">Privacy</a> · <a href="./support.html">Support</a></span>
+  </footer>
+</div>
+<script>
+function setLang(zh){document.body.classList.toggle('zh',zh);document.getElementById('lbtn').textContent=zh?'EN':'中文';}
+function toggleLang(){setLang(!document.body.classList.contains('zh'));}
+const q=new URLSearchParams(location.search).get('lang');
+setLang(q?q.startsWith('zh'):(navigator.language||'').toLowerCase().startsWith('zh'));
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PitchPure User Manual / 零广告调音器使用手册</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#0f172a;--muted:#475569;--brand:#0f9d7a;--border:#dce4ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141b30;--ink:#f1f5f9;--muted:#94a3b8;--brand:#2ee5b0;--border:#232e4d}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.68}
+.layout{max-width:1040px;margin:0 auto;padding:24px 20px 64px;display:grid;grid-template-columns:220px 1fr;gap:28px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static!important}}
+.sidebar{position:sticky;top:24px;align-self:start;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.sidebar h4{margin:0 0 10px;font-size:13px;color:var(--brand)}.sidebar a{display:block;padding:6px 0;color:var(--muted);text-decoration:none;font-size:14px}
+main section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:18px}
+h1{margin:0 0 8px;font-size:28px}h2{margin:0 0 12px;color:var(--brand);font-size:20px}p,li{color:var(--muted);font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid var(--border);padding:10px;text-align:left;font-size:14px}
+.btn{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:600;text-decoration:none;font-size:13px}
+[data-zh]{display:none}body.zh [data-en]{display:none}body.zh [data-zh]{display:block}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h4>PitchPure Manual</h4>
+    <a href="#tuner">1. Tuner / 调音</a>
+    <a href="#metronome">2. Metronome / 节拍器</a>
+    <a href="#tunings">3. Tunings & Fork / 定弦音叉</a>
+    <a href="#plans">4. Free vs Pro / 版本对比</a>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" onclick="toggleLang()" id="lbtn">中文</button>
+      <button class="btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </aside>
+  <main>
+    <p><a class="btn" href="./index.html">← PitchPure Home</a></p>
+    <section id="tuner">
+      <h1 data-en>PitchPure User Manual</h1><h1 data-zh>零广告调音器（PitchPure）使用手册</h1>
+      <p data-en>Tap <strong>Start Mic Tuner</strong> and pluck one string clearly. When the needle enters the center green ±4¢ zone, your string is in tune. Tap any string button to manually lock that target and hear a plucked reference tone, or tap <strong>Demo</strong> to test the gauge without an instrument.</p>
+      <p data-zh>点击<strong>「开启麦克风调音」</strong>并拨响单根琴弦，指针落入中间绿色 ±4¢ 区间即表示调准。点击任意琴弦按钮可锁定目标并试听标准音，点右下角<strong>「演示」</strong>可直接体验指针动态。</p>
+    </section>
+    <section id="metronome">
+      <h2 data-en>2. Precision Metronome & Tap Tempo</h2><h2 data-zh>2. 精准节拍器与点击测速</h2>
+      <p data-en>Set any tempo from 30 to 260 BPM, pick 2/4, 3/4, 4/4, or 6/8 meter, toggle Haptic Beat Pulse, or tap the <strong>Tap</strong> button along to a song to calculate BPM automatically. Save favorite tempos as presets synced via your private iCloud.</p>
+      <p data-zh>支持 30–260 BPM、2/4 / 3/4 / 4/4 / 6/8 拍号与强拍触感振动，连续按<strong>「点击测速」</strong>即可自动算准 BPM 并保存至私有 iCloud 预设清单。</p>
+    </section>
+    <section id="tunings">
+      <h2 data-en>3. Alternate Tunings, Chromatic & A4 Calibration</h2><h2 data-zh>3. 特殊定弦库、半音阶与 A4 校准</h2>
+      <p data-en>Switch between Standard Guitar, Drop D, Half-Step Down, DADGAD, Open G, Ukulele (GCEA), 4-String Bass (EADG), and Violin (GDAE) in the Tunings tab, or play any note on the 12-note Reference Pitch Fork. Pro lets you calibrate A4 between 415 Hz and 465 Hz (e.g., 432 Hz or 442 Hz).</p>
+      <p data-zh>在「定弦库」中可一键切换多种吉他特殊定弦、尤克里里、贝斯、小提琴并使用 12 音参考音叉；Pro 支持 415–465 Hz 自由校准基准音高。</p>
+    </section>
+    <section id="plans">
+      <h2 data-en>4. Free vs PitchPure Pro</h2><h2 data-zh>4. 免费版与 Pro 对比</h2>
+      <table>
+        <tr><th>Feature / 功能</th><th>Free / 免费版</th><th>PitchPure Pro</th></tr>
+        <tr><td>Standard Guitar (EADGBE) / 标准六弦吉他</td><td>Free Forever / 永久免费</td><td>Included / 全含</td></tr>
+        <tr><td>Metronome + Tap Tempo / 节拍器与测速</td><td>Free Forever (3 presets)</td><td>Unlimited Presets / 无限预设</td></tr>
+        <tr><td>Chromatic + 7 Alternate Tunings / 半音阶与全乐器</td><td>—</td><td>Included / 全解锁</td></tr>
+        <tr><td>A4 Calibration (415–465 Hz) & 12-Note Fork</td><td>A4 = 440 Hz</td><td>Full Range / 全范围</td></tr>
+        <tr><td>Ads / 广告弹窗</td><td>Zero Forever / 永久零广告</td><td>Zero Forever / 永久零广告</td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+<script>
+function setLang(zh){document.body.classList.toggle('zh',zh);document.getElementById('lbtn').textContent=zh?'EN':'中文';}
+function toggleLang(){setLang(!document.body.classList.contains('zh'));}
+const q=new URLSearchParams(location.search).get('lang');
+setLang(q?q.startsWith('zh'):(navigator.language||'').toLowerCase().startsWith('zh'));
+</script>
+</body>
+</html>
